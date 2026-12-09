@@ -1,0 +1,101 @@
+{
+  "backend": {
+    "background_load_variants": [
+      [
+        {
+          "at_s": 0.0,
+          "estimated_s": 0.02,
+          "max_tokens": 1,
+          "prompt": "Summarize this unrelated background document.",
+          "repeat": 350,
+          "replica": 0
+        }
+      ],
+      [
+        {
+          "at_s": 0.0,
+          "estimated_s": 0.02,
+          "max_tokens": 1,
+          "prompt": "Summarize this unrelated background document.",
+          "repeat": 350,
+          "replica": 1
+        }
+      ],
+      [
+        {
+          "at_s": 0.0,
+          "estimated_s": 0.02,
+          "max_tokens": 1,
+          "prompt": "Summarize this unrelated background document.",
+          "repeat": 350,
+          "replica": 2
+        }
+      ],
+      [
+        {
+          "at_s": 0.0,
+          "estimated_s": 0.02,
+          "max_tokens": 1,
+          "prompt": "Summarize this unrelated background document.",
+          "repeat": 350,
+          "replica": 3
+        }
+      ]
+    ],
+    "cache_prewarm_options": [
+      "support_only",
+      "full_context",
+      "support_reverse",
+      null
+    ],
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "concurrency": 2,
+    "endpoints": [
+      "http://127.0.0.1:30000",
+      "http://127.0.0.1:30001",
+      "http://127.0.0.1:30002",
+      "http://127.0.0.1:30003"
+    ],
+    "foreground_interval_s": 0.04,
+    "foreground_start_delay_s": 0.03,
+    "initial_replica_states": [
+      {
+        "available_s": 0.0,
+        "cached_option": "support_only"
+      },
+      {
+        "available_s": 0.0,
+        "cached_option": "full_context"
+      },
+      {
+        "available_s": 0.0,
+        "cached_option": "support_reverse"
+      },
+      {
+        "available_s": 0.0,
+        "cached_option": null
+      }
+    ],
+    "kind": "sglang_openai",
+    "max_tokens": 64,
+    "model": "/home/inspur-02/wbq/wsb/models/Qwen2.5-7B-Instruct",
+    "online_load_cost_s": 0.05,
+    "preserve_workflow_order": true,
+    "reset_cache_per_workflow": true,
+    "retries": 1,
+    "stream": true,
+    "temperature": 0.0,
+    "timeout_s": 600,
+    "top_p": 1.0
+  },
+  "limit": 7,
+  "methods": [
+    "CoFlow-Sequential",
+    "CoFlow-Replica-First",
+    "CoFlow"
+  ],
+  "rounds": 10,
+  "seed": 2091
+}

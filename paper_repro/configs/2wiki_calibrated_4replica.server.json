@@ -15,16 +15,18 @@
   "online_load_cost_s": 0.05,
   "preserve_workflow_order": true,
   "reset_cache_per_workflow": true,
-  "cache_prewarm_options": ["support_only", "full_context", "support_reverse", "support_only"],
+  "cache_prewarm_options": ["support_only", "full_context", "support_reverse", null],
   "initial_replica_states": [
     {"available_s": 0.0, "cached_option": "support_only"},
     {"available_s": 0.0, "cached_option": "full_context"},
     {"available_s": 0.0, "cached_option": "support_reverse"},
-    {"available_s": 0.0, "cached_option": "support_only"}
+    {"available_s": 0.0, "cached_option": null}
   ],
-  "background_load": [
-    {"at_s": 0.0, "replica": 0, "prompt": "Summarize this unrelated background document.", "repeat": 350, "max_tokens": 1, "estimated_s": 0.02},
-    {"at_s": 0.08, "replica": 3, "prompt": "Continue this unrelated background sequence.", "max_tokens": 48, "estimated_s": 0.06}
+  "background_load_variants": [
+    [{"at_s": 0.0, "replica": 0, "prompt": "Summarize this unrelated background document.", "repeat": 350, "max_tokens": 1, "estimated_s": 0.02}],
+    [{"at_s": 0.0, "replica": 1, "prompt": "Summarize this unrelated background document.", "repeat": 350, "max_tokens": 1, "estimated_s": 0.02}],
+    [{"at_s": 0.0, "replica": 2, "prompt": "Summarize this unrelated background document.", "repeat": 350, "max_tokens": 1, "estimated_s": 0.02}],
+    [{"at_s": 0.0, "replica": 3, "prompt": "Summarize this unrelated background document.", "repeat": 350, "max_tokens": 1, "estimated_s": 0.02}]
   ],
   "chat_template_kwargs": {"enable_thinking": false}
 }
