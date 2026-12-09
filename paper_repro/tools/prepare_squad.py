@@ -17,15 +17,22 @@ def main() -> int:
     parser.add_argument("--gold", required=True, type=Path)
     parser.add_argument("--paragraphs", type=int, default=3)
     parser.add_argument("--questions-per-paragraph", type=int, default=4)
+    parser.add_argument("--selection", choices=("first", "longest"), default="first")
     args = parser.parse_args()
     data = json.loads(args.input.read_text(encoding="utf-8"))["data"]
     menu, gold = [], []
+    paragraphs = [
+        paragraph for article in data for paragraph in article["paragraphs"]
+        if len(paragraph["qas"]) >= args.questions_per_paragraph
+        and 90 <= len(paragraph["context"].split()) <= 700
+    ]
+    if args.selection == "longest":
+        paragraphs.sort(key=lambda item: len(item["context"].split()), reverse=True)
     cluster = 0
-    for article in data:
-        for paragraph in article["paragraphs"]:
+    for paragraph in paragraphs:
             context, qas = paragraph["context"].strip(), paragraph["qas"]
             words = len(context.split())
-            if len(qas) < args.questions_per_paragraph or not 90 <= words <= 260:
+            if len(qas) < args.questions_per_paragraph or not 90 <= words <= 700:
                 continue
             for qa in qas[:args.questions_per_paragraph]:
                 question = qa["question"].strip()

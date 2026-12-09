@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import threading
 import time
+import json
+from urllib.request import urlopen
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from .backends import GenerationRequest, create_backend
@@ -64,10 +66,24 @@ def run_real(workflows: list[Workflow], method: str, seed: int, backend_config: 
     def execute(workflow: Workflow) -> Result:
         interval = float(backend_config.get("foreground_interval_s", 0.0))
         index = workflow_index[workflow.workflow_id]
-        target = started + index * interval
+        target = started + float(backend_config.get("foreground_start_delay_s", 0.0)) + index * interval
         time.sleep(max(0.0, target - time.perf_counter()))
         decision_started = time.perf_counter()
+        observed_loads = None
+        if backend_config.get("online_load_cost_s") is not None:
+            observed_loads = []
+            for endpoint in endpoints:
+                try:
+                    with urlopen(endpoint.rstrip("/") + "/get_load", timeout=2) as response:
+                        observed_loads.append(int(json.loads(response.read())["load"]))
+                except Exception:
+                    observed_loads.append(0)
         with lock:
+            if observed_loads is not None:
+                now = time.perf_counter() - started
+                unit = float(backend_config["online_load_cost_s"])
+                for current, load in zip(replicas, observed_loads):
+                    current.available_s = now + load * unit
             decision = decide(method, workflow, replicas, service_proxy, quality_slack)
             replica = decision.replica
             # Reserve using the cost proxy so simultaneous submissions spread.

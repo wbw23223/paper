@@ -10,7 +10,9 @@
   "temperature": 0.0,
   "top_p": 1.0,
   "concurrency": 3,
+  "foreground_start_delay_s": 0.02,
   "foreground_interval_s": 0.08,
+  "online_load_cost_s": 0.05,
   "preserve_workflow_order": true,
   "cache_prewarm_options": ["context_first_p0", "context_first_p1"],
   "initial_replica_states": [
