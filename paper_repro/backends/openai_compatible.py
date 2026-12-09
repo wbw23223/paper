@@ -65,6 +65,9 @@ class OpenAICompatibleBackend(Backend):
     def generate(self, request: GenerationRequest) -> GenerationResult:
         return retry(lambda: self._generate_once(request), self.retries)
 
+    def flush_cache(self) -> None:
+        request_json(self.base_url + "/flush_cache", "POST", None, self.headers, min(self.timeout_s, 30))
+
     def _generate_once(self, req: GenerationRequest) -> GenerationResult:
         endpoint = self.base_url + "/v1/chat/completions"
         payload = self.payload(req)

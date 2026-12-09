@@ -7,11 +7,35 @@ from dataclasses import replace
 from pathlib import Path
 
 from .models import Result, Workflow
+from .backends import GenerationRequest, create_backend
 from .quick_joint import bootstrap_ci, validate, warm_up
 from .real_runner import doctor, run_real
 
 
 METHODS = ("CoFlow-Sequential", "CoFlow-Replica-First", "CoFlow")
+
+
+def prepare_asymmetric_cache(workflows: list[Workflow], backend_config: dict) -> None:
+    mapping = backend_config.get("cache_prewarm_options")
+    if not mapping:
+        return
+    for endpoint_index, option_name in enumerate(mapping):
+        if endpoint_index >= len(backend_config["endpoints"]) or not option_name:
+            continue
+        backend = create_backend(
+            backend_config["kind"], backend_config["endpoints"][endpoint_index],
+            backend_config.get("api_key", "EMPTY"), backend_config.get("timeout_s", 600),
+            backend_config.get("retries", 1), chat_template_kwargs=backend_config.get("chat_template_kwargs"),
+        )
+        backend.flush_cache()
+        option = next((item for workflow in workflows for item in workflow.options if item.name == option_name), None)
+        if option is None:
+            raise ValueError(f"prewarm option not found: {option_name}")
+        prefix = option.prompt.split("\nCACHE_BOUNDARY\n", 1)[0]
+        backend.generate(GenerationRequest(
+            prompt=prefix, model=backend_config["model"], max_tokens=1,
+            temperature=0.0, top_p=1.0, stream=backend_config.get("stream", True),
+        ))
 
 
 def run_three_way(workflows: list[Workflow], backend_config: dict, output: Path,
@@ -30,6 +54,7 @@ def run_three_way(workflows: list[Workflow], backend_config: dict, output: Path,
         # Rotate policy order to balance cache and thermal drift across methods.
         order = METHODS[round_index % len(METHODS):] + METHODS[:round_index % len(METHODS)]
         for method in order:
+            prepare_asymmetric_cache(trace, backend_config)
             batch = run_real(trace, method, seed + round_index, backend_config, quality_slack)
             rows.extend(replace(row, experiment="three_way_real", workflow_id=f"r{round_index}:{row.workflow_id}") for row in batch)
     report = summarize(rows, seed)

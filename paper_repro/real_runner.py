@@ -16,7 +16,11 @@ def run_real(workflows: list[Workflow], method: str, seed: int, backend_config: 
         backend_config.get("timeout_s", 600), backend_config.get("retries", 2),
         chat_template_kwargs=backend_config.get("chat_template_kwargs"),
     ) for endpoint in endpoints]
-    replicas = [Replica(i) for i in range(len(backends))]
+    initial_states = backend_config.get("initial_replica_states", [])
+    replicas = []
+    for i in range(len(backends)):
+        state = initial_states[i] if i < len(initial_states) else {}
+        replicas.append(Replica(i, float(state.get("available_s", 0.0)), state.get("cached_option")))
     lock = threading.Lock()
     service_proxy = {"prefill_tokens_per_s": 5000.0, "decode_tokens_per_s": 50.0, "base_network_s": 0.0}
     started = time.perf_counter()

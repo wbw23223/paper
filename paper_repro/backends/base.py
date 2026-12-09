@@ -50,3 +50,7 @@ class Backend(ABC):
     @abstractmethod
     def generate(self, request: GenerationRequest) -> GenerationResult: ...
 
+    def flush_cache(self) -> None:
+        """Clear server-side prefix cache when the backend supports it."""
+        return None
+
