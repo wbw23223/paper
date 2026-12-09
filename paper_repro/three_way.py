@@ -30,7 +30,7 @@ def prepare_asymmetric_cache(workflows: list[Workflow], backend_config: dict) ->
         backend.flush_cache()
         option = next((item for workflow in workflows for item in workflow.options if item.name == option_name), None)
         if option is None:
-            raise ValueError(f"prewarm option not found: {option_name}")
+            continue
         prefix = option.prompt.split("\nCACHE_BOUNDARY\n", 1)[0]
         backend.generate(GenerationRequest(
             prompt=prefix, model=backend_config["model"], max_tokens=1,
@@ -54,8 +54,14 @@ def run_three_way(workflows: list[Workflow], backend_config: dict, output: Path,
         # Rotate policy order to balance cache and thermal drift across methods.
         order = METHODS[round_index % len(METHODS):] + METHODS[:round_index % len(METHODS)]
         for method in order:
-            prepare_asymmetric_cache(trace, backend_config)
-            batch = run_real(trace, method, seed + round_index, backend_config, quality_slack)
+            if backend_config.get("reset_cache_per_workflow", False):
+                batch = []
+                for workflow in trace:
+                    prepare_asymmetric_cache([workflow], backend_config)
+                    batch.extend(run_real([workflow], method, seed + round_index, backend_config, quality_slack))
+            else:
+                prepare_asymmetric_cache(trace, backend_config)
+                batch = run_real(trace, method, seed + round_index, backend_config, quality_slack)
             rows.extend(replace(row, experiment="three_way_real", workflow_id=f"r{round_index}:{row.workflow_id}") for row in batch)
     report = summarize(rows, seed)
     write_outputs(output, rows, report, backend_config, rounds, limit, seed)

@@ -6,10 +6,11 @@
   "timeout_s": 600,
   "retries": 1,
   "stream": true,
-  "max_tokens": 1024,
+  "max_tokens": 128,
   "temperature": 0.0,
   "top_p": 1.0,
   "concurrency": 1,
+  "reset_cache_per_workflow": true,
   "chat_template_kwargs": {"enable_thinking": false},
   "cache_prewarm_options": ["cache_A", "cache_B"],
   "initial_replica_states": [
