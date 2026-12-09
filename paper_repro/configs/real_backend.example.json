@@ -1,0 +1,18 @@
+{
+  "kind": "vllm",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "api_key": "EMPTY",
+  "endpoints": [
+    "http://127.0.0.1:8000",
+    "http://127.0.0.1:8001"
+  ],
+  "timeout_s": 600,
+  "retries": 2,
+  "stream": true,
+  "max_tokens": 384,
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "concurrency": 8,
+  "chat_template_kwargs": {"enable_thinking": false}
+}
+

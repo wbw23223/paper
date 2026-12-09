@@ -1,0 +1,32 @@
+{
+  "model": "Qwen2.5-1.5B",
+  "backend": "simulator",
+  "datasets": {
+    "MATH": {"requests": 96, "base_prompt_tokens": 620, "base_decode_tokens": 180, "quality": 0.36},
+    "HumanEval": {"requests": 96, "base_prompt_tokens": 470, "base_decode_tokens": 240, "quality": 0.55},
+    "PubMedQA": {"requests": 96, "base_prompt_tokens": 360, "base_decode_tokens": 80, "quality": 0.72}
+  },
+  "methods": ["Static", "DyFlow", "KVFlow", "DualMap", "CoFlow"],
+  "seeds": [11, 22, 33],
+  "workers": 8,
+  "concurrency": 24,
+  "load_concurrency": [4, 8, 16, 24, 32, 48],
+  "scale_workers": [8, 16, 32, 64],
+  "scale_seeds": [11, 22, 33, 44, 55],
+  "service": {
+    "prefill_tokens_per_s": 5200.0,
+    "decode_tokens_per_s": 58.0,
+    "scheduler_tick_s": 0.00001,
+    "base_network_s": 0.004,
+    "cache_capacity_tokens": 24000
+  },
+  "options": {
+    "C1": {"prompt_factor": 1.00, "decode_factor": 1.05, "reuse": 0.35, "quality_delta": -0.01},
+    "C2": {"prompt_factor": 1.06, "decode_factor": 1.00, "reuse": 0.62, "quality_delta": 0.00},
+    "C3": {"prompt_factor": 1.12, "decode_factor": 1.08, "reuse": 0.18, "quality_delta": 0.01},
+    "C4": {"prompt_factor": 0.82, "decode_factor": 0.98, "reuse": 0.04, "quality_delta": -0.05}
+  },
+  "quality_slack": 0.02,
+  "confidence": 0.95
+}
+
