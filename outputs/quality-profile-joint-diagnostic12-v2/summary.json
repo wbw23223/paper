@@ -1,0 +1,9 @@
+{
+  "tasks_profiled": 12,
+  "option_requests": 24,
+  "request_failures": 0,
+  "correct_option_outputs": 19,
+  "tasks_with_at_least_two_feasible_options": 7,
+  "tasks_skipped": 5,
+  "seed": 2027
+}

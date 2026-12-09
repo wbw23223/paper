@@ -1,0 +1,15 @@
+{
+  "failures": 0,
+  "jct_improvement_ci95_high_pct": 79.39115587477143,
+  "jct_improvement_ci95_low_pct": 72.20999797116201,
+  "joint_jct_win_rate_pct": 100.0,
+  "joint_mean_jct_s": 1.831116700689641,
+  "joint_mean_scheduler_ms": 0.05047271926222103,
+  "mean_jct_improvement_pct": 75.88475926174443,
+  "mean_ttft_improvement_pct": -54.654819293845264,
+  "option_selection_diff_pct": 100.0,
+  "pairs": 35,
+  "replica_selection_diff_pct": 0.0,
+  "sequential_mean_jct_s": 7.725207615109892,
+  "sequential_mean_scheduler_ms": 0.054922146123967
+}
