@@ -70,7 +70,7 @@ def build(source: Path, output: Path, limit: int, seed: int, prefix_words: int) 
                     "prompt_text": concise,
                     "prompt_tokens": max(1, len(concise.split())),
                     "predicted_decode_tokens": 96,
-                    "prefix_stability": 0.10,
+                    "prefix_stability": 0.0,
                     "predicted_quality": 1.0,
                 },
             },
