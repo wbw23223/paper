@@ -32,7 +32,7 @@ def parser() -> argparse.ArgumentParser:
     real_parser.add_argument("--backend-config", required=True, type=Path)
     real_parser.add_argument("--menu", required=True, type=Path)
     real_parser.add_argument("--dataset", required=True)
-    real_parser.add_argument("--method", choices=["Static", "DyFlow", "KVFlow", "DualMap", "CoFlow-Sequential", "CoFlow"], default="CoFlow")
+    real_parser.add_argument("--method", choices=["Static", "DyFlow", "KVFlow", "DualMap", "CoFlow-Sequential", "CoFlow-Replica-First", "CoFlow"], default="CoFlow")
     real_parser.add_argument("--seed", type=int, default=11)
     real_parser.add_argument("--quality-slack", type=float, default=0.02)
     real_parser.add_argument("--output", required=True, type=Path)

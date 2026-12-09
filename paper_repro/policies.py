@@ -46,6 +46,10 @@ def decide(method: str, workflow: Workflow, replicas: list[Replica], service: di
         option = min(opts, key=lambda x: x.prompt_tokens * (1 - x.reuse_fraction) + 4 * x.decode_tokens)
         replica = min(replicas, key=lambda r: (service_cost(option, r, service, workflow.arrival_s)[0], r.replica_id))
         return Decision(option, replica)
+    if method == "CoFlow-Replica-First":
+        replica = min(replicas, key=lambda r: (r.available_s, r.replica_id))
+        option = min(opts, key=lambda o: (service_cost(o, replica, service, workflow.arrival_s)[0], o.name))
+        return Decision(option, replica)
     if method == "CoFlow":
         pairs = ((service_cost(o, r, service, workflow.arrival_s)[0], o.name, r.replica_id, o, r) for o in opts for r in replicas)
         _, _, _, option, replica = min(pairs)
