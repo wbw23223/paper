@@ -1,0 +1,43 @@
+{
+  "backend": {
+    "cache_prewarm_options": [
+      "cache_A",
+      "cache_B"
+    ],
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "concurrency": 1,
+    "endpoints": [
+      "http://127.0.0.1:30000",
+      "http://127.0.0.1:30001"
+    ],
+    "initial_replica_states": [
+      {
+        "available_s": 0.0,
+        "cached_option": "cache_A"
+      },
+      {
+        "available_s": 0.02,
+        "cached_option": "cache_B"
+      }
+    ],
+    "kind": "sglang_openai",
+    "max_tokens": 128,
+    "model": "/home/inspur-02/wbq/wsb/models/Qwen2.5-7B-Instruct",
+    "reset_cache_per_workflow": true,
+    "retries": 1,
+    "stream": true,
+    "temperature": 0.0,
+    "timeout_s": 600,
+    "top_p": 1.0
+  },
+  "limit": 5,
+  "methods": [
+    "CoFlow-Sequential",
+    "CoFlow-Replica-First",
+    "CoFlow"
+  ],
+  "rounds": 3,
+  "seed": 2037
+}
