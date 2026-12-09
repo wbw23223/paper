@@ -1,0 +1,37 @@
+{
+  "failures": 0,
+  "groups": 55,
+  "joint_vs_CoFlow-Replica-First": {
+    "ci95_high_pct": 2.0126866175096545,
+    "ci95_low_pct": -0.1177078769173334,
+    "joint_win_rate_pct": 49.09090909090909,
+    "mean_jct_improvement_pct": 0.9076517966729282,
+    "option_diff_pct": 0.0,
+    "replica_diff_pct": 0.0
+  },
+  "joint_vs_CoFlow-Sequential": {
+    "ci95_high_pct": 2.8845393817044482,
+    "ci95_low_pct": 0.27666534518909386,
+    "joint_win_rate_pct": 67.27272727272727,
+    "mean_jct_improvement_pct": 1.575252848522835,
+    "option_diff_pct": 0.0,
+    "replica_diff_pct": 0.0
+  },
+  "methods": {
+    "CoFlow": {
+      "mean_jct_s": 0.1741647162030197,
+      "mean_scheduler_ms": 0.04536465593529018,
+      "mean_ttft_s": 0.030802071147428996
+    },
+    "CoFlow-Replica-First": {
+      "mean_jct_s": 0.17589891674208707,
+      "mean_scheduler_ms": 0.04309897988357327,
+      "mean_ttft_s": 0.0324898014892824
+    },
+    "CoFlow-Sequential": {
+      "mean_jct_s": 0.1772989231299355,
+      "mean_scheduler_ms": 0.04555893088267608,
+      "mean_ttft_s": 0.03364472312281247
+    }
+  }
+}
