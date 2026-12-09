@@ -1,0 +1,69 @@
+{
+  "backend": {
+    "background_load": [
+      {
+        "at_s": 0.0,
+        "estimated_s": 0.22,
+        "max_tokens": 1,
+        "prompt": "Summarize this independent background document.",
+        "repeat": 900,
+        "replica": 1
+      },
+      {
+        "at_s": 0.24,
+        "estimated_s": 0.24,
+        "max_tokens": 96,
+        "prompt": "Continue the independent sequence:",
+        "replica": 0
+      },
+      {
+        "at_s": 0.52,
+        "estimated_s": 0.22,
+        "max_tokens": 1,
+        "prompt": "Extract keywords from this unrelated background text.",
+        "repeat": 900,
+        "replica": 1
+      }
+    ],
+    "cache_prewarm_options": [
+      "context_first_p0",
+      "context_first_p1"
+    ],
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "concurrency": 3,
+    "endpoints": [
+      "http://127.0.0.1:30000",
+      "http://127.0.0.1:30001"
+    ],
+    "foreground_interval_s": 0.08,
+    "initial_replica_states": [
+      {
+        "available_s": 0.0,
+        "cached_option": "context_first_p0"
+      },
+      {
+        "available_s": 0.0,
+        "cached_option": "context_first_p1"
+      }
+    ],
+    "kind": "sglang_openai",
+    "max_tokens": 128,
+    "model": "/home/inspur-02/wbq/wsb/models/Qwen2.5-7B-Instruct",
+    "preserve_workflow_order": true,
+    "retries": 1,
+    "stream": true,
+    "temperature": 0.0,
+    "timeout_s": 600,
+    "top_p": 1.0
+  },
+  "limit": 11,
+  "methods": [
+    "CoFlow-Sequential",
+    "CoFlow-Replica-First",
+    "CoFlow"
+  ],
+  "rounds": 3,
+  "seed": 2031
+}
