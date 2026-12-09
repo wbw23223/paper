@@ -1,0 +1,14 @@
+{
+  "CoFlow": {
+    "accuracy_pct": 98.55072463768116,
+    "correct": 68,
+    "missing": 0,
+    "n": 69
+  },
+  "CoFlow-Sequential": {
+    "accuracy_pct": 98.55072463768116,
+    "correct": 68,
+    "missing": 0,
+    "n": 69
+  }
+}
