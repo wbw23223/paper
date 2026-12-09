@@ -28,6 +28,8 @@ def load_menu(path: Path, dataset: str, default_quality: float = 1.0) -> list[Wo
                 reuse_fraction=float(candidate.get("reuse_fraction") or candidate.get("prefix_stability") or 0.0),
                 predicted_quality=float(candidate.get("predicted_quality") or candidate.get("quality") or default_quality),
                 prompt=prompt,
+                uncached_service_s=float(candidate["uncached_service_s"]) if candidate.get("uncached_service_s") is not None else None,
+                cached_service_s=float(candidate["cached_service_s"]) if candidate.get("cached_service_s") is not None else None,
             ))
         if not options:
             prompt = row.get("prompt_text") or row.get("prompt") or row.get("text")

@@ -1,0 +1,30 @@
+{
+  "kind": "sglang_openai",
+  "model": "/home/inspur-02/wbq/wsb/models/Qwen2.5-7B-Instruct",
+  "api_key": "EMPTY",
+  "endpoints": ["http://127.0.0.1:30000", "http://127.0.0.1:30001", "http://127.0.0.1:30002", "http://127.0.0.1:30003"],
+  "timeout_s": 600,
+  "retries": 1,
+  "stream": true,
+  "max_tokens": 64,
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "concurrency": 2,
+  "foreground_start_delay_s": 0.03,
+  "foreground_interval_s": 0.04,
+  "online_load_cost_s": 0.05,
+  "preserve_workflow_order": true,
+  "reset_cache_per_workflow": true,
+  "cache_prewarm_options": ["support_only", "full_context", "support_reverse", "support_only"],
+  "initial_replica_states": [
+    {"available_s": 0.0, "cached_option": "support_only"},
+    {"available_s": 0.0, "cached_option": "full_context"},
+    {"available_s": 0.0, "cached_option": "support_reverse"},
+    {"available_s": 0.0, "cached_option": "support_only"}
+  ],
+  "background_load": [
+    {"at_s": 0.0, "replica": 0, "prompt": "Summarize this unrelated background document.", "repeat": 350, "max_tokens": 1, "estimated_s": 0.02},
+    {"at_s": 0.08, "replica": 3, "prompt": "Continue this unrelated background sequence.", "max_tokens": 48, "estimated_s": 0.06}
+  ],
+  "chat_template_kwargs": {"enable_thinking": false}
+}

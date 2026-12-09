@@ -20,7 +20,11 @@ def eligible(workflow: Workflow, slack: float) -> list[Option]:
 def service_cost(option: Option, replica: Replica, service: dict, now: float, reuse_enabled: bool = True) -> tuple[float, float, int]:
     reuse = option.reuse_fraction if reuse_enabled and replica.cached_option == option.name else 0.0
     reused = round(option.prompt_tokens * reuse)
-    prefill = (option.prompt_tokens - reused) / service["prefill_tokens_per_s"]
+    calibrated = option.cached_service_s if reuse and option.cached_service_s is not None else option.uncached_service_s
+    if calibrated is not None:
+        prefill = calibrated
+    else:
+        prefill = (option.prompt_tokens - reused) / service["prefill_tokens_per_s"]
     decode = option.decode_tokens / service["decode_tokens_per_s"]
     wait = max(0.0, replica.available_s - now)
     return wait + prefill + decode + service["base_network_s"], prefill, reused

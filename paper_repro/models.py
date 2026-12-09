@@ -12,6 +12,8 @@ class Option:
     reuse_fraction: float
     predicted_quality: float
     prompt: str = ""
+    uncached_service_s: float | None = None
+    cached_service_s: float | None = None
 
 
 @dataclass(frozen=True)

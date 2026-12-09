@@ -71,13 +71,14 @@ def run_real(workflows: list[Workflow], method: str, seed: int, backend_config: 
         decision_started = time.perf_counter()
         observed_loads = None
         if backend_config.get("online_load_cost_s") is not None:
-            observed_loads = []
-            for endpoint in endpoints:
+            def read_load(endpoint: str) -> int:
                 try:
                     with urlopen(endpoint.rstrip("/") + "/get_load", timeout=2) as response:
-                        observed_loads.append(int(json.loads(response.read())["load"]))
+                        return int(json.loads(response.read())["load"])
                 except Exception:
-                    observed_loads.append(0)
+                    return 0
+            with ThreadPoolExecutor(max_workers=len(endpoints)) as probe_pool:
+                observed_loads = list(probe_pool.map(read_load, endpoints))
         with lock:
             if observed_loads is not None:
                 now = time.perf_counter() - started
