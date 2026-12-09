@@ -33,6 +33,7 @@ def evaluate(raw: Path, gold_path: Path) -> dict:
         if not line.strip(): continue
         row = json.loads(line); method = row["method"]
         task_id = str(row["workflow_id"]).split(":", 1)[-1]
+        task_id = task_id.rsplit("::", 1)[-1]
         prediction = normalize(row.get("output_text"))
         stats[method]["n"] += 1
         if prediction is None or task_id not in gold: stats[method]["missing"] += 1

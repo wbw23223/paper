@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import time
 from typing import Any
+from urllib.request import Request, urlopen
 
 from .base import Backend, GenerationRequest, GenerationResult
 from .http import request_json, retry, stream_sse
@@ -66,7 +67,9 @@ class OpenAICompatibleBackend(Backend):
         return retry(lambda: self._generate_once(request), self.retries)
 
     def flush_cache(self) -> None:
-        request_json(self.base_url + "/flush_cache", "POST", None, self.headers, min(self.timeout_s, 30))
+        request = Request(self.base_url + "/flush_cache", data=b"", headers=self.headers, method="POST")
+        with urlopen(request, timeout=min(self.timeout_s, 30)) as response:
+            response.read()
 
     def _generate_once(self, req: GenerationRequest) -> GenerationResult:
         endpoint = self.base_url + "/v1/chat/completions"
