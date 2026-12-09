@@ -34,11 +34,12 @@ def main() -> int:
     parser.add_argument("--gold", required=True, type=Path)
     parser.add_argument("--output-dir", required=True, type=Path)
     parser.add_argument("--seed", type=int, default=2060)
+    parser.add_argument("--dataset", default="SQuAD-v1.1")
     args = parser.parse_args()
     backend = json.loads(args.backend_config.read_text(encoding="utf-8"))
     health = doctor(backend)
     if not all(item["ok"] for item in health): raise RuntimeError(health)
-    workflows = load_menu(args.menu, "SQuAD-v1.1")
+    workflows = load_menu(args.menu, args.dataset)
     answers = {item["task_id"]: {normalize(answer) for answer in item["answers"]} for item in rows(args.gold)}
     expanded = [Workflow(f"{w.workflow_id}::{o.name}", w.dataset, w.arrival_s, (o,)) for w in workflows for o in w.options]
     results = run_real(expanded, "Static", args.seed, backend, 0.0)
