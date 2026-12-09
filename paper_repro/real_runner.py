@@ -24,8 +24,48 @@ def run_real(workflows: list[Workflow], method: str, seed: int, backend_config: 
     lock = threading.Lock()
     service_proxy = {"prefill_tokens_per_s": 5000.0, "decode_tokens_per_s": 50.0, "base_network_s": 0.0}
     started = time.perf_counter()
+    background_threads: list[threading.Thread] = []
+
+    def run_background(event: dict) -> None:
+        target = started + float(event.get("at_s", 0.0))
+        time.sleep(max(0.0, target - time.perf_counter()))
+        replica_id = int(event["replica"])
+        prompt = str(event.get("prompt", ""))
+        if event.get("repeat"):
+            prompt = (prompt + " ") * int(event["repeat"])
+        max_tokens = int(event.get("max_tokens", 1))
+        # Make the load visible to every policy before submitting it to the
+        # real server.  The same deterministic proxy is used by the foreground
+        # scheduler, while the request itself creates the real SGLang queue.
+        estimated = float(event.get(
+            "estimated_s", len(prompt.split()) / service_proxy["prefill_tokens_per_s"]
+            + max_tokens / service_proxy["decode_tokens_per_s"],
+        ))
+        with lock:
+            replicas[replica_id].available_s = max(
+                replicas[replica_id].available_s, time.perf_counter() - started,
+            ) + estimated
+        request = GenerationRequest(
+            prompt=prompt, model=backend_config["model"], max_tokens=max_tokens,
+            temperature=0.0, top_p=1.0, seed=seed, stream=backend_config.get("stream", True),
+        )
+        try:
+            backends[replica_id].generate(request)
+        finally:
+            finished = time.perf_counter() - started
+            with lock:
+                replicas[replica_id].available_s = max(finished, replicas[replica_id].available_s)
+
+    for event in backend_config.get("background_load", []):
+        thread = threading.Thread(target=run_background, args=(event,), daemon=True)
+        thread.start()
+        background_threads.append(thread)
 
     def execute(workflow: Workflow) -> Result:
+        interval = float(backend_config.get("foreground_interval_s", 0.0))
+        index = workflow_index[workflow.workflow_id]
+        target = started + index * interval
+        time.sleep(max(0.0, target - time.perf_counter()))
         decision_started = time.perf_counter()
         with lock:
             decision = decide(method, workflow, replicas, service_proxy, quality_slack)
@@ -53,10 +93,13 @@ def run_real(workflows: list[Workflow], method: str, seed: int, backend_config: 
             return Result("real", workflow.dataset, method, seed, len(backends), backend_config.get("concurrency", 1), workflow.workflow_id, decision.option.name, replica.replica_id, arrival, arrival, finish, finish-arrival, finish-arrival, decision.option.predicted_quality, 0, scheduler_ms, backend=backend_config["kind"], error=repr(exc))
 
     results = []
+    workflow_index = {workflow.workflow_id: index for index, workflow in enumerate(workflows)}
     with ThreadPoolExecutor(max_workers=backend_config.get("concurrency", 1)) as pool:
         futures = [pool.submit(execute, workflow) for workflow in workflows]
         for future in as_completed(futures):
             results.append(future.result())
+    for thread in background_threads:
+        thread.join()
     return sorted(results, key=lambda x: x.workflow_id)
 
 

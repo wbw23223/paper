@@ -1,0 +1,26 @@
+{
+  "kind": "sglang_openai",
+  "model": "/home/inspur-02/wbq/wsb/models/Qwen2.5-7B-Instruct",
+  "api_key": "EMPTY",
+  "endpoints": ["http://127.0.0.1:30000", "http://127.0.0.1:30001"],
+  "timeout_s": 600,
+  "retries": 1,
+  "stream": true,
+  "max_tokens": 128,
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "concurrency": 3,
+  "foreground_interval_s": 0.08,
+  "preserve_workflow_order": true,
+  "cache_prewarm_options": ["context_first_p0", "context_first_p1"],
+  "initial_replica_states": [
+    {"available_s": 0.0, "cached_option": "context_first_p0"},
+    {"available_s": 0.0, "cached_option": "context_first_p1"}
+  ],
+  "background_load": [
+    {"at_s": 0.00, "replica": 1, "prompt": "Summarize this independent background document.", "repeat": 900, "max_tokens": 1, "estimated_s": 0.22},
+    {"at_s": 0.24, "replica": 0, "prompt": "Continue the independent sequence:", "max_tokens": 96, "estimated_s": 0.24},
+    {"at_s": 0.52, "replica": 1, "prompt": "Extract keywords from this unrelated background text.", "repeat": 900, "max_tokens": 1, "estimated_s": 0.22}
+  ],
+  "chat_template_kwargs": {"enable_thinking": false}
+}
