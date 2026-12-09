@@ -50,7 +50,8 @@ def run_three_way(workflows: list[Workflow], backend_config: dict, output: Path,
     rows: list[Result] = []
     for round_index in range(rounds):
         trace = list(selected)
-        random.Random(seed + round_index).shuffle(trace)
+        if not backend_config.get("preserve_workflow_order", False):
+            random.Random(seed + round_index).shuffle(trace)
         # Rotate policy order to balance cache and thermal drift across methods.
         order = METHODS[round_index % len(METHODS):] + METHODS[:round_index % len(METHODS)]
         for method in order:
