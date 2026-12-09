@@ -3,6 +3,7 @@ from __future__ import annotations
 import threading
 import time
 import json
+import hashlib
 from urllib.request import urlopen
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
@@ -58,7 +59,12 @@ def run_real(workflows: list[Workflow], method: str, seed: int, backend_config: 
             with lock:
                 replicas[replica_id].available_s = max(finished, replicas[replica_id].available_s)
 
-    for event in backend_config.get("background_load", []):
+    background_load = backend_config.get("background_load", [])
+    variants = backend_config.get("background_load_variants")
+    if variants and workflows:
+        digest = hashlib.sha256(f"{seed}:{workflows[0].workflow_id}".encode()).hexdigest()
+        background_load = variants[int(digest[:16], 16) % len(variants)]
+    for event in background_load:
         thread = threading.Thread(target=run_background, args=(event,), daemon=True)
         thread.start()
         background_threads.append(thread)
