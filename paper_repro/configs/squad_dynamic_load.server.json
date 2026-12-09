@@ -18,9 +18,8 @@
     {"available_s": 0.0, "cached_option": "context_first_p1"}
   ],
   "background_load": [
-    {"at_s": 0.00, "replica": 1, "prompt": "Summarize this independent background document.", "repeat": 900, "max_tokens": 1, "estimated_s": 0.22},
-    {"at_s": 0.24, "replica": 0, "prompt": "Continue the independent sequence:", "max_tokens": 96, "estimated_s": 0.24},
-    {"at_s": 0.52, "replica": 1, "prompt": "Extract keywords from this unrelated background text.", "repeat": 900, "max_tokens": 1, "estimated_s": 0.22}
+    {"at_s": 0.00, "replica": 0, "prompt": "Summarize this independent background document.", "repeat": 250, "max_tokens": 1, "estimated_s": 0.012},
+    {"at_s": 0.32, "replica": 1, "prompt": "Extract keywords from this unrelated background text.", "repeat": 250, "max_tokens": 1, "estimated_s": 0.012}
   ],
   "chat_template_kwargs": {"enable_thinking": false}
 }
