@@ -46,6 +46,20 @@ AB/BA policy order across rounds, and reports paired JCT/TTFT improvements,
 95% bootstrap confidence intervals, win rate, decision disagreement, and
 scheduler overhead. Positive improvement means Joint is faster.
 
+Before the formal comparison, build a task-specific quality-feasible option
+set using real model outputs:
+
+```bash
+python -m paper_repro.tools.profile_options_real \
+  --backend-config backend.json --menu prepared/math24_menu.jsonl \
+  --gold prepared/math24_gold.jsonl --limit 24 --seed 101 \
+  --output-dir outputs/quality-profile
+```
+
+Only options that produce the verified gold answer are retained. Tasks with
+fewer than two correct options are excluded from the joint comparison. Use
+the generated `feasible_menu.jsonl` as the input to `quick-joint-real`.
+
 `vllm` and `sglang_openai` use `/v1/chat/completions`. Streaming is enabled
 by default to measure TTFT and requests `stream_options.include_usage`.
 `sglang_native` uses `/generate` and supports the patched
