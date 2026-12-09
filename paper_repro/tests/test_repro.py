@@ -6,6 +6,8 @@ from pathlib import Path
 from paper_repro.experiments import REGISTRY
 from paper_repro.statistics import summarize
 from paper_repro.workload import generate
+from paper_repro.tools.prepare_math import last_boxed, prepare
+from paper_repro.tools.evaluate_math import normalize
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,6 +39,10 @@ class ReproTests(unittest.TestCase):
         for seed in self.config["scale_seeds"]:
             for workers in self.config["scale_workers"]:
                 self.assertEqual(keys[(seed, workers, "CoFlow")], keys[(seed, workers, "CoFlow-Sequential")])
+
+    def test_nested_boxed_answer(self):
+        self.assertEqual(last_boxed(r"work \boxed{\frac{7}{27}}"), r"\frac{7}{27}")
+        self.assertEqual(normalize(r"FINAL_ANSWER: \boxed{\frac{7}{27}}"), "7/27")
 
 
 if __name__ == "__main__":

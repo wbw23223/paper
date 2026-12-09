@@ -30,6 +30,22 @@ python -m paper_repro.cli run-real --backend-config backend.json \
   --seed 11 --output paper_repro/outputs/real-math
 ```
 
+For a fast real-system comparison of sequential option-first selection and
+joint option-replica selection, use the paired crossover experiment:
+
+```bash
+python -m paper_repro.cli quick-joint-real \
+  --backend-config backend.json --menu /path/to/menu.jsonl --dataset MATH \
+  --limit 24 --rounds 3 --warmup 1 \
+  --output paper_repro/outputs/quick-joint
+```
+
+This requires at least two replica endpoints and at least two options per
+workflow. It uses the same prompts and seeds for both policies, alternates
+AB/BA policy order across rounds, and reports paired JCT/TTFT improvements,
+95% bootstrap confidence intervals, win rate, decision disagreement, and
+scheduler overhead. Positive improvement means Joint is faster.
+
 `vllm` and `sglang_openai` use `/v1/chat/completions`. Streaming is enabled
 by default to measure TTFT and requests `stream_options.include_usage`.
 `sglang_native` uses `/generate` and supports the patched

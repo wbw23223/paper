@@ -10,6 +10,7 @@ from .io import write_manifest, write_outputs
 from .statistics import summarize
 from .real_runner import doctor, run_real
 from .real_workload import load_menu
+from .quick_joint import run_quick_joint
 
 
 def load_config(path: Path) -> dict:
@@ -35,6 +36,16 @@ def parser() -> argparse.ArgumentParser:
     real_parser.add_argument("--seed", type=int, default=11)
     real_parser.add_argument("--quality-slack", type=float, default=0.02)
     real_parser.add_argument("--output", required=True, type=Path)
+    quick_joint = sub.add_parser("quick-joint-real", help="fast paired Sequential vs Joint experiment on real endpoints")
+    quick_joint.add_argument("--backend-config", required=True, type=Path)
+    quick_joint.add_argument("--menu", required=True, type=Path)
+    quick_joint.add_argument("--dataset", required=True)
+    quick_joint.add_argument("--output", required=True, type=Path)
+    quick_joint.add_argument("--rounds", type=int, default=3)
+    quick_joint.add_argument("--limit", type=int, default=24)
+    quick_joint.add_argument("--seed", type=int, default=11)
+    quick_joint.add_argument("--warmup", type=int, default=1)
+    quick_joint.add_argument("--quality-slack", type=float, default=0.02)
     for command in ("run", "run-all"):
         p = sub.add_parser(command)
         if command == "run":
@@ -66,6 +77,13 @@ def main() -> int:
         write_outputs(args.output, "real", results, summarize(results))
         print(f"[done] real: {len(results)} rows, {len(failed)} failures -> {args.output / 'real'}")
         return 3 if failed else 0
+    if args.command == "quick-joint-real":
+        backend_config = json.loads(args.backend_config.read_text(encoding="utf-8"))
+        workflows = load_menu(args.menu, args.dataset)
+        report = run_quick_joint(workflows, backend_config, args.output, args.rounds, args.limit, args.seed, args.quality_slack, args.warmup)
+        print(json.dumps(report, indent=2, sort_keys=True))
+        print(f"[done] quick joint report -> {args.output / 'report.md'}")
+        return 3 if report["failures"] else 0
     config = load_config(args.config)
     selected = [args.experiment] if args.command == "run" else list(REGISTRY)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")

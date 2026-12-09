@@ -2,9 +2,13 @@ import json
 import threading
 import time
 import unittest
+import tempfile
+from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from paper_repro.backends import GenerationRequest, create_backend
+from paper_repro.models import Option, Workflow
+from paper_repro.quick_joint import run_quick_joint
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -88,6 +92,24 @@ class BackendTests(unittest.TestCase):
     def test_health(self):
         backend = create_backend("vllm", self.url, timeout_s=5, retries=0)
         self.assertTrue(backend.health()["ok"])
+
+    def test_quick_joint_end_to_end(self):
+        workflows = [Workflow(
+            f"w{i}", "MATH", 0.0,
+            (Option("C1", 10, 2, 0.1, 1.0, "first"), Option("C2", 12, 2, 0.7, 1.0, "second")),
+        ) for i in range(4)]
+        config = {
+            "kind": "sglang_openai", "model": "mock", "api_key": "EMPTY",
+            "endpoints": [self.url, self.url], "timeout_s": 5, "retries": 0,
+            "stream": True, "max_tokens": 4, "temperature": 0.0, "top_p": 1.0,
+            "concurrency": 2,
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            report = run_quick_joint(workflows, config, Path(tmp), rounds=2, limit=4, warmup=0)
+            self.assertEqual(report["pairs"], 8)
+            self.assertTrue((Path(tmp) / "report.md").is_file())
+            manifest = json.loads((Path(tmp) / "manifest.json").read_text(encoding="utf-8"))
+            self.assertNotIn("api_key", manifest["backend"])
 
 
 if __name__ == "__main__":

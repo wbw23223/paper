@@ -40,6 +40,9 @@ def run_real(workflows: list[Workflow], method: str, seed: int, backend_config: 
         try:
             generated = backends[replica.replica_id].generate(request)
             finish = time.perf_counter() - started
+            with lock:
+                replica.cached_option = decision.option.name
+                replica.available_s = max(replica.available_s, finish)
             return Result("real", workflow.dataset, method, seed, len(backends), backend_config.get("concurrency", 1), workflow.workflow_id, decision.option.name, replica.replica_id, arrival, arrival, finish, finish-arrival, generated.ttft_s if generated.ttft_s is not None else generated.latency_s, decision.option.predicted_quality, generated.cached_tokens or 0, scheduler_ms, generated.prompt_tokens, generated.completion_tokens, generated.cached_tokens, generated.latency_s, backend_config["kind"], generated.text)
         except Exception as exc:
             finish = time.perf_counter() - started
