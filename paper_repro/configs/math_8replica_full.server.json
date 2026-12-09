@@ -1,0 +1,20 @@
+{
+  "kind": "sglang_openai",
+  "model": "/home/inspur-02/wbq/wsb/models/Qwen2.5-7B-Instruct",
+  "api_key": "EMPTY",
+  "endpoints": [
+    "http://127.0.0.1:30000", "http://127.0.0.1:30001",
+    "http://127.0.0.1:30002", "http://127.0.0.1:30003",
+    "http://127.0.0.1:30004", "http://127.0.0.1:30005",
+    "http://127.0.0.1:30006", "http://127.0.0.1:30007"
+  ],
+  "timeout_s": 600,
+  "retries": 1,
+  "stream": true,
+  "max_tokens": 1024,
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "concurrency": 16,
+  "preserve_workflow_order": false,
+  "chat_template_kwargs": {"enable_thinking": false}
+}
