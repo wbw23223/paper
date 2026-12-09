@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "name": "infocom-submission-experiments",
+  "runner": "coflow-exp-v1/scripts/run_math_6methods_doc_v3.py",
+  "datasets": ["math50", "humaneval_full", "livebench30"],
+  "methods": ["vanilla", "dyflow", "kvflow", "dualmap", "coflow"],
+  "seeds": [11, 22, 33],
+  "concurrency": [24],
+  "workers": [8],
+  "metrics": ["mean_jct_s", "p95_jct_s", "ttft_s", "workflow_per_s", "quality"],
+  "groups": {
+    "main": {
+      "description": "Table II end-to-end serving comparison",
+      "datasets": ["math50", "humaneval_full", "livebench30"],
+      "methods": ["vanilla", "dyflow", "kvflow", "dualmap", "coflow"],
+      "concurrency": [24],
+      "workers": [8],
+      "seeds": [11, 22, 33]
+    },
+    "load": {
+      "description": "Figure 4 load sensitivity",
+      "concurrency": [4, 8, 16, 24, 32, 48]
+    },
+    "joint_scaleout": {
+      "description": "Table IV joint versus sequential and Figure 7 replay",
+      "datasets": ["math50"],
+      "methods": ["coflow_sequential", "coflow"],
+      "workers": [8, 16, 32, 64],
+      "seeds": [11, 22, 33, 44, 55]
+    }
+  }
+}
+

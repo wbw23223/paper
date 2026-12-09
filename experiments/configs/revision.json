@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "name": "post-review-revision-experiments",
+  "runner": "coflow-exp-v1/scripts/run_math_6methods_doc_v3.py",
+  "datasets": ["math", "humaneval", "pubmedqa", "agent_trace"],
+  "methods": ["static", "dyflow", "kvflow", "dualmap", "coflow_sequential", "coflow"],
+  "seeds": [11, 22, 33, 44, 55],
+  "concurrency": [8, 24, 48],
+  "workers": [8],
+  "metrics": [
+    "mean_jct_s", "p50_jct_s", "p95_jct_s", "ttft_s", "workflow_per_s",
+    "quality", "scheduler_overhead_ms", "state_staleness_ms"
+  ],
+  "groups": {
+    "joint_benefit_regimes": {
+      "description": "Find when option-replica coupling is material, using controlled queue skew, cache skew, and option diversity",
+      "datasets": ["math", "agent_trace"],
+      "methods": ["coflow_sequential", "coflow"],
+      "concurrency": [8, 24, 48],
+      "workers": [8, 16, 32, 64],
+      "factors": {
+        "queue_skew": [0.0, 0.5, 1.0],
+        "cache_skew": [0.0, 0.5, 1.0],
+        "option_cost_cv": [0.1, 0.5, 1.0]
+      }
+    },
+    "estimation_robustness": {
+      "description": "Sensitivity to remaining-JCT and service-demand prediction error",
+      "methods": ["coflow_sequential", "coflow"],
+      "error_model": ["none", "gaussian", "biased", "stale"],
+      "error_level": [0.0, 0.1, 0.2, 0.4, 0.8]
+    },
+    "generator_contract": {
+      "description": "Measure feasible-set coverage, calibration, violations, and runtime verification cost",
+      "metrics": ["option_recall", "quality_ece", "quality_violation_rate", "verification_ms", "fallback_rate"]
+    },
+    "real_agent_workload": {
+      "description": "Replay real agent traces including tool-call delays, branching, and heterogeneous request lengths",
+      "datasets": ["agent_trace"],
+      "concurrency": [8, 24, 48]
+    },
+    "system_scale": {
+      "description": "Larger request counts, five seeds, and real-system/replay separation",
+      "request_count": [500, 2000],
+      "workers": [8, 16, 32, 64],
+      "seeds": [11, 22, 33, 44, 55]
+    }
+  }
+}
+
