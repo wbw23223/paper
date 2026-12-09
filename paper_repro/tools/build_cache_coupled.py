@@ -28,12 +28,12 @@ def main() -> int:
             words = seed_text.split()
             prefix_words = args.prefix_words if name == "cache_A" else max(400, args.prefix_words * 2 // 3)
             prefix = " ".join((words * ((prefix_words + len(words) - 1) // len(words)))[:prefix_words])
-            unique_pad = (("task-specific verification note " + str(index) + " ") * 125) if name == "cache_A" else ""
-            prompt = prefix + "\nCACHE_BOUNDARY\n" + unique_pad + base + "\nReturn a concise derivation and FINAL_ANSWER: \\boxed{...}."
+            unique_pad = (("task-specific verification note " + str(index) + " ") * 250) if name == "cache_A" else ""
+            prompt = prefix + "\nCACHE_BOUNDARY\n" + unique_pad + base + "\nReturn exactly one line: FINAL_ANSWER: \\boxed{...}. Do not include reasoning."
             options[name] = {
                 "prompt_text": prompt,
                 "prompt_tokens": len(prompt.split()),
-                "predicted_decode_tokens": 128,
+                "predicted_decode_tokens": 16,
                 "prefix_stability": 0.82,
                 "predicted_quality": 1.0,
             }
