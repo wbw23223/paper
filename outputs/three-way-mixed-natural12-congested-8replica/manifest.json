@@ -1,0 +1,124 @@
+{
+  "backend": {
+    "background_load_variants": [
+      [
+        {
+          "at_s": 0.0,
+          "estimated_s": 0.12,
+          "max_tokens": 32,
+          "prompt": "Summarize this unrelated background document.",
+          "repeat": 600,
+          "replica": 0
+        }
+      ],
+      [
+        {
+          "at_s": 0.0,
+          "estimated_s": 0.12,
+          "max_tokens": 32,
+          "prompt": "Summarize this unrelated background document.",
+          "repeat": 600,
+          "replica": 1
+        }
+      ],
+      [
+        {
+          "at_s": 0.0,
+          "estimated_s": 0.12,
+          "max_tokens": 32,
+          "prompt": "Summarize this unrelated background document.",
+          "repeat": 600,
+          "replica": 2
+        }
+      ],
+      [
+        {
+          "at_s": 0.0,
+          "estimated_s": 0.12,
+          "max_tokens": 32,
+          "prompt": "Summarize this unrelated background document.",
+          "repeat": 600,
+          "replica": 3
+        }
+      ]
+    ],
+    "cache_prewarm_options": [
+      "cache_A",
+      "cache_B",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "concurrency": 1,
+    "endpoints": [
+      "http://127.0.0.1:30000",
+      "http://127.0.0.1:30001",
+      "http://127.0.0.1:30002",
+      "http://127.0.0.1:30003",
+      "http://127.0.0.1:30004",
+      "http://127.0.0.1:30005",
+      "http://127.0.0.1:30006",
+      "http://127.0.0.1:30007"
+    ],
+    "foreground_start_delay_s": 0.01,
+    "initial_replica_states": [
+      {
+        "available_s": 0.0,
+        "cached_option": "cache_A"
+      },
+      {
+        "available_s": 0.0,
+        "cached_option": "cache_B"
+      },
+      {
+        "available_s": 0.0,
+        "cached_option": null
+      },
+      {
+        "available_s": 0.0,
+        "cached_option": null
+      },
+      {
+        "available_s": 0.0,
+        "cached_option": null
+      },
+      {
+        "available_s": 0.0,
+        "cached_option": null
+      },
+      {
+        "available_s": 0.0,
+        "cached_option": null
+      },
+      {
+        "available_s": 0.0,
+        "cached_option": null
+      }
+    ],
+    "kind": "sglang_openai",
+    "max_tokens": 128,
+    "model": "/home/inspur-02/wbq/wsb/models/Qwen2.5-7B-Instruct",
+    "online_load_cost_s": 0.05,
+    "preserve_workflow_order": true,
+    "reset_cache_per_workflow": true,
+    "retries": 1,
+    "stream": true,
+    "temperature": 0.0,
+    "timeout_s": 600,
+    "top_p": 1.0
+  },
+  "limit": 12,
+  "methods": [
+    "CoFlow-Sequential",
+    "CoFlow-Replica-First",
+    "CoFlow"
+  ],
+  "rounds": 5,
+  "seed": 2203
+}
