@@ -1,0 +1,23 @@
+{
+  "candidate_tasks": 12,
+  "correct_requests": 111,
+  "families": [
+    "fewshot_algebra",
+    "fewshot_concise",
+    "fewshot_structured",
+    "fewshot_verify"
+  ],
+  "prefix_tokens": {
+    "fewshot_algebra": 600,
+    "fewshot_concise": 839,
+    "fewshot_structured": 283,
+    "fewshot_verify": 1544
+  },
+  "requests": 144,
+  "seeds": [
+    101,
+    102,
+    103
+  ],
+  "stable_tasks": 9
+}

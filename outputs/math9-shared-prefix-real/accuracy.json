@@ -1,0 +1,22 @@
+{
+  "COFLOW-Batch": {
+    "accuracy_pct": 100.0,
+    "correct": 27,
+    "samples": 27
+  },
+  "Joint-Greedy": {
+    "accuracy_pct": 100.0,
+    "correct": 27,
+    "samples": 27
+  },
+  "Option-First": {
+    "accuracy_pct": 100.0,
+    "correct": 27,
+    "samples": 27
+  },
+  "Replica-First": {
+    "accuracy_pct": 100.0,
+    "correct": 27,
+    "samples": 27
+  }
+}
