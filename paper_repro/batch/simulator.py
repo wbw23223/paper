@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import statistics
+import time
 from dataclasses import replace
 
 from .models import BatchTask, ReplicaSnapshot
@@ -12,12 +13,15 @@ def run_simulation(tasks: list[BatchTask], replicas: list[ReplicaSnapshot], meth
     scheduler = BatchScheduler()
     rows = []
     round_index = 0
+    consecutive_empty_rounds = 0
     pending = list(tasks)
     while pending:
         ready = pending[:batch_size]
         pending = pending[batch_size:]
         task_by_id = {task.task_id: task for task in ready}
+        scheduler_started = time.perf_counter()
         schedule = scheduler.schedule(method, ready, replicas)
+        scheduler_ms = (time.perf_counter() - scheduler_started) * 1000
         selected_ids = set()
         for pair in schedule.selected:
             selected_ids.add(pair.task_id)
@@ -37,12 +41,17 @@ def run_simulation(tasks: list[BatchTask], replicas: list[ReplicaSnapshot], meth
                 "deferred": False,
                 "schedule_predicted_utility_s": schedule.predicted_utility_s,
                 "schedule_diagnostics": schedule.diagnostics,
+                "scheduler_ms": scheduler_ms,
             })
         deferred = [task for task in ready if task.task_id not in selected_ids]
         for task in deferred:
             pending.append(replace(task, deferral_age=task.deferral_age + 1, deferral_cost_s=task.deferral_cost_s * 2))
         if deferred and not schedule.selected:
-            raise RuntimeError("scheduler made no progress; increase service_budget_s")
+            consecutive_empty_rounds += 1
+            if consecutive_empty_rounds > 64:
+                raise RuntimeError("scheduler made no progress for 64 rounds; check service budgets and utilities")
+        else:
+            consecutive_empty_rounds = 0
         round_index += 1
     jcts = [row["jct_s"] for row in rows]
     report = {
