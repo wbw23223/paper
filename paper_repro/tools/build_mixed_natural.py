@@ -26,10 +26,18 @@ def main() -> int:
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--per-dataset", type=int, default=6)
     parser.add_argument("--seed", type=int, default=2201)
+    parser.add_argument("--exclude-menu", type=Path)
     args = parser.parse_args()
     rng = random.Random(args.seed)
-    squad = [row for row in rows(args.squad) if any(name.startswith("context_first") for name in row["candidates"]) and any(name.startswith("question_first") for name in row["candidates"])]
-    wiki = [row for row in rows(args.wiki) if "support_only" in row["candidates"] and any(name in row["candidates"] for name in ("full_context", "support_reverse"))]
+    excluded = set()
+    if args.exclude_menu:
+        for row in rows(args.exclude_menu):
+            task_id = row["task_id"]
+            for prefix in ("squadmix_", "wikimix_"):
+                if task_id.startswith(prefix): task_id = task_id[len(prefix):]
+            excluded.add(task_id)
+    squad = [row for row in rows(args.squad) if row["task_id"] not in excluded and any(name.startswith("context_first") for name in row["candidates"]) and any(name.startswith("question_first") for name in row["candidates"])]
+    wiki = [row for row in rows(args.wiki) if row["task_id"] not in excluded and "support_only" in row["candidates"] and any(name in row["candidates"] for name in ("full_context", "support_reverse"))]
     if len(squad) < args.per_dataset or len(wiki) < args.per_dataset:
         raise ValueError(f"insufficient compatible tasks: squad={len(squad)}, wiki={len(wiki)}, requested={args.per_dataset}")
     rng.shuffle(squad); rng.shuffle(wiki)
