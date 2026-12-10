@@ -1,0 +1,33 @@
+{
+  "kind": "sglang_openai",
+  "model": "/path/to/model",
+  "api_key": "EMPTY",
+  "endpoints": [
+    "http://127.0.0.1:30000",
+    "http://127.0.0.1:30001"
+  ],
+  "timeout_s": 600,
+  "retries": 1,
+  "stream": true,
+  "max_tokens": 128,
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "online_load_cost_s": 0.15,
+  "scheduling_round_interval_s": 0.1,
+  "service_budget_s": 1.0,
+  "prefill_s_per_token": 0.0002,
+  "admission_margin_s": 0.01,
+  "replicas": [
+    {
+      "queue_wait_s": 0.0,
+      "service_budget_s": 1.0,
+      "cached_prefix_tokens": {"cache_A": 512, "cache_B": 0}
+    },
+    {
+      "queue_wait_s": 0.0,
+      "service_budget_s": 1.0,
+      "cached_prefix_tokens": {"cache_A": 0, "cache_B": 512}
+    }
+  ],
+  "chat_template_kwargs": {"enable_thinking": false}
+}
