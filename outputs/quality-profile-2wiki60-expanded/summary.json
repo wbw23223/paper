@@ -1,0 +1,8 @@
+{
+  "tasks_profiled": 60,
+  "option_requests": 180,
+  "correct_option_outputs": 86,
+  "tasks_with_two_feasible_options": 30,
+  "tasks_skipped": 30,
+  "request_failures": 0
+}

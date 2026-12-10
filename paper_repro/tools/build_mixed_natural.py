@@ -28,7 +28,10 @@ def main() -> int:
     parser.add_argument("--seed", type=int, default=2201)
     args = parser.parse_args()
     rng = random.Random(args.seed)
-    squad, wiki = rows(args.squad), rows(args.wiki)
+    squad = [row for row in rows(args.squad) if any(name.startswith("context_first") for name in row["candidates"]) and any(name.startswith("question_first") for name in row["candidates"])]
+    wiki = [row for row in rows(args.wiki) if "support_only" in row["candidates"] and any(name in row["candidates"] for name in ("full_context", "support_reverse"))]
+    if len(squad) < args.per_dataset or len(wiki) < args.per_dataset:
+        raise ValueError(f"insufficient compatible tasks: squad={len(squad)}, wiki={len(wiki)}, requested={args.per_dataset}")
     rng.shuffle(squad); rng.shuffle(wiki)
     output = []
     for row in squad[:args.per_dataset]:

@@ -1,0 +1,30 @@
+{
+  "excluded_groups": 3,
+  "groups": 147,
+  "joint_vs_CoFlow-Replica-First": {
+    "ci95_high_pct": 0.031477637542940924,
+    "ci95_low_pct": -1.8734853460874636,
+    "mean_jct_improvement_pct": -0.9110398458606439,
+    "win_rate_pct": 48.29931972789116
+  },
+  "joint_vs_CoFlow-Sequential": {
+    "ci95_high_pct": 4.356920612901745,
+    "ci95_low_pct": 1.0392461876391088,
+    "mean_jct_improvement_pct": 2.540615357402052,
+    "win_rate_pct": 53.74149659863946
+  },
+  "methods": {
+    "CoFlow": {
+      "accuracy_pct": 100.0,
+      "mean_jct_s": 0.2242268422059398
+    },
+    "CoFlow-Replica-First": {
+      "accuracy_pct": 100.0,
+      "mean_jct_s": 0.22254748040648673
+    },
+    "CoFlow-Sequential": {
+      "accuracy_pct": 100.0,
+      "mean_jct_s": 0.2382256921022801
+    }
+  }
+}
