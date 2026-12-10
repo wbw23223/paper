@@ -1,0 +1,40 @@
+{
+  "kind": "sglang_openai",
+  "model": "/home/inspur-02/wbq/wsb/models/Qwen2.5-7B-Instruct",
+  "api_key": "EMPTY",
+  "endpoints": [
+    "http://127.0.0.1:30000", "http://127.0.0.1:30001",
+    "http://127.0.0.1:30002", "http://127.0.0.1:30003",
+    "http://127.0.0.1:30004", "http://127.0.0.1:30005",
+    "http://127.0.0.1:30006", "http://127.0.0.1:30007"
+  ],
+  "timeout_s": 600,
+  "retries": 1,
+  "stream": true,
+  "max_tokens": 128,
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "concurrency": 1,
+  "foreground_start_delay_s": 0.01,
+  "online_load_cost_s": 0.05,
+  "preserve_workflow_order": true,
+  "reset_cache_per_workflow": true,
+  "cache_prewarm_options": ["cache_A", "cache_B", null, null, null, null, null, null],
+  "initial_replica_states": [
+    {"available_s": 0.0, "cached_option": "cache_A"},
+    {"available_s": 0.0, "cached_option": "cache_B"},
+    {"available_s": 0.0, "cached_option": null},
+    {"available_s": 0.0, "cached_option": null},
+    {"available_s": 0.0, "cached_option": null},
+    {"available_s": 0.0, "cached_option": null},
+    {"available_s": 0.0, "cached_option": null},
+    {"available_s": 0.0, "cached_option": null}
+  ],
+  "background_load_variants": [
+    [{"at_s": 0.0, "replica": 0, "prompt": "Summarize this unrelated background document.", "repeat": 600, "max_tokens": 32, "estimated_s": 0.12}],
+    [{"at_s": 0.0, "replica": 1, "prompt": "Summarize this unrelated background document.", "repeat": 600, "max_tokens": 32, "estimated_s": 0.12}],
+    [{"at_s": 0.0, "replica": 2, "prompt": "Summarize this unrelated background document.", "repeat": 600, "max_tokens": 32, "estimated_s": 0.12}],
+    [{"at_s": 0.0, "replica": 3, "prompt": "Summarize this unrelated background document.", "repeat": 600, "max_tokens": 32, "estimated_s": 0.12}]
+  ],
+  "chat_template_kwargs": {"enable_thinking": false}
+}
