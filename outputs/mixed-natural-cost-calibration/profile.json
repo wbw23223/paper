@@ -1,0 +1,322 @@
+{
+  "measurements": [
+    {
+      "candidate_id": "cache_A",
+      "cold_ttft_s": 0.07693207205738872,
+      "dataset": "SQuAD-v1.1",
+      "prompt_tokens": 512,
+      "repeat": 0,
+      "task_id": "squadmix_squad_5726b929f1498d1400e8e8e8",
+      "warm_ttft_s": 0.03526079095900059
+    },
+    {
+      "candidate_id": "cache_A",
+      "cold_ttft_s": 0.07050143799278885,
+      "dataset": "SQuAD-v1.1",
+      "prompt_tokens": 512,
+      "repeat": 1,
+      "task_id": "squadmix_squad_5726b929f1498d1400e8e8e8",
+      "warm_ttft_s": 0.03506422997452319
+    },
+    {
+      "candidate_id": "cache_B",
+      "cold_ttft_s": 0.06021596607752144,
+      "dataset": "SQuAD-v1.1",
+      "prompt_tokens": 512,
+      "repeat": 0,
+      "task_id": "squadmix_squad_5726b929f1498d1400e8e8e8",
+      "warm_ttft_s": 0.035876934067346156
+    },
+    {
+      "candidate_id": "cache_B",
+      "cold_ttft_s": 0.06074019207153469,
+      "dataset": "SQuAD-v1.1",
+      "prompt_tokens": 512,
+      "repeat": 1,
+      "task_id": "squadmix_squad_5726b929f1498d1400e8e8e8",
+      "warm_ttft_s": 0.03376266697887331
+    },
+    {
+      "candidate_id": "cache_A",
+      "cold_ttft_s": 0.0677657809574157,
+      "dataset": "SQuAD-v1.1",
+      "prompt_tokens": 575,
+      "repeat": 0,
+      "task_id": "squadmix_squad_5726bc1add62a815002e8ea7",
+      "warm_ttft_s": 0.037131757009774446
+    },
+    {
+      "candidate_id": "cache_A",
+      "cold_ttft_s": 0.06758252007421106,
+      "dataset": "SQuAD-v1.1",
+      "prompt_tokens": 575,
+      "repeat": 1,
+      "task_id": "squadmix_squad_5726bc1add62a815002e8ea7",
+      "warm_ttft_s": 0.03896888194140047
+    },
+    {
+      "candidate_id": "cache_B",
+      "cold_ttft_s": 0.06754656904377043,
+      "dataset": "SQuAD-v1.1",
+      "prompt_tokens": 575,
+      "repeat": 0,
+      "task_id": "squadmix_squad_5726bc1add62a815002e8ea7",
+      "warm_ttft_s": 0.036412441986612976
+    },
+    {
+      "candidate_id": "cache_B",
+      "cold_ttft_s": 0.06887626403477043,
+      "dataset": "SQuAD-v1.1",
+      "prompt_tokens": 575,
+      "repeat": 1,
+      "task_id": "squadmix_squad_5726bc1add62a815002e8ea7",
+      "warm_ttft_s": 0.03747456497512758
+    },
+    {
+      "candidate_id": "cache_A",
+      "cold_ttft_s": 0.09260927594732493,
+      "dataset": "2WikiMultiHopQA",
+      "prompt_tokens": 794,
+      "repeat": 0,
+      "task_id": "wikimix_2wiki_ada1b358085211ebbd58ac1f6bf848b6",
+      "warm_ttft_s": 0.03705912490841001
+    },
+    {
+      "candidate_id": "cache_A",
+      "cold_ttft_s": 0.0920614399947226,
+      "dataset": "2WikiMultiHopQA",
+      "prompt_tokens": 794,
+      "repeat": 1,
+      "task_id": "wikimix_2wiki_ada1b358085211ebbd58ac1f6bf848b6",
+      "warm_ttft_s": 0.03461428498849273
+    },
+    {
+      "candidate_id": "cache_B",
+      "cold_ttft_s": 0.11044582794420421,
+      "dataset": "2WikiMultiHopQA",
+      "prompt_tokens": 928,
+      "repeat": 0,
+      "task_id": "wikimix_2wiki_ada1b358085211ebbd58ac1f6bf848b6",
+      "warm_ttft_s": 0.0362015439895913
+    },
+    {
+      "candidate_id": "cache_B",
+      "cold_ttft_s": 0.10963215096853673,
+      "dataset": "2WikiMultiHopQA",
+      "prompt_tokens": 928,
+      "repeat": 1,
+      "task_id": "wikimix_2wiki_ada1b358085211ebbd58ac1f6bf848b6",
+      "warm_ttft_s": 0.03583332197740674
+    },
+    {
+      "candidate_id": "cache_A",
+      "cold_ttft_s": 0.03215455205645412,
+      "dataset": "2WikiMultiHopQA",
+      "prompt_tokens": 123,
+      "repeat": 0,
+      "task_id": "wikimix_2wiki_a0065fe9085f11ebbd5dac1f6bf848b6",
+      "warm_ttft_s": 0.038585091941058636
+    },
+    {
+      "candidate_id": "cache_A",
+      "cold_ttft_s": 0.03171595500316471,
+      "dataset": "2WikiMultiHopQA",
+      "prompt_tokens": 123,
+      "repeat": 1,
+      "task_id": "wikimix_2wiki_a0065fe9085f11ebbd5dac1f6bf848b6",
+      "warm_ttft_s": 0.04051852400880307
+    },
+    {
+      "candidate_id": "cache_B",
+      "cold_ttft_s": 0.03303766902536154,
+      "dataset": "2WikiMultiHopQA",
+      "prompt_tokens": 123,
+      "repeat": 0,
+      "task_id": "wikimix_2wiki_a0065fe9085f11ebbd5dac1f6bf848b6",
+      "warm_ttft_s": 0.044802634976804256
+    },
+    {
+      "candidate_id": "cache_B",
+      "cold_ttft_s": 0.032089335029013455,
+      "dataset": "2WikiMultiHopQA",
+      "prompt_tokens": 123,
+      "repeat": 1,
+      "task_id": "wikimix_2wiki_a0065fe9085f11ebbd5dac1f6bf848b6",
+      "warm_ttft_s": 0.04405217990279198
+    },
+    {
+      "candidate_id": "cache_A",
+      "cold_ttft_s": 0.06915428396314383,
+      "dataset": "2WikiMultiHopQA",
+      "prompt_tokens": 461,
+      "repeat": 0,
+      "task_id": "wikimix_2wiki_633132f008b711ebbd88ac1f6bf848b6",
+      "warm_ttft_s": 0.04165965795982629
+    },
+    {
+      "candidate_id": "cache_A",
+      "cold_ttft_s": 0.06773228198289871,
+      "dataset": "2WikiMultiHopQA",
+      "prompt_tokens": 461,
+      "repeat": 1,
+      "task_id": "wikimix_2wiki_633132f008b711ebbd88ac1f6bf848b6",
+      "warm_ttft_s": 0.03937937202863395
+    },
+    {
+      "candidate_id": "cache_B",
+      "cold_ttft_s": 0.08859533700160682,
+      "dataset": "2WikiMultiHopQA",
+      "prompt_tokens": 641,
+      "repeat": 0,
+      "task_id": "wikimix_2wiki_633132f008b711ebbd88ac1f6bf848b6",
+      "warm_ttft_s": 0.03475748701021075
+    },
+    {
+      "candidate_id": "cache_B",
+      "cold_ttft_s": 0.08833024301566184,
+      "dataset": "2WikiMultiHopQA",
+      "prompt_tokens": 641,
+      "repeat": 1,
+      "task_id": "wikimix_2wiki_633132f008b711ebbd88ac1f6bf848b6",
+      "warm_ttft_s": 0.03540101298131049
+    },
+    {
+      "candidate_id": "cache_A",
+      "cold_ttft_s": 0.06090530101209879,
+      "dataset": "SQuAD-v1.1",
+      "prompt_tokens": 507,
+      "repeat": 0,
+      "task_id": "squadmix_squad_5726b718dd62a815002e8dc1",
+      "warm_ttft_s": 0.03446923301089555
+    },
+    {
+      "candidate_id": "cache_A",
+      "cold_ttft_s": 0.06221382797230035,
+      "dataset": "SQuAD-v1.1",
+      "prompt_tokens": 507,
+      "repeat": 1,
+      "task_id": "squadmix_squad_5726b718dd62a815002e8dc1",
+      "warm_ttft_s": 0.037013427936472
+    },
+    {
+      "candidate_id": "cache_B",
+      "cold_ttft_s": 0.061072791926562786,
+      "dataset": "SQuAD-v1.1",
+      "prompt_tokens": 507,
+      "repeat": 0,
+      "task_id": "squadmix_squad_5726b718dd62a815002e8dc1",
+      "warm_ttft_s": 0.03910094604361802
+    },
+    {
+      "candidate_id": "cache_B",
+      "cold_ttft_s": 0.06092132302001119,
+      "dataset": "SQuAD-v1.1",
+      "prompt_tokens": 507,
+      "repeat": 1,
+      "task_id": "squadmix_squad_5726b718dd62a815002e8dc1",
+      "warm_ttft_s": 0.03995154099538922
+    },
+    {
+      "candidate_id": "cache_A",
+      "cold_ttft_s": 0.060897432966157794,
+      "dataset": "SQuAD-v1.1",
+      "prompt_tokens": 503,
+      "repeat": 0,
+      "task_id": "squadmix_squad_5726b929f1498d1400e8e8e9",
+      "warm_ttft_s": 0.037830234970897436
+    },
+    {
+      "candidate_id": "cache_A",
+      "cold_ttft_s": 0.06050376396160573,
+      "dataset": "SQuAD-v1.1",
+      "prompt_tokens": 503,
+      "repeat": 1,
+      "task_id": "squadmix_squad_5726b929f1498d1400e8e8e9",
+      "warm_ttft_s": 0.037399542052298784
+    },
+    {
+      "candidate_id": "cache_B",
+      "cold_ttft_s": 0.06062467396259308,
+      "dataset": "SQuAD-v1.1",
+      "prompt_tokens": 503,
+      "repeat": 0,
+      "task_id": "squadmix_squad_5726b929f1498d1400e8e8e9",
+      "warm_ttft_s": 0.03845402703154832
+    },
+    {
+      "candidate_id": "cache_B",
+      "cold_ttft_s": 0.06043438194319606,
+      "dataset": "SQuAD-v1.1",
+      "prompt_tokens": 503,
+      "repeat": 1,
+      "task_id": "squadmix_squad_5726b929f1498d1400e8e8e9",
+      "warm_ttft_s": 0.03774272603914142
+    },
+    {
+      "candidate_id": "cache_A",
+      "cold_ttft_s": 0.047507618088275194,
+      "dataset": "2WikiMultiHopQA",
+      "prompt_tokens": 245,
+      "repeat": 0,
+      "task_id": "wikimix_2wiki_5b6b8c02089711ebbd77ac1f6bf848b6",
+      "warm_ttft_s": 0.03649292199406773
+    },
+    {
+      "candidate_id": "cache_A",
+      "cold_ttft_s": 0.046755661023780704,
+      "dataset": "2WikiMultiHopQA",
+      "prompt_tokens": 245,
+      "repeat": 1,
+      "task_id": "wikimix_2wiki_5b6b8c02089711ebbd77ac1f6bf848b6",
+      "warm_ttft_s": 0.03797019808553159
+    },
+    {
+      "candidate_id": "cache_B",
+      "cold_ttft_s": 0.04677916201762855,
+      "dataset": "2WikiMultiHopQA",
+      "prompt_tokens": 245,
+      "repeat": 0,
+      "task_id": "wikimix_2wiki_5b6b8c02089711ebbd77ac1f6bf848b6",
+      "warm_ttft_s": 0.039589920081198215
+    },
+    {
+      "candidate_id": "cache_B",
+      "cold_ttft_s": 0.04700532497372478,
+      "dataset": "2WikiMultiHopQA",
+      "prompt_tokens": 245,
+      "repeat": 1,
+      "task_id": "wikimix_2wiki_5b6b8c02089711ebbd77ac1f6bf848b6",
+      "warm_ttft_s": 0.04162134195212275
+    }
+  ],
+  "models": {
+    "2WikiMultiHopQA|cache_A": {
+      "cold_base_s": 0.023971428851578762,
+      "cold_per_token_s": 8.86998266318961e-05,
+      "samples": 8,
+      "warm_base_s": 0.039872927232106906,
+      "warm_per_token_s": 0.0
+    },
+    "2WikiMultiHopQA|cache_B": {
+      "cold_base_s": 0.022494867153130697,
+      "cold_per_token_s": 9.704597644571305e-05,
+      "samples": 8,
+      "warm_base_s": 0.044100499351602054,
+      "warm_per_token_s": 0.0
+    },
+    "SQuAD-v1.1|cache_A": {
+      "cold_base_s": 0.038809327310774966,
+      "cold_per_token_s": 5.169945601043569e-05,
+      "samples": 8,
+      "warm_base_s": 0.023899637278447402,
+      "warm_per_token_s": 2.4306389992294525e-05
+    },
+    "SQuAD-v1.1|cache_B": {
+      "cold_base_s": 0.004856540010919896,
+      "cold_per_token_s": 0.00011005718693195062,
+      "samples": 8,
+      "warm_base_s": 0.04384633172313992,
+      "warm_per_token_s": 0.0
+    }
+  }
+}
