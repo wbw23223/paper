@@ -6,7 +6,7 @@ import random
 import statistics
 from pathlib import Path
 
-from paper_repro.batch.io import load_replicas, load_tasks, write_json
+from paper_repro.batch.io import load_replicas, load_tasks, validate_formal_inputs, write_json
 from paper_repro.batch.real_runner import run_real_batches
 from paper_repro.batch.simulator import run_simulation
 
@@ -26,12 +26,15 @@ def main() -> int:
     parser.add_argument("--rounds", type=int, default=1)
     parser.add_argument("--seed", type=int, default=2401)
     parser.add_argument("--quality-slack", type=float, default=0.0)
+    parser.add_argument("--formal", action="store_true", help="reject all placeholder/default cost and workflow fields")
     args = parser.parse_args()
 
     config = json.loads(args.config.read_text(encoding="utf-8"))
     source_tasks = load_tasks(args.menu, args.quality_slack)
     if args.limit is not None:
         source_tasks = source_tasks[:args.limit]
+    if args.formal:
+        validate_formal_inputs(source_tasks, load_replicas(config), config)
     args.output.mkdir(parents=True, exist_ok=True)
     all_rows, reports = [], []
     for round_index in range(args.rounds):
@@ -68,15 +71,19 @@ def main() -> int:
                 if joint and other and other["jct_s"] > 0:
                     gains.append(100.0 * (other["jct_s"] - joint["jct_s"]) / other["jct_s"])
         if gains:
+            rng = random.Random(args.seed + len(baseline))
+            bootstrap = sorted(statistics.fmean(rng.choice(gains) for _ in gains) for _ in range(10_000))
             paired[f"{joint_name}_vs_{baseline}"] = {
                 "groups": len(gains),
                 "mean_jct_improvement_pct": statistics.fmean(gains),
+                "ci95_low_pct": bootstrap[250],
+                "ci95_high_pct": bootstrap[9749],
                 "win_rate_pct": 100.0 * sum(value > 0 for value in gains) / len(gains),
             }
     write_json(args.output / "report.json", {"runs": reports, "paired": paired})
     write_json(args.output / "manifest.json", {
         "mode": args.mode, "methods": args.methods, "batch_size": args.batch_size,
-        "limit": args.limit, "rounds": args.rounds, "seed": args.seed,
+        "limit": args.limit, "rounds": args.rounds, "seed": args.seed, "formal": args.formal,
         "config": {key: value for key, value in config.items() if key != "api_key"},
     })
     print(json.dumps({"runs": reports, "paired": paired}, ensure_ascii=False, indent=2))

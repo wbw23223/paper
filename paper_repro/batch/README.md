@@ -88,6 +88,11 @@ python -m paper_repro.tools.run_batch_experiment \
   --output outputs/batch-real
 ```
 
+Add `--formal` for any result intended for the paper. Formal mode rejects
+legacy defaults and requires explicit `quality_target`, `reference_jct_s`,
+`deferral_cost_s`, per-option `post_jct_s` and `decode_time_s`, service
+budgets, and at least one declared cache-prefix state.
+
 For a fair formal comparison, each policy must start from the same queue and
 cache snapshot. The real runner flushes caches before every method by default.
 Set `cache_prewarm_prompts` to one string (or null) per replica to reconstruct

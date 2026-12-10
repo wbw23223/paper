@@ -2,6 +2,7 @@ import unittest
 import random
 
 from paper_repro.batch.cost import CostModel
+from paper_repro.batch.io import validate_formal_inputs
 from paper_repro.batch.models import BatchTask, ExecutionOption, ReplicaSnapshot
 from paper_repro.batch.scheduler import BatchScheduler
 
@@ -42,6 +43,10 @@ class BatchSchedulerTests(unittest.TestCase):
             with self.subTest(method=method):
                 schedule = scheduler.schedule(method, self.tasks, self.replicas)
                 schedule.validate(self.tasks, self.replicas)
+
+    def test_formal_validation_rejects_smoke_defaults(self):
+        with self.assertRaisesRegex(ValueError, "formal batch input validation failed"):
+            validate_formal_inputs(self.tasks, self.replicas, {})
 
     def test_coflow_and_exact_respect_capacity(self):
         try:

@@ -73,6 +73,27 @@ def load_replicas(config: dict) -> list[ReplicaSnapshot]:
     return replicas
 
 
+def validate_formal_inputs(tasks: list[BatchTask], replicas: list[ReplicaSnapshot], config: dict) -> None:
+    errors = []
+    for task in tasks:
+        source = task.metadata
+        for field in ("quality_target", "reference_jct_s", "deferral_cost_s"):
+            if field not in source:
+                errors.append(f"task {task.task_id}: missing explicit {field}")
+        for option in task.options:
+            for field in ("post_jct_s", "decode_time_s"):
+                if field not in option.metadata:
+                    errors.append(f"task {task.task_id} option {option.name}: missing explicit {field}")
+    if "service_budget_s" not in config and not all("service_budget_s" in replica.metadata for replica in replicas):
+        errors.append("missing explicit per-replica or global service_budget_s")
+    if not any(replica.cached_prefix_tokens for replica in replicas):
+        errors.append("all cached_prefix_tokens maps are empty")
+    if errors:
+        preview = "\n- ".join(errors[:20])
+        suffix = f"\n... and {len(errors) - 20} more" if len(errors) > 20 else ""
+        raise ValueError("formal batch input validation failed:\n- " + preview + suffix)
+
+
 def write_json(path: Path, value: object) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
