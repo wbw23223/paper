@@ -1,0 +1,135 @@
+{
+  "paired": {
+    "COFLOW-Batch_vs_Joint-Greedy": {
+      "ci95_high_pct": 0.0,
+      "ci95_low_pct": 0.0,
+      "groups": 24,
+      "mean_jct_improvement_pct": 0.0,
+      "win_rate_pct": 0.0
+    },
+    "COFLOW-Batch_vs_Option-First": {
+      "ci95_high_pct": 0.0,
+      "ci95_low_pct": 0.0,
+      "groups": 24,
+      "mean_jct_improvement_pct": 0.0,
+      "win_rate_pct": 0.0
+    },
+    "COFLOW-Batch_vs_Replica-First": {
+      "ci95_high_pct": 0.434696201727031,
+      "ci95_low_pct": 0.077436581634834,
+      "groups": 24,
+      "mean_jct_improvement_pct": 0.23230974490450199,
+      "win_rate_pct": 25.0
+    }
+  },
+  "runs": [
+    {
+      "experiment_round": 0,
+      "mean_jct_s": 3.390867675521424,
+      "mean_reused_tokens": 76.625,
+      "method": "Option-First",
+      "p95_jct_s": 5.013024438596351,
+      "rounds": 1,
+      "tasks": 8
+    },
+    {
+      "experiment_round": 0,
+      "mean_jct_s": 3.4035426755214244,
+      "mean_reused_tokens": 13.25,
+      "method": "Replica-First",
+      "p95_jct_s": 5.013024438596351,
+      "rounds": 1,
+      "tasks": 8
+    },
+    {
+      "experiment_round": 0,
+      "mean_jct_s": 3.390867675521424,
+      "mean_reused_tokens": 76.625,
+      "method": "Joint-Greedy",
+      "p95_jct_s": 5.013024438596351,
+      "rounds": 1,
+      "tasks": 8
+    },
+    {
+      "experiment_round": 0,
+      "mean_jct_s": 3.390867675521424,
+      "mean_reused_tokens": 76.625,
+      "method": "COFLOW-Batch",
+      "p95_jct_s": 5.013024438596351,
+      "rounds": 1,
+      "tasks": 8
+    },
+    {
+      "experiment_round": 1,
+      "mean_jct_s": 3.4035426755214244,
+      "mean_reused_tokens": 13.25,
+      "method": "Replica-First",
+      "p95_jct_s": 5.013024438596351,
+      "rounds": 1,
+      "tasks": 8
+    },
+    {
+      "experiment_round": 1,
+      "mean_jct_s": 3.390867675521424,
+      "mean_reused_tokens": 76.625,
+      "method": "Joint-Greedy",
+      "p95_jct_s": 5.013024438596351,
+      "rounds": 1,
+      "tasks": 8
+    },
+    {
+      "experiment_round": 1,
+      "mean_jct_s": 3.390867675521424,
+      "mean_reused_tokens": 76.625,
+      "method": "COFLOW-Batch",
+      "p95_jct_s": 5.013024438596351,
+      "rounds": 1,
+      "tasks": 8
+    },
+    {
+      "experiment_round": 1,
+      "mean_jct_s": 3.390867675521424,
+      "mean_reused_tokens": 76.625,
+      "method": "Option-First",
+      "p95_jct_s": 5.013024438596351,
+      "rounds": 1,
+      "tasks": 8
+    },
+    {
+      "experiment_round": 2,
+      "mean_jct_s": 3.390867675521424,
+      "mean_reused_tokens": 76.625,
+      "method": "Joint-Greedy",
+      "p95_jct_s": 5.013024438596351,
+      "rounds": 1,
+      "tasks": 8
+    },
+    {
+      "experiment_round": 2,
+      "mean_jct_s": 3.390867675521424,
+      "mean_reused_tokens": 76.625,
+      "method": "COFLOW-Batch",
+      "p95_jct_s": 5.013024438596351,
+      "rounds": 1,
+      "tasks": 8
+    },
+    {
+      "experiment_round": 2,
+      "mean_jct_s": 3.390867675521424,
+      "mean_reused_tokens": 76.625,
+      "method": "Option-First",
+      "p95_jct_s": 5.013024438596351,
+      "rounds": 1,
+      "tasks": 8
+    },
+    {
+      "experiment_round": 2,
+      "mean_jct_s": 3.4035426755214244,
+      "mean_reused_tokens": 13.25,
+      "method": "Replica-First",
+      "p95_jct_s": 5.013024438596351,
+      "rounds": 1,
+      "tasks": 8
+    }
+  ]
+}

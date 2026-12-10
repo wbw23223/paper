@@ -1,0 +1,282 @@
+{
+  "admission_margin_s": 0.01,
+  "api_key": "EMPTY",
+  "background_load_variants": [
+    [
+      {
+        "at_s": 0.0,
+        "estimated_s": 0.35,
+        "max_tokens": 256,
+        "prompt": "Analyze this unrelated background document.",
+        "repeat": 800,
+        "replica": 0
+      },
+      {
+        "at_s": 0.0,
+        "estimated_s": 0.35,
+        "max_tokens": 256,
+        "prompt": "Continue this unrelated background sequence.",
+        "repeat": 300,
+        "replica": 2
+      },
+      {
+        "at_s": 0.0,
+        "estimated_s": 0.25,
+        "max_tokens": 128,
+        "prompt": "Summarize this independent background document.",
+        "repeat": 800,
+        "replica": 3
+      }
+    ],
+    [
+      {
+        "at_s": 0.0,
+        "estimated_s": 0.35,
+        "max_tokens": 256,
+        "prompt": "Analyze this unrelated background document.",
+        "repeat": 800,
+        "replica": 1
+      },
+      {
+        "at_s": 0.0,
+        "estimated_s": 0.35,
+        "max_tokens": 256,
+        "prompt": "Continue this unrelated background sequence.",
+        "repeat": 300,
+        "replica": 4
+      },
+      {
+        "at_s": 0.0,
+        "estimated_s": 0.25,
+        "max_tokens": 128,
+        "prompt": "Summarize this independent background document.",
+        "repeat": 800,
+        "replica": 5
+      }
+    ],
+    [
+      {
+        "at_s": 0.0,
+        "estimated_s": 0.35,
+        "max_tokens": 256,
+        "prompt": "Analyze this unrelated background document.",
+        "repeat": 800,
+        "replica": 0
+      },
+      {
+        "at_s": 0.0,
+        "estimated_s": 0.35,
+        "max_tokens": 256,
+        "prompt": "Continue this unrelated background sequence.",
+        "repeat": 300,
+        "replica": 1
+      },
+      {
+        "at_s": 0.0,
+        "estimated_s": 0.25,
+        "max_tokens": 128,
+        "prompt": "Summarize this independent background document.",
+        "repeat": 800,
+        "replica": 6
+      }
+    ],
+    [
+      {
+        "at_s": 0.0,
+        "estimated_s": 0.35,
+        "max_tokens": 256,
+        "prompt": "Analyze this unrelated background document.",
+        "repeat": 800,
+        "replica": 2
+      },
+      {
+        "at_s": 0.0,
+        "estimated_s": 0.35,
+        "max_tokens": 256,
+        "prompt": "Continue this unrelated background sequence.",
+        "repeat": 300,
+        "replica": 3
+      },
+      {
+        "at_s": 0.0,
+        "estimated_s": 0.25,
+        "max_tokens": 128,
+        "prompt": "Summarize this independent background document.",
+        "repeat": 800,
+        "replica": 7
+      }
+    ]
+  ],
+  "cache_prewarm_options": [
+    "cache_A",
+    "cache_B",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "cache_prewarm_prompts": [
+    "Solve this mathematics problem carefully.\n\nIn the equation $\\frac{1}{j} + \\frac{1}{k} = \\frac{1}{3}$, both $j$ and $k$ are positive integers. What is the sum of all possible values for $k$?\n\nGive the final answer exactly as FINAL_ANSWER: \\boxed{...}.",
+    "Problem:\nTim is doing a cakewalk with $11$ steps. He takes his first step on step $1$ and takes a total of $139$ steps, walking in a circle (so that after the 11th step he reaches the first step again). Which step of the cakewalk does he end on?\n\nFirst solve it, then independently check the answer. Give the final answer exactly as FINAL_ANSWER: \\boxed{...}.",
+    "Problem:\nFind the sum of all solutions to the equation $(x-6)^2=25$.\n\nFirst solve it, then independently check the answer. Give the final answer exactly as FINAL_ANSWER: \\boxed{...}.",
+    "Solve this mathematics problem carefully.\n\nLet $f$ be a function satisfying $f(xy) = f(x)/y$ for all positive real numbers $x$ and $y$. If $f(500) = 3$, what is the value of $f(600)$?\n\nGive the final answer exactly as FINAL_ANSWER: \\boxed{...}.",
+    "Solve this mathematics problem carefully.\n\nWhat is the value of $y$ in the equation $\\frac{30}{50}=\\sqrt{\\frac{y}{50}}$?\n\nGive the final answer exactly as FINAL_ANSWER: \\boxed{...}.",
+    "You are a rigorous mathematics solver. Show concise reasoning, verify the result, and obey the output contract.\n\nProblem:\nWhat is the sum of the whole-number factors of 24?\n\nGive the final answer exactly as FINAL_ANSWER: \\boxed{...}.",
+    "Problem:\nTamantha wants to buy boxes in which to put her 77 compact discs. If each box holds 12 discs, how many does she need to buy?\n\nFirst solve it, then independently check the answer. Give the final answer exactly as FINAL_ANSWER: \\boxed{...}.",
+    "Problem:\nAn 8-inch by 8-inch square is folded along a diagonal creating a triangular region. This resulting triangular region is then folded so that the right angle vertex just meets the midpoint of the hypotenuse. What is the area of the resulting trapezoidal figure in square inches?\n\n[asy]\nfill((0,0)--(10,0)--(10,10)--(0,10)--cycle,gray(.7));\ndraw((0,0)--(10,0)--(10,10)--(0,10)--cycle,linewidth(1));\nfill((20,0)--(20,10)--(30,10)--cycle,gray(0.7));\ndraw((20,0)--(20,10)--(30,10)--cycle,linewidth(1));\ndraw((20,0)--(30,0)--(30,10),dashed);\nfill((40,0)--(40,5)--(45,10)--(50,10)--cycle,gray(0.7));\ndraw((40,0)--(40,5)--(45,10)--(50,10)--cycle,linewidth(1));\ndraw((40,5)--(45,5)--(45,10));\ndraw((40,5)--(40,10)--(45,10),dashed);\ndraw((40,0)--(50,0)--(50,10),dashed);\ndraw((12,5)--(18,5),Arrow);\ndraw((32,5)--(38,5),Arrow);\n\n[/asy]\n\nFirst solve it, then independently check the answer. Give the final answer exactly as FINAL_ANSWER: \\boxed{...}."
+  ],
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "concurrency": 1,
+  "endpoints": [
+    "http://127.0.0.1:30000",
+    "http://127.0.0.1:30001",
+    "http://127.0.0.1:30002",
+    "http://127.0.0.1:30003",
+    "http://127.0.0.1:30004",
+    "http://127.0.0.1:30005",
+    "http://127.0.0.1:30006",
+    "http://127.0.0.1:30007"
+  ],
+  "foreground_start_delay_s": 0.02,
+  "initial_replica_states": [
+    {
+      "available_s": 0.0,
+      "cached_option": "cache_A"
+    },
+    {
+      "available_s": 0.0,
+      "cached_option": "cache_B"
+    },
+    {
+      "available_s": 0.0,
+      "cached_option": null
+    },
+    {
+      "available_s": 0.0,
+      "cached_option": null
+    },
+    {
+      "available_s": 0.0,
+      "cached_option": null
+    },
+    {
+      "available_s": 0.0,
+      "cached_option": null
+    },
+    {
+      "available_s": 0.0,
+      "cached_option": null
+    },
+    {
+      "available_s": 0.0,
+      "cached_option": null
+    }
+  ],
+  "kind": "sglang_openai",
+  "max_tokens": 1228,
+  "model": "/home/inspur-02/wbq/wsb/models/Qwen2.5-7B-Instruct",
+  "online_load_cost_s": 0.15,
+  "pilot_metadata": {
+    "calibration_task_ids": [
+      "math_downloaded_00067",
+      "math_downloaded_00095",
+      "math_downloaded_00126",
+      "math_downloaded_00128",
+      "math_downloaded_00175",
+      "math_downloaded_00191",
+      "math_downloaded_00209",
+      "math_downloaded_00239"
+    ],
+    "decode_s_per_token_by_option": {
+      "C1_append_only": 0.012167535474211474,
+      "C2_stable_prefix": 0.012177471589545005,
+      "C3_reorder": 0.012179521854758804,
+      "C4_rewrite": 0.012174739826813129
+    },
+    "evaluation_task_ids": [
+      "math_downloaded_00246",
+      "math_downloaded_00145",
+      "math_downloaded_00129",
+      "math_downloaded_00179",
+      "math_downloaded_00182",
+      "math_downloaded_00224",
+      "math_downloaded_00201",
+      "math_downloaded_00060"
+    ],
+    "reference_jct_s": 7.362711037509143,
+    "reference_option": "C2_stable_prefix"
+  },
+  "prefill_s_per_token": 0.0002,
+  "preserve_workflow_order": true,
+  "replicas": [
+    {
+      "cached_prefix_tokens": {
+        "math_downloaded_00246::C1_append_only": 103
+      },
+      "queue_wait_s": 0.0,
+      "service_budget_s": 8.0
+    },
+    {
+      "cached_prefix_tokens": {
+        "math_downloaded_00145::C3_reorder": 127
+      },
+      "queue_wait_s": 0.0,
+      "service_budget_s": 8.0
+    },
+    {
+      "cached_prefix_tokens": {
+        "math_downloaded_00129::C3_reorder": 76
+      },
+      "queue_wait_s": 0.0,
+      "service_budget_s": 8.0
+    },
+    {
+      "cached_prefix_tokens": {
+        "math_downloaded_00179::C1_append_only": 106
+      },
+      "queue_wait_s": 0.0,
+      "service_budget_s": 8.0
+    },
+    {
+      "cached_prefix_tokens": {
+        "math_downloaded_00182::C1_append_only": 83
+      },
+      "queue_wait_s": 0.0,
+      "service_budget_s": 8.0
+    },
+    {
+      "cached_prefix_tokens": {
+        "math_downloaded_00224::C2_stable_prefix": 81
+      },
+      "queue_wait_s": 0.0,
+      "service_budget_s": 8.0
+    },
+    {
+      "cached_prefix_tokens": {
+        "math_downloaded_00201::C3_reorder": 91
+      },
+      "queue_wait_s": 0.0,
+      "service_budget_s": 8.0
+    },
+    {
+      "cached_prefix_tokens": {
+        "math_downloaded_00060::C3_reorder": 426
+      },
+      "queue_wait_s": 0.0,
+      "service_budget_s": 8.0
+    }
+  ],
+  "reset_cache_per_method": true,
+  "reset_cache_per_workflow": true,
+  "retries": 1,
+  "scheduling_round_interval_s": 0.1,
+  "service_budget_s": 8.0,
+  "stream": true,
+  "temperature": 0.0,
+  "timeout_s": 600,
+  "top_p": 1.0
+}

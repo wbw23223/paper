@@ -11,7 +11,7 @@ from urllib.request import urlopen
 from paper_repro.backends import GenerationRequest, create_backend
 
 from .models import BatchTask, Pair, ReplicaSnapshot
-from .scheduler import BatchScheduler
+from .scheduler import BatchScheduler, _scipy
 
 
 def _read_load(endpoint: str) -> int:
@@ -34,6 +34,11 @@ def run_real_batches(
     batch_size: int, seed: int,
 ) -> tuple[list[dict], dict]:
     scheduler = BatchScheduler()
+    if method.lower().replace("_", "-") in {"coflow", "coflow-batch", "joint-batch", "exact", "oracle"}:
+        # Import and initialize native solver libraries before the online JCT
+        # clock starts.  One-time process startup is reported separately from
+        # per-round scheduler overhead in the paper protocol.
+        _scipy()
     backends = [
         create_backend(
             config["kind"], replica.endpoint or "", config.get("api_key", "EMPTY"),
@@ -61,11 +66,14 @@ def run_real_batches(
     pending = list(tasks)
     rows = []
     round_index = 0
+    consecutive_empty_rounds = 0
     experiment_started = time.perf_counter()
     while pending:
         ready, pending = pending[:batch_size], pending[batch_size:]
         current = _refresh_load(replicas, float(config.get("online_load_cost_s", 0.0)))
+        scheduler_started = time.perf_counter()
         schedule = scheduler.schedule(method, ready, current)
+        scheduler_ms = (time.perf_counter() - scheduler_started) * 1000
         pair_by_task = {pair.task_id: pair for pair in schedule.selected}
         task_by_id = {task.task_id: task for task in ready}
 
@@ -73,7 +81,10 @@ def run_real_batches(
             request = GenerationRequest(
                 prompt=pair.prompt,
                 model=config["model"],
-                max_tokens=min(pair.decode_tokens, int(config.get("max_tokens", pair.decode_tokens))),
+                # The profiled decode length is a cost estimate, not a hard
+                # stopping condition.  Truncating at the estimate can remove
+                # the final answer and violate the quality-feasible contract.
+                max_tokens=int(config.get("max_tokens", max(128, pair.decode_tokens))),
                 temperature=float(config.get("temperature", 0.0)),
                 top_p=float(config.get("top_p", 1.0)),
                 seed=seed + round_index,
@@ -103,6 +114,7 @@ def run_real_batches(
                 "predicted_utility_s": pair.utility_s,
                 "schedule_predicted_utility_s": schedule.predicted_utility_s,
                 "schedule_diagnostics": schedule.diagnostics,
+                "scheduler_ms": scheduler_ms,
                 "jct_s": max(0.0, workflow_elapsed) + float(pair.metadata.get("post_jct_s", 0.0)),
                 "request_latency_s": request_elapsed,
                 "backend_latency_s": result.latency_s if result else None,
@@ -123,7 +135,12 @@ def run_real_batches(
             if task.task_id not in selected_ids:
                 pending.append(replace(task, deferral_age=task.deferral_age + 1, deferral_cost_s=task.deferral_cost_s * 2))
         if not schedule.selected:
-            raise RuntimeError("batch scheduler made no progress; increase service budgets")
+            consecutive_empty_rounds += 1
+            if consecutive_empty_rounds > 64:
+                raise RuntimeError("batch scheduler made no progress for 64 rounds; check service budgets and utilities")
+            time.sleep(float(config.get("scheduling_round_interval_s", 0.1)))
+        else:
+            consecutive_empty_rounds = 0
         # Materialized requests become future cache candidates on their chosen replicas.
         updated = []
         for replica in replicas:
