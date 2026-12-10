@@ -16,10 +16,25 @@ def rows(path: Path) -> list[dict]:
 def fit(points: list[tuple[float, float]]) -> tuple[float, float]:
     if len(points) < 2:
         return (statistics.fmean(y for _, y in points), 0.0)
-    xb = statistics.fmean(x for x, _ in points); yb = statistics.fmean(y for _, y in points)
-    denom = sum((x - xb) ** 2 for x, _ in points)
-    slope = sum((x - xb) * (y - yb) for x, y in points) / denom if denom else 0.0
-    return max(0.0, yb - slope * xb), max(0.0, slope)
+    # Collapse repeated measurements at the same prompt length before fitting so
+    # that one noisy task/repeat cannot dominate the latency curve.
+    by_x: dict[float, list[float]] = defaultdict(list)
+    for x, y in points:
+        by_x[x].append(y)
+    collapsed = [(x, statistics.median(ys)) for x, ys in sorted(by_x.items())]
+    if len(collapsed) < 2:
+        return (collapsed[0][1], 0.0)
+    xb = statistics.fmean(x for x, _ in collapsed)
+    yb = statistics.fmean(y for _, y in collapsed)
+    denom = sum((x - xb) ** 2 for x, _ in collapsed)
+    slope = sum((x - xb) * (y - yb) for x, y in collapsed) / denom if denom else 0.0
+    if slope <= 0.0:
+        # A non-negative slope constrained fit has its optimum at slope=0.  Its
+        # intercept must then be recomputed as mean(y); retaining the
+        # unconstrained negative-slope intercept systematically overestimates
+        # service time for every evaluation prompt.
+        return (yb, 0.0)
+    return max(0.0, yb - slope * xb), slope
 
 
 def main() -> int:

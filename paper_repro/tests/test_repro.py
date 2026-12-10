@@ -8,6 +8,7 @@ from paper_repro.statistics import summarize
 from paper_repro.workload import generate
 from paper_repro.tools.prepare_math import last_boxed, prepare
 from paper_repro.tools.evaluate_math import normalize
+from paper_repro.tools.calibrate_option_costs import fit
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,6 +44,11 @@ class ReproTests(unittest.TestCase):
     def test_nested_boxed_answer(self):
         self.assertEqual(last_boxed(r"work \boxed{\frac{7}{27}}"), r"\frac{7}{27}")
         self.assertEqual(normalize(r"FINAL_ANSWER: \boxed{\frac{7}{27}}"), "7/27")
+
+    def test_nonnegative_latency_fit_recomputes_constant_intercept(self):
+        intercept, slope = fit([(100, 0.040), (100, 0.042), (200, 0.030), (200, 0.032)])
+        self.assertEqual(slope, 0.0)
+        self.assertAlmostEqual(intercept, 0.036, places=9)
 
 
 if __name__ == "__main__":
