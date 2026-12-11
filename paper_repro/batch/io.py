@@ -86,7 +86,7 @@ def validate_formal_inputs(tasks: list[BatchTask], replicas: list[ReplicaSnapsho
                     errors.append(f"task {task.task_id} option {option.name}: missing explicit {field}")
     if "service_budget_s" not in config and not all("service_budget_s" in replica.metadata for replica in replicas):
         errors.append("missing explicit per-replica or global service_budget_s")
-    if not any(replica.cached_prefix_tokens for replica in replicas):
+    if not any(replica.cached_prefix_tokens for replica in replicas) and not config.get("allow_empty_cache_state", False):
         errors.append("all cached_prefix_tokens maps are empty")
     if errors:
         preview = "\n- ".join(errors[:20])
