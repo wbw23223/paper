@@ -13,7 +13,7 @@ def _scipy():
         from scipy.optimize import linear_sum_assignment, linprog
     except ImportError as exc:
         raise RuntimeError(
-            "COFLOW-Batch requires scipy (python -m pip install scipy). "
+            "COFLOW requires scipy (python -m pip install scipy). "
             "No silent greedy fallback is used for paper results."
         ) from exc
     return linprog, linear_sum_assignment
@@ -39,16 +39,14 @@ class BatchScheduler:
         if not pairs:
             return Schedule(method, [], [task.task_id for task in tasks], 0.0, {}, {"candidate_pairs": 0})
         normalized = method.lower().replace("_", "-")
-        if normalized in {"coflow", "coflow-batch", "joint-batch"}:
+        if normalized == "coflow":
             result = self._coflow_batch(tasks, replicas, pairs)
-        elif normalized in {"joint", "joint-greedy"}:
-            result = self._greedy_joint(tasks, replicas, pairs)
-        elif normalized in {"option-first", "sequential", "coflow-sequential"}:
+        elif normalized == "option-first":
             result = self._option_first(tasks, replicas, pairs)
-        elif normalized in {"replica-first", "coflow-replica-first"}:
+        elif normalized == "replica-first":
             result = self._replica_first(tasks, replicas, pairs)
-        elif normalized in {"exact", "oracle"}:
-            result = self._exact(tasks, replicas, pairs)
+        elif normalized == "offline-oracle":
+            result = self._offline_oracle(tasks, replicas, pairs)
         else:
             raise ValueError(f"unknown batch scheduling method: {method}")
         result.validate(tasks, replicas)
@@ -73,20 +71,6 @@ class BatchScheduler:
     @staticmethod
     def _fits(pair: Pair, loads: dict[int, float], budgets: dict[int, float]) -> bool:
         return loads.get(pair.replica_id, 0.0) + pair.service_s <= budgets[pair.replica_id] + 1e-12
-
-    def _greedy_joint(self, tasks: list[BatchTask], replicas: list[ReplicaSnapshot], pairs: list[Pair]) -> Schedule:
-        budgets = {r.replica_id: r.service_budget_s for r in replicas}
-        loads: dict[int, float] = defaultdict(float)
-        selected = []
-        by_task = self._by_task(pairs)
-        for task in sorted(tasks, key=lambda x: (-x.deferral_age, x.arrival_s, x.task_id)):
-            candidates = [pair for pair in by_task.get(task.task_id, []) if self._fits(pair, loads, budgets)]
-            if candidates:
-                pair = max(candidates, key=lambda x: (x.utility_s, -x.finish_s, -x.service_s, -x.replica_id))
-                if pair.utility_s >= 0:
-                    selected.append(pair)
-                    loads[pair.replica_id] += pair.service_s
-        return self._finish("Joint-Greedy", tasks, selected)
 
     def _option_first(self, tasks: list[BatchTask], replicas: list[ReplicaSnapshot], pairs: list[Pair]) -> Schedule:
         budgets = {r.replica_id: r.service_budget_s for r in replicas}
@@ -144,11 +128,15 @@ class BatchScheduler:
         head = [edge.pair for edge in matching if edge.slot == 0]
         tail = [edge.pair for edge in matching if edge.slot > 0]
         budgets = {r.replica_id: r.service_budget_s for r in replicas}
-        head = self._capacity_filter(head, budgets)
-        tail = self._capacity_filter(tail, budgets)
+        # Algorithm 1 and the proof of Theorem 1 make both partitions
+        # feasible by construction.  Do not silently filter either set: that
+        # would implement a different rounding algorithm and could hide a
+        # broken slot construction.
+        self._assert_capacity_feasible(head, budgets, "head")
+        self._assert_capacity_feasible(tail, budgets, "tail")
         selected = head if sum(p.utility_s for p in head) >= sum(p.utility_s for p in tail) else tail
         selected = self._work_conserving_completion(tasks, pairs, selected, budgets)
-        return self._finish("COFLOW-Batch", tasks, selected, {
+        return self._finish("COFLOW", tasks, selected, {
             "candidate_pairs": len(pairs),
             "positive_lp_pairs": sum(value > 1e-10 for value in fractions),
             "slots": len({(edge.replica_id, edge.slot) for edge in edges}),
@@ -217,14 +205,16 @@ class BatchScheduler:
         return [edge_map[(int(row), int(column))] for row, column in zip(rows, columns) if (int(row), int(column)) in edge_map and edge_map[(int(row), int(column))].pair.utility_s >= 0]
 
     @staticmethod
-    def _capacity_filter(pairs: list[Pair], budgets: dict[int, float]) -> list[Pair]:
+    def _assert_capacity_feasible(pairs: list[Pair], budgets: dict[int, float], partition: str) -> None:
         loads: dict[int, float] = defaultdict(float)
-        selected = []
-        for pair in sorted(pairs, key=lambda x: (-x.utility_s, x.service_s, x.task_id)):
-            if loads[pair.replica_id] + pair.service_s <= budgets[pair.replica_id] + 1e-12:
-                selected.append(pair)
-                loads[pair.replica_id] += pair.service_s
-        return selected
+        for pair in pairs:
+            loads[pair.replica_id] += pair.service_s
+        violations = {
+            replica_id: load for replica_id, load in loads.items()
+            if load > budgets[replica_id] + 1e-9
+        }
+        if violations:
+            raise RuntimeError(f"COFLOW {partition} partition violates capacity: {violations}")
 
     def _work_conserving_completion(self, tasks: list[BatchTask], pairs: list[Pair], selected: list[Pair], budgets: dict[int, float]) -> list[Pair]:
         result = list(selected)
@@ -244,12 +234,12 @@ class BatchScheduler:
                 loads[pair.replica_id] += pair.service_s
         return result
 
-    def _exact(self, tasks: list[BatchTask], replicas: list[ReplicaSnapshot], pairs: list[Pair]) -> Schedule:
+    def _offline_oracle(self, tasks: list[BatchTask], replicas: list[ReplicaSnapshot], pairs: list[Pair]) -> Schedule:
         try:
             from scipy.optimize import Bounds, LinearConstraint, milp
             import numpy as np
         except (ImportError, AttributeError) as exc:
-            raise RuntimeError("Exact oracle requires scipy.optimize.milp") from exc
+            raise RuntimeError("Offline-Oracle requires scipy.optimize.milp") from exc
         task_index = {task.task_id: i for i, task in enumerate(tasks)}
         replica_index = {r.replica_id: i for i, r in enumerate(replicas)}
         a = np.zeros((len(tasks) + len(replicas), len(pairs)))
@@ -259,9 +249,13 @@ class BatchScheduler:
         upper = np.array([1.0] * len(tasks) + [r.service_budget_s for r in replicas])
         result = milp(c=-np.array([p.utility_s for p in pairs]), integrality=np.ones(len(pairs)), bounds=Bounds(0, 1), constraints=LinearConstraint(a, 0, upper))
         if not result.success:
-            raise RuntimeError(f"exact MILP failed: {result.message}")
+            raise RuntimeError(f"Offline-Oracle MILP failed: {result.message}")
         selected = [pair for pair, value in zip(pairs, result.x) if value > 0.5]
-        return self._finish("Exact-Oracle", tasks, selected, {"objective_s": -float(result.fun)})
+        return self._finish("Offline-Oracle", tasks, selected, {
+            "objective_s": -float(result.fun),
+            "candidate_pairs": len(pairs),
+            "scope": "exact optimum of the paper's per-round predicted-utility problem P1",
+        })
 
     @staticmethod
     def _by_task(pairs: list[Pair]) -> dict[str, list[Pair]]:

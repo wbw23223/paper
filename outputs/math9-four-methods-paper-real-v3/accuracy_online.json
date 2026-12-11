@@ -1,0 +1,17 @@
+{
+  "COFLOW": {
+    "accuracy_pct": 100.0,
+    "correct": 9,
+    "samples": 9
+  },
+  "Option-First": {
+    "accuracy_pct": 100.0,
+    "correct": 9,
+    "samples": 9
+  },
+  "Replica-First": {
+    "accuracy_pct": 100.0,
+    "correct": 9,
+    "samples": 9
+  }
+}

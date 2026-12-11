@@ -10,15 +10,14 @@ scheduling. It is intentionally separate from the historical per-request
   then place the request on a feasible replica.
 - `Replica-First`: freeze the least-loaded feasible replica, then choose an
   option on that replica.
-- `Joint-Greedy`: enumerate complete `(task, option, replica)` pairs, but
-  schedule tasks one at a time.
-- `COFLOW-Batch`: solve the LP relaxation of Eq. 11, form unit-mass replica
+- `COFLOW`: the paper algorithm: solve the LP relaxation of Eq. 11, form unit-mass replica
   slots, compute an option-labelled task-to-slot matching, apply head/tail
   capacity repair, and perform work-conserving completion.
-- `Exact-Oracle` is available through the Python API for small diagnostic
-  batches using `scipy.optimize.milp`.
+- `Offline-Oracle`: solve the exact binary version of Eq. 11 with
+  `scipy.optimize.milp`. It is an upper bound on per-round predicted utility,
+  not an upper bound on measured real-system JCT.
 
-`COFLOW-Batch` requires SciPy. The program fails explicitly when SciPy is not
+`COFLOW` requires SciPy. The program fails explicitly when SciPy is not
 installed; it never labels a greedy fallback as the paper algorithm.
 
 ## Extended menu schema

@@ -1,0 +1,69 @@
+{
+  "optimization": {
+    "coflow_mean_gap_to_oracle_pct": 1.3357571787908724,
+    "oracle_scope": "exact optimum of per-round predicted utility P1; not an upper bound on measured real-system JCT",
+    "rounds_compared": 1
+  },
+  "paired": {
+    "COFLOW_vs_Option-First": {
+      "ci95_high_pct": 0.23777937459072948,
+      "ci95_low_pct": -7.184620581608609,
+      "groups": 9,
+      "mean_jct_improvement_pct": -2.632130611228373,
+      "win_rate_pct": 33.333333333333336
+    },
+    "COFLOW_vs_Replica-First": {
+      "ci95_high_pct": 15.898041334089218,
+      "ci95_low_pct": -0.4848352302249539,
+      "groups": 9,
+      "mean_jct_improvement_pct": 5.316674286513433,
+      "win_rate_pct": 55.55555555555556
+    }
+  },
+  "runs": [
+    {
+      "experiment_round": 0,
+      "failures": 0,
+      "mean_jct_s": 3.6655794757082023,
+      "mean_ttft_s": 0.08123550367438132,
+      "method": "Option-First",
+      "p95_jct_s": 5.00049318105448,
+      "predicted_utility_s": 12.562163442901523,
+      "rounds": 1,
+      "tasks": 9
+    },
+    {
+      "experiment_round": 0,
+      "failures": 0,
+      "mean_jct_s": 4.261652859225352,
+      "mean_ttft_s": 0.07277889210834271,
+      "method": "Replica-First",
+      "p95_jct_s": 5.1003434140002355,
+      "predicted_utility_s": 12.179163442901523,
+      "rounds": 2,
+      "tasks": 9
+    },
+    {
+      "experiment_round": 0,
+      "failures": 0,
+      "mean_jct_s": 3.7646993767314902,
+      "mean_ttft_s": 0.06899977321477814,
+      "method": "COFLOW",
+      "p95_jct_s": 5.047723236959428,
+      "predicted_utility_s": 12.394363442901524,
+      "rounds": 1,
+      "tasks": 9
+    },
+    {
+      "experiment_round": 0,
+      "mean_predicted_jct_s": 3.7538223816633223,
+      "mean_reused_tokens": 599.4444444444445,
+      "measurement_source": "offline_model",
+      "method": "Offline-Oracle",
+      "p95_predicted_jct_s": 5.180534339977428,
+      "predicted_utility_s": 12.562163442901523,
+      "rounds": 1,
+      "tasks": 9
+    }
+  ]
+}

@@ -39,7 +39,7 @@ class BatchSchedulerTests(unittest.TestCase):
 
     def test_sequential_and_joint_schedules_respect_capacity(self):
         scheduler = BatchScheduler(CostModel(default_decode_tokens_per_s=100))
-        for method in ("Option-First", "Replica-First", "Joint-Greedy"):
+        for method in ("Option-First", "Replica-First"):
             with self.subTest(method=method):
                 schedule = scheduler.schedule(method, self.tasks, self.replicas)
                 schedule.validate(self.tasks, self.replicas)
@@ -48,14 +48,14 @@ class BatchSchedulerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "formal batch input validation failed"):
             validate_formal_inputs(self.tasks, self.replicas, {})
 
-    def test_coflow_and_exact_respect_capacity(self):
+    def test_coflow_and_offline_oracle_respect_capacity(self):
         try:
             import scipy  # noqa: F401
         except ImportError:
             self.skipTest("scipy is not installed")
         scheduler = BatchScheduler(CostModel(default_decode_tokens_per_s=100))
-        coflow = scheduler.schedule("COFLOW-Batch", self.tasks, self.replicas)
-        exact = scheduler.schedule("Exact", self.tasks, self.replicas)
+        coflow = scheduler.schedule("COFLOW", self.tasks, self.replicas)
+        exact = scheduler.schedule("Offline-Oracle", self.tasks, self.replicas)
         coflow.validate(self.tasks, self.replicas)
         exact.validate(self.tasks, self.replicas)
         self.assertGreaterEqual(exact.predicted_utility_s + 1e-9, coflow.predicted_utility_s)
@@ -90,8 +90,8 @@ class BatchSchedulerTests(unittest.TestCase):
                 for j in range(5)
             ]
             with self.subTest(instance=instance):
-                coflow = scheduler.schedule("COFLOW-Batch", tasks, replicas)
-                exact = scheduler.schedule("Exact", tasks, replicas)
+                coflow = scheduler.schedule("COFLOW", tasks, replicas)
+                exact = scheduler.schedule("Offline-Oracle", tasks, replicas)
                 self.assertGreaterEqual(coflow.predicted_utility_s + 1e-7, 0.5 * exact.predicted_utility_s)
 
 

@@ -11,7 +11,7 @@ from paper_repro.batch.real_runner import run_real_batches
 from paper_repro.batch.simulator import run_simulation
 
 
-METHODS = ("Option-First", "Replica-First", "Joint-Greedy", "COFLOW-Batch")
+METHODS = ("Option-First", "Replica-First", "COFLOW", "Offline-Oracle")
 
 
 def main() -> int:
@@ -43,13 +43,25 @@ def main() -> int:
         order = args.methods[round_index % len(args.methods):] + args.methods[:round_index % len(args.methods)]
         for method in order:
             replicas = load_replicas(config)
-            if args.mode == "real":
+            # The integer oracle is an offline upper bound for Eq. (11), not
+            # an online serving policy.  In a real experiment it must use the
+            # same pre-dispatch snapshot but must not issue model requests:
+            # doing so would turn sampling variation into a false comparison.
+            offline_only = args.mode == "real" and method == "Offline-Oracle"
+            if args.mode == "real" and not offline_only:
                 rows, report = run_real_batches(tasks, replicas, method, config, args.batch_size, args.seed + round_index)
             else:
                 rows, report = run_simulation(
                     tasks, replicas, method, args.batch_size,
                     float(config.get("scheduling_round_interval_s", 0.1)),
                 )
+            if offline_only:
+                for row in rows:
+                    row["predicted_jct_s"] = row.pop("jct_s")
+                    row["measurement_source"] = "offline_model"
+                report["mean_predicted_jct_s"] = report.pop("mean_jct_s")
+                report["p95_predicted_jct_s"] = report.pop("p95_jct_s")
+                report["measurement_source"] = "offline_model"
             for row in rows:
                 row["experiment_round"] = round_index
             report["experiment_round"] = round_index
@@ -61,8 +73,8 @@ def main() -> int:
             stream.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
     paired = {}
     by_key = {(row["experiment_round"], row["task_id"], row["method"]): row for row in all_rows if not row.get("error")}
-    joint_name = "COFLOW-Batch"
-    for baseline in ("Option-First", "Replica-First", "Joint-Greedy"):
+    joint_name = "COFLOW"
+    for baseline in ("Option-First", "Replica-First"):
         gains = []
         for round_index in range(args.rounds):
             for task in source_tasks:
@@ -80,13 +92,27 @@ def main() -> int:
                 "ci95_high_pct": bootstrap[9749],
                 "win_rate_pct": 100.0 * sum(value > 0 for value in gains) / len(gains),
             }
-    write_json(args.output / "report.json", {"runs": reports, "paired": paired})
+    oracle_gaps = []
+    for round_index in range(args.rounds):
+        joint_reports = [r for r in reports if r["experiment_round"] == round_index and r["method"] == joint_name]
+        oracle_reports = [r for r in reports if r["experiment_round"] == round_index and r["method"] == "Offline-Oracle"]
+        if joint_reports and oracle_reports:
+            joint_utility = float(joint_reports[0].get("predicted_utility_s", 0.0))
+            oracle_utility = float(oracle_reports[0].get("predicted_utility_s", 0.0))
+            if oracle_utility > 0:
+                oracle_gaps.append(100.0 * (oracle_utility - joint_utility) / oracle_utility)
+    optimization = {
+        "oracle_scope": "exact optimum of per-round predicted utility P1; not an upper bound on measured real-system JCT",
+        "coflow_mean_gap_to_oracle_pct": statistics.fmean(oracle_gaps) if oracle_gaps else None,
+        "rounds_compared": len(oracle_gaps),
+    }
+    write_json(args.output / "report.json", {"runs": reports, "paired": paired, "optimization": optimization})
     write_json(args.output / "manifest.json", {
         "mode": args.mode, "methods": args.methods, "batch_size": args.batch_size,
         "limit": args.limit, "rounds": args.rounds, "seed": args.seed, "formal": args.formal,
         "config": {key: value for key, value in config.items() if key != "api_key"},
     })
-    print(json.dumps({"runs": reports, "paired": paired}, ensure_ascii=False, indent=2))
+    print(json.dumps({"runs": reports, "paired": paired, "optimization": optimization}, ensure_ascii=False, indent=2))
     return 0
 
 

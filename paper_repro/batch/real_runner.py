@@ -34,7 +34,7 @@ def run_real_batches(
     batch_size: int, seed: int,
 ) -> tuple[list[dict], dict]:
     scheduler = BatchScheduler()
-    if method.lower().replace("_", "-") in {"coflow", "coflow-batch", "joint-batch", "exact", "oracle"}:
+    if method.lower().replace("_", "-") in {"coflow", "offline-oracle"}:
         # Import and initialize native solver libraries before the online JCT
         # clock starts.  One-time process startup is reported separately from
         # per-round scheduler overhead in the paper protocol.
@@ -167,5 +167,9 @@ def run_real_batches(
         "mean_jct_s": statistics.fmean(jcts),
         "p95_jct_s": sorted(jcts)[max(0, int(0.95 * len(jcts)) - 1)],
         "mean_ttft_s": statistics.fmean(row["ttft_s"] for row in valid if row["ttft_s"] is not None),
+        "predicted_utility_s": sum(
+            next(row["schedule_predicted_utility_s"] for row in valid if row["round"] == index)
+            for index in sorted({row["round"] for row in valid})
+        ),
     }
     return sorted(rows, key=lambda row: (row["round"], row["task_id"])), report

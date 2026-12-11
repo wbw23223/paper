@@ -1,0 +1,65 @@
+{
+  "optimization": {
+    "coflow_mean_gap_to_oracle_pct": 1.3357571787908724,
+    "oracle_scope": "exact optimum of per-round predicted utility P1; not an upper bound on measured real-system JCT",
+    "rounds_compared": 1
+  },
+  "paired": {
+    "COFLOW_vs_Option-First": {
+      "ci95_high_pct": 0.7197884704891523,
+      "ci95_low_pct": -2.7999105452882036,
+      "groups": 9,
+      "mean_jct_improvement_pct": -0.9128024822794233,
+      "win_rate_pct": 11.11111111111111
+    },
+    "COFLOW_vs_Replica-First": {
+      "ci95_high_pct": 2.813292759786625,
+      "ci95_low_pct": 0.0,
+      "groups": 9,
+      "mean_jct_improvement_pct": 1.3251400198338352,
+      "win_rate_pct": 33.333333333333336
+    }
+  },
+  "runs": [
+    {
+      "experiment_round": 0,
+      "mean_jct_s": 3.7538223816633223,
+      "mean_reused_tokens": 599.4444444444445,
+      "method": "Option-First",
+      "p95_jct_s": 5.180534339977428,
+      "predicted_utility_s": 12.562163442901523,
+      "rounds": 1,
+      "tasks": 9
+    },
+    {
+      "experiment_round": 0,
+      "mean_jct_s": 3.8208668261077667,
+      "mean_reused_tokens": 319.77777777777777,
+      "method": "Replica-First",
+      "p95_jct_s": 5.080980534010007,
+      "predicted_utility_s": 12.158763442901524,
+      "rounds": 2,
+      "tasks": 9
+    },
+    {
+      "experiment_round": 0,
+      "mean_jct_s": 3.7724668261077667,
+      "mean_reused_tokens": 506.22222222222223,
+      "method": "COFLOW",
+      "p95_jct_s": 5.0127343399774285,
+      "predicted_utility_s": 12.394363442901524,
+      "rounds": 1,
+      "tasks": 9
+    },
+    {
+      "experiment_round": 0,
+      "mean_jct_s": 3.7538223816633223,
+      "mean_reused_tokens": 599.4444444444445,
+      "method": "Offline-Oracle",
+      "p95_jct_s": 5.180534339977428,
+      "predicted_utility_s": 12.562163442901523,
+      "rounds": 1,
+      "tasks": 9
+    }
+  ]
+}

@@ -61,5 +61,9 @@ def run_simulation(tasks: list[BatchTask], replicas: list[ReplicaSnapshot], meth
         "mean_jct_s": statistics.fmean(jcts),
         "p95_jct_s": sorted(jcts)[max(0, int(0.95 * len(jcts)) - 1)],
         "mean_reused_tokens": statistics.fmean(row["reused_tokens"] for row in rows),
+        "predicted_utility_s": sum(
+            next(row["schedule_predicted_utility_s"] for row in rows if row["round"] == index)
+            for index in sorted({row["round"] for row in rows})
+        ),
     }
     return rows, report
