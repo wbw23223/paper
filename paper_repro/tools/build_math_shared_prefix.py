@@ -17,15 +17,20 @@ def main() -> int:
     parser.add_argument("--output-prefixes", required=True, type=Path)
     parser.add_argument("--demonstrations", type=int, default=8)
     parser.add_argument("--evaluation-tasks", type=int, default=12)
+    parser.add_argument("--skip-evaluation", type=int, default=0,
+                        help="skip this many candidate tasks after the fixed demonstration split")
     parser.add_argument("--seed", type=int, default=2601)
     args = parser.parse_args()
     data = rows(args.gold)
     random.Random(args.seed).shuffle(data)
-    required = args.demonstrations + args.evaluation_tasks
+    if args.skip_evaluation < 0:
+        parser.error("--skip-evaluation must be non-negative")
+    required = args.demonstrations + args.skip_evaluation + args.evaluation_tasks
     if len(data) < required:
         raise ValueError(f"need {required} MATH rows, found {len(data)}")
     demonstrations = data[:args.demonstrations]
-    evaluation = data[args.demonstrations:required]
+    start = args.demonstrations + args.skip_evaluation
+    evaluation = data[start:required]
     styles = [
         ("fewshot_algebra", "Use rigorous algebraic derivations and check every transformation."),
         ("fewshot_concise", "Use the shortest correct derivation and avoid unnecessary prose."),
@@ -77,7 +82,8 @@ def main() -> int:
         "evaluation_task_ids": [item["task_id"] for item in evaluation],
         "seed": args.seed,
     }, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(json.dumps({"demonstrations": len(demonstrations), "evaluation_tasks": len(evaluation), "families": list(prefixes)}, indent=2))
+    print(json.dumps({"demonstrations": len(demonstrations), "skipped_candidates": args.skip_evaluation,
+                      "evaluation_tasks": len(evaluation), "families": list(prefixes)}, indent=2))
     return 0
 
 

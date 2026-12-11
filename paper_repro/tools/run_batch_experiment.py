@@ -8,6 +8,7 @@ from pathlib import Path
 
 from paper_repro.batch.io import load_replicas, load_tasks, validate_formal_inputs, write_json
 from paper_repro.batch.real_runner import run_real_batches
+from paper_repro.batch.scheduler import BatchScheduler
 from paper_repro.batch.simulator import run_simulation
 
 
@@ -92,20 +93,27 @@ def main() -> int:
                 "ci95_high_pct": bootstrap[9749],
                 "win_rate_pct": 100.0 * sum(value > 0 for value in gains) / len(gains),
             }
-    oracle_gaps = []
-    for round_index in range(args.rounds):
-        joint_reports = [r for r in reports if r["experiment_round"] == round_index and r["method"] == joint_name]
-        oracle_reports = [r for r in reports if r["experiment_round"] == round_index and r["method"] == "Offline-Oracle"]
-        if joint_reports and oracle_reports:
-            joint_utility = float(joint_reports[0].get("predicted_utility_s", 0.0))
-            oracle_utility = float(oracle_reports[0].get("predicted_utility_s", 0.0))
-            if oracle_utility > 0:
-                oracle_gaps.append(100.0 * (oracle_utility - joint_utility) / oracle_utility)
+    # Compare COFLOW and the exact oracle on one fixed initial snapshot.  Do
+    # not compare utilities accumulated across real rounds: policies then have
+    # different cache and deferral histories, so those totals are no longer a
+    # common instance of P1.
+    initial_tasks = source_tasks[:args.batch_size]
     optimization = {
-        "oracle_scope": "exact optimum of per-round predicted utility P1; not an upper bound on measured real-system JCT",
-        "coflow_mean_gap_to_oracle_pct": statistics.fmean(oracle_gaps) if oracle_gaps else None,
-        "rounds_compared": len(oracle_gaps),
+        "oracle_scope": "exact optimum of the fixed initial per-round predicted-utility problem P1; not an upper bound on measured real-system JCT",
+        "initial_snapshot_tasks": len(initial_tasks),
     }
+    if initial_tasks:
+        diagnostic_scheduler = BatchScheduler()
+        coflow = diagnostic_scheduler.schedule("COFLOW", initial_tasks, load_replicas(config))
+        oracle = diagnostic_scheduler.schedule("Offline-Oracle", initial_tasks, load_replicas(config))
+        optimization.update({
+            "coflow_initial_utility_s": coflow.predicted_utility_s,
+            "oracle_initial_utility_s": oracle.predicted_utility_s,
+            "coflow_initial_gap_to_oracle_pct": (
+                100.0 * (oracle.predicted_utility_s - coflow.predicted_utility_s) / oracle.predicted_utility_s
+                if oracle.predicted_utility_s > 0 else None
+            ),
+        })
     write_json(args.output / "report.json", {"runs": reports, "paired": paired, "optimization": optimization})
     write_json(args.output / "manifest.json", {
         "mode": args.mode, "methods": args.methods, "batch_size": args.batch_size,
