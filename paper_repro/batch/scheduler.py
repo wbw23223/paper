@@ -35,10 +35,19 @@ class BatchScheduler:
     def schedule(self, method: str, tasks: list[BatchTask], replicas: list[ReplicaSnapshot]) -> Schedule:
         if not tasks or not replicas:
             return Schedule(method, [], [task.task_id for task in tasks], 0.0, {})
-        pairs = evaluate_pairs(tasks, replicas, self.cost_model)
+        normalized = method.lower().replace("_", "-")
+        if normalized == "option-first":
+            # Its option is fixed before replica placement.  Pruning a
+            # dominated option using replica state can remove that fixed
+            # option from every replica and permanently defer the task.
+            pairs = [
+                pair for task in tasks for option in task.feasible_options for replica in replicas
+                if (pair := self.cost_model.evaluate(task, option, replica)).service_s <= replica.service_budget_s
+            ]
+        else:
+            pairs = evaluate_pairs(tasks, replicas, self.cost_model)
         if not pairs:
             return Schedule(method, [], [task.task_id for task in tasks], 0.0, {}, {"candidate_pairs": 0})
-        normalized = method.lower().replace("_", "-")
         if normalized == "coflow":
             result = self._coflow_batch(tasks, replicas, pairs)
         elif normalized == "option-first":
