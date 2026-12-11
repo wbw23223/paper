@@ -157,14 +157,19 @@ class BatchScheduler:
 
     def _linear_relaxation(self, tasks: list[BatchTask], replicas: list[ReplicaSnapshot], pairs: list[Pair]) -> tuple[list[float], float]:
         linprog, _ = _scipy()
+        from scipy.sparse import coo_matrix
         task_index = {task.task_id: i for i, task in enumerate(tasks)}
         replica_index = {r.replica_id: i for i, r in enumerate(replicas)}
         rows = len(tasks) + len(replicas)
-        a = [[0.0] * len(pairs) for _ in range(rows)]
+        row_indices = []
+        column_indices = []
+        values = []
         b = [1.0] * len(tasks) + [r.service_budget_s for r in replicas]
         for column, pair in enumerate(pairs):
-            a[task_index[pair.task_id]][column] = 1.0
-            a[len(tasks) + replica_index[pair.replica_id]][column] = pair.service_s
+            row_indices.extend((task_index[pair.task_id], len(tasks) + replica_index[pair.replica_id]))
+            column_indices.extend((column, column))
+            values.extend((1.0, pair.service_s))
+        a = coo_matrix((values, (row_indices, column_indices)), shape=(rows, len(pairs))).tocsr()
         solved = linprog(c=[-pair.utility_s for pair in pairs], A_ub=a, b_ub=b, bounds=[(0.0, 1.0)] * len(pairs), method="highs")
         if not solved.success:
             raise RuntimeError(f"COFLOW LP failed: {solved.message}")
@@ -199,9 +204,11 @@ class BatchScheduler:
         if not slots:
             return []
         task_ids = [task.task_id for task in tasks]
+        task_index = {task_id: index for index, task_id in enumerate(task_ids)}
+        slot_index = {slot: index for index, slot in enumerate(slots)}
         edge_map: dict[tuple[int, int], SlotEdge] = {}
         for edge in edges:
-            key = (task_ids.index(edge.task_id), slots.index((edge.replica_id, edge.slot)))
+            key = (task_index[edge.task_id], slot_index[(edge.replica_id, edge.slot)])
             current = edge_map.get(key)
             if current is None or edge.pair.utility_s > current.pair.utility_s:
                 edge_map[key] = edge

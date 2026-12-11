@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from collections import defaultdict
 
 from .models import BatchTask, ExecutionOption, Pair, ReplicaSnapshot
 
@@ -57,16 +58,21 @@ def evaluate_pairs(tasks: list[BatchTask], replicas: list[ReplicaSnapshot], mode
 
 def prune_dominated(pairs: list[Pair]) -> list[Pair]:
     """Apply Eq. 12 independently for every (task, replica)."""
+    # Dominance is local to one task-replica group.  Comparing every pair
+    # against the complete batch made this O((T O R)^2), even though each
+    # pair only needs to be compared with the O options in its own group.
+    grouped: dict[tuple[str, int], list[Pair]] = defaultdict(list)
+    for pair in pairs:
+        grouped[(pair.task_id, pair.replica_id)].append(pair)
     kept = []
     for pair in pairs:
+        candidates = grouped[(pair.task_id, pair.replica_id)]
         dominated = any(
-            other.task_id == pair.task_id
-            and other.replica_id == pair.replica_id
-            and other.key != pair.key
+            other.key != pair.key
             and other.service_s <= pair.service_s
             and other.utility_s >= pair.utility_s
             and (other.service_s < pair.service_s or other.utility_s > pair.utility_s)
-            for other in pairs
+            for other in candidates
         )
         if not dominated:
             kept.append(pair)

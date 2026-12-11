@@ -30,13 +30,18 @@ def main() -> int:
     parser.add_argument("--output-menu", required=True, type=Path)
     parser.add_argument("--output-config", required=True, type=Path)
     parser.add_argument("--replicas", type=int, default=8)
-    parser.add_argument("--load", choices=("low", "medium", "high"), default="medium")
+    parser.add_argument("--load", choices=("none", "low", "medium", "high"), default="medium")
+    parser.add_argument("--limit", type=int, help="Use only the first N tasks from the fixed slice")
     parser.add_argument("--prewarm", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--service-budget-s", type=float, default=13.0)
     parser.add_argument("--quality-menu", type=Path)
     args = parser.parse_args()
 
     source = rows(args.quality_menu or args.menu)
+    if args.limit is not None:
+        if args.limit <= 0:
+            raise ValueError("--limit must be positive")
+        source = source[:args.limit]
     backend = json.loads(args.backend_config.read_text(encoding="utf-8"))
     endpoints = list(backend["endpoints"])[:args.replicas]
     if len(endpoints) != args.replicas:
@@ -69,7 +74,7 @@ def main() -> int:
         states.append({"queue_wait_s": 0.0, "service_budget_s": args.service_budget_s, "cached_prefix_tokens": cache})
         prewarm_by_replica.append(common if args.prewarm else None)
 
-    scale = {"low": (2, 500, 0.18), "medium": (4, 1200, 0.35), "high": (6, 2200, 0.55)}[args.load]
+    scale = {"none": (0, 0, 0.0), "low": (2, 500, 0.18), "medium": (4, 1200, 0.35), "high": (6, 2200, 0.55)}[args.load]
     event_count, repeat, load_cost = scale
     background = [
         {"at_s": 0.0, "replica": index % args.replicas, "repeat": repeat + 300 * (index % 2), "max_tokens": 128,
