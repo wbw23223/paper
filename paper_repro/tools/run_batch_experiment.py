@@ -102,7 +102,7 @@ def main() -> int:
         "oracle_scope": "exact optimum of the fixed initial per-round predicted-utility problem P1; not an upper bound on measured real-system JCT",
         "initial_snapshot_tasks": len(initial_tasks),
     }
-    if initial_tasks:
+    if initial_tasks and "Offline-Oracle" in args.methods:
         diagnostic_scheduler = BatchScheduler()
         coflow = diagnostic_scheduler.schedule("COFLOW", initial_tasks, load_replicas(config))
         oracle = diagnostic_scheduler.schedule("Offline-Oracle", initial_tasks, load_replicas(config))
@@ -114,6 +114,8 @@ def main() -> int:
                 if oracle.predicted_utility_s > 0 else None
             ),
         })
+    elif "Offline-Oracle" not in args.methods:
+        optimization["skipped"] = "Offline-Oracle omitted: exact MILP is intentionally excluded from this run."
     write_json(args.output / "report.json", {"runs": reports, "paired": paired, "optimization": optimization})
     write_json(args.output / "manifest.json", {
         "mode": args.mode, "methods": args.methods, "batch_size": args.batch_size,

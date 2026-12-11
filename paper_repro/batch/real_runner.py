@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import statistics
+import threading
 import time
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -63,11 +64,37 @@ def run_real_batches(
             temperature=0.0, top_p=1.0, seed=seed, stream=bool(config.get("stream", True)),
         ))
 
+    # Background requests are deliberately unrelated to every candidate
+    # prefix.  They create real backend contention; the scheduler observes it
+    # only through the ordinary /get_load snapshot below.
+    experiment_started = time.perf_counter()
+    background_threads: list[threading.Thread] = []
+
+    def run_background(event: dict) -> None:
+        target = experiment_started + float(event.get("at_s", 0.0))
+        time.sleep(max(0.0, target - time.perf_counter()))
+        replica_id = int(event["replica"])
+        prompt = str(event.get("prompt", ""))
+        if event.get("repeat"):
+            prompt = (prompt + " ") * int(event["repeat"])
+        try:
+            backends[replica_id].generate(GenerationRequest(
+                prompt=prompt, model=config["model"], max_tokens=int(event.get("max_tokens", 1)),
+                temperature=0.0, top_p=1.0, seed=seed, stream=bool(config.get("stream", True)),
+            ))
+        except Exception:
+            # Background traffic must not make a foreground experiment fail.
+            pass
+
+    for event in config.get("background_load", []):
+        thread = threading.Thread(target=run_background, args=(event,), daemon=True)
+        thread.start()
+        background_threads.append(thread)
+
     pending = list(tasks)
     rows = []
     round_index = 0
     consecutive_empty_rounds = 0
-    experiment_started = time.perf_counter()
     while pending:
         ready, pending = pending[:batch_size], pending[batch_size:]
         current = _refresh_load(replicas, float(config.get("online_load_cost_s", 0.0)))
@@ -171,5 +198,8 @@ def run_real_batches(
             next(row["schedule_predicted_utility_s"] for row in valid if row["round"] == index)
             for index in sorted({row["round"] for row in valid})
         ),
+        "background_events": len(background_threads),
     }
+    for thread in background_threads:
+        thread.join()
     return sorted(rows, key=lambda row: (row["round"], row["task_id"])), report
