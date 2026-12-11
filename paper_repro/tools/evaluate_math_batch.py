@@ -21,7 +21,7 @@ def main() -> int:
         prediction = normalize(last_boxed(row.get("output_text", "")) or row.get("output_text", ""))
         expected = gold.get(row["task_id"])
         correct = expected is not None and prediction == expected
-        by_method[row["method"]].append({"task_id": row["task_id"], "round": row["experiment_round"], "correct": correct, "prediction": prediction, "gold": expected})
+        by_method[row["method"]].append({"task_id": row["task_id"], "round": row.get("experiment_round", 0), "correct": correct, "prediction": prediction, "gold": expected})
     report = {
         method: {
             "samples": len(rows),
