@@ -54,6 +54,10 @@ def main() -> int:
     parser.add_argument("--seed", type=int, default=101)
     parser.add_argument("--option-scheme", choices=("new", "c1-c4"), default="new")
     parser.add_argument("--prewarm", action=argparse.BooleanOptionalAction, default=False)
+    parser.add_argument("--aging-rate", type=float, default=0.0,
+                        help="COFLOW utility added per second already waited")
+    parser.add_argument("--max-wait", type=float, default=0.0,
+                        help="COFLOW hard starvation guard in seconds; zero disables it")
     args = parser.parse_args()
 
     source = read_jsonl(args.menu)[:args.limit]
@@ -124,9 +128,13 @@ def main() -> int:
         "admission_margin_s": 0.01, "allow_empty_cache_state": not args.prewarm,
         "cache_prewarm_prompts": prewarm_prompts, "reset_cache_per_method": True,
         "background_load": [], "max_tokens": 512,
+        "online_aging_utility_s_per_wait_s": args.aging_rate,
+        "online_max_wait_s": args.max_wait,
         "online_poisson": {"arrival_rate_rps": args.arrival_rate, "seed": args.seed, "tasks": len(output),
                            "option_scheme": args.option_scheme,
                            "initial_cache": "prewarmed" if args.prewarm else "empty",
+                           "aging_utility_s_per_wait_s": args.aging_rate,
+                           "max_wait_s": args.max_wait,
                            "natural_cache_only": True, "global_barrier": False},
     })
     args.output_menu.parent.mkdir(parents=True, exist_ok=True)

@@ -4,6 +4,7 @@ import statistics
 import time
 from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import replace
+import math
 
 from paper_repro.backends import GenerationRequest, create_backend
 
@@ -64,6 +65,8 @@ def run_online_poisson(
     active: dict[Future, tuple[BatchTask, Pair, float, float]] = {}
     rows: list[dict] = []
     scheduler_total_ms = 0.0
+    aging_promotions = 0
+    starvation_guard_dispatches = 0
     started = time.perf_counter()
 
     def execute(pair: Pair, task: BatchTask, dispatch_s: float) -> dict:
@@ -120,13 +123,41 @@ def run_online_poisson(
                         logical_cache[pair.replica_id][pair.option_name] = prefix_tokens
 
             if waiting and free:
+                normalized_method = method.lower().replace("_", "-")
+                scheduling_tasks = waiting
+                if normalized_method == "coflow":
+                    aging_rate = float(config.get("online_aging_utility_s_per_wait_s", 0.0))
+                    max_wait_s = float(config.get("online_max_wait_s", 0.0))
+                    aged = []
+                    for task in waiting:
+                        waited_s = max(0.0, now - task.arrival_s)
+                        if waited_s > 0.0 and aging_rate > 0.0:
+                            aging_promotions += 1
+                        aged.append(replace(
+                            task,
+                            deferral_cost_s=task.deferral_cost_s + aging_rate * waited_s,
+                            deferral_age=max(task.deferral_age, int(math.floor(waited_s))),
+                            metadata={**task.metadata, "online_wait_s": waited_s},
+                        ))
+                    if max_wait_s > 0.0:
+                        overdue = sorted(
+                            (task for task in aged if task.metadata["online_wait_s"] >= max_wait_s),
+                            key=lambda task: (-task.metadata["online_wait_s"], task.arrival_s, task.task_id),
+                        )
+                        if overdue:
+                            scheduling_tasks = overdue[:len(free)]
+                            starvation_guard_dispatches += len(scheduling_tasks)
+                        else:
+                            scheduling_tasks = aged
+                    else:
+                        scheduling_tasks = aged
                 snapshots = [
                     replace(replica_by_id[replica_id], queue_wait_s=0.0,
                             cached_prefix_tokens=dict(logical_cache[replica_id]))
                     for replica_id in sorted(free)
                 ]
                 schedule_started = time.perf_counter()
-                schedule = scheduler.schedule(method, waiting, snapshots)
+                schedule = scheduler.schedule(method, scheduling_tasks, snapshots)
                 scheduler_ms = (time.perf_counter() - schedule_started) * 1000.0
                 scheduler_total_ms += scheduler_ms
                 # The online runner exposes one capacity slot per free replica.
@@ -164,6 +195,8 @@ def run_online_poisson(
         "p95_jct_s": sorted(jcts)[max(0, int(0.95 * len(jcts)) - 1)],
         "mean_ttft_s": statistics.fmean(row["ttft_s"] for row in valid if row["ttft_s"] is not None),
         "scheduler_total_ms": scheduler_total_ms,
+        "aging_promotions": aging_promotions,
+        "starvation_guard_dispatches": starvation_guard_dispatches,
         "duration_s": max(row["finish_s"] for row in valid),
         "throughput_rps": len(valid) / max(row["finish_s"] for row in valid),
     }
