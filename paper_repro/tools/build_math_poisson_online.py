@@ -36,6 +36,12 @@ def extract_problem(row: dict) -> str:
     return prompt
 
 
+def c1_c4_prefix(prompt: str, name: str) -> str:
+    if name == "C2_stable_prefix" and "\n\nProblem:\n" in prompt:
+        return prompt.split("\n\nProblem:\n", 1)[0]
+    return prompt.split("\n", 1)[0]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build a cold-start Poisson MATH trace with four natural-cache option families")
     parser.add_argument("--menu", required=True, type=Path)
@@ -46,6 +52,8 @@ def main() -> int:
     parser.add_argument("--replicas", type=int, default=8)
     parser.add_argument("--arrival-rate", type=float, default=1.6, help="Poisson requests per second")
     parser.add_argument("--seed", type=int, default=101)
+    parser.add_argument("--option-scheme", choices=("new", "c1-c4"), default="new")
+    parser.add_argument("--prewarm", action=argparse.BooleanOptionalAction, default=False)
     args = parser.parse_args()
 
     source = read_jsonl(args.menu)[:args.limit]
@@ -63,18 +71,30 @@ def main() -> int:
         problem = extract_problem(row)
         preferred = names[index % len(names)]
         candidates = {}
-        for name, prefix in prefixes.items():
-            prompt = prefix + "\n\nTARGET PROBLEM\n" + problem
-            decode_time = base_decode[name] - (0.55 if name == preferred else 0.0)
-            candidates[name] = {
-                "prompt_text": prompt,
-                "prompt_tokens": len(prompt.split()),
-                "predicted_decode_tokens": 192,
-                "predicted_quality": 1.0,
-                "post_jct_s": 0.0,
-                "decode_time_s": decode_time,
-                "cache_prefix_tokens": len(prefix.split()),
-            }
+        if args.option_scheme == "c1-c4":
+            for name, original in row["candidates"].items():
+                item = dict(original)
+                common = c1_c4_prefix(item["prompt_text"], name)
+                item.update({
+                    "predicted_quality": 1.0,
+                    "post_jct_s": 0.0,
+                    "decode_time_s": float(item.get("predicted_decode_tokens", 192)) / 50.0,
+                    "cache_prefix_tokens": max(1, len(common.split())),
+                })
+                candidates[name] = item
+        else:
+            for name, prefix in prefixes.items():
+                prompt = prefix + "\n\nTARGET PROBLEM\n" + problem
+                decode_time = base_decode[name] - (0.55 if name == preferred else 0.0)
+                candidates[name] = {
+                    "prompt_text": prompt,
+                    "prompt_tokens": len(prompt.split()),
+                    "predicted_decode_tokens": 192,
+                    "predicted_quality": 1.0,
+                    "post_jct_s": 0.0,
+                    "decode_time_s": decode_time,
+                    "cache_prefix_tokens": len(prefix.split()),
+                }
         output.append({
             "task_id": row["task_id"], "workflow_id": row.get("workflow_id", row["task_id"]),
             "dataset": "MATH-poisson-online", "arrival_s": round(arrival, 6),
@@ -86,22 +106,35 @@ def main() -> int:
     endpoints = config["endpoints"][:args.replicas]
     if len(endpoints) != args.replicas:
         raise ValueError("not enough backend endpoints")
+    option_names = list(output[0]["candidates"])
+    prewarm_prompts = []
+    replica_states = []
+    for replica_id, _ in enumerate(endpoints):
+        name = option_names[replica_id % len(option_names)]
+        prompt = output[0]["candidates"][name]["prompt_text"]
+        common = c1_c4_prefix(prompt, name) if args.option_scheme == "c1-c4" else prefixes[name]
+        cached = {name: max(1, len(common.split()))} if args.prewarm else {}
+        prewarm_prompts.append(common if args.prewarm else None)
+        replica_states.append({"queue_wait_s": 0.0, "service_budget_s": 4.8,
+                               "cached_prefix_tokens": cached})
     config.update({
         "endpoints": endpoints, "workers": args.replicas,
-        "replicas": [{"queue_wait_s": 0.0, "service_budget_s": 4.8, "cached_prefix_tokens": {}} for _ in endpoints],
+        "replicas": replica_states,
         "service_budget_s": 4.8, "prefill_s_per_token": 0.001,
-        "admission_margin_s": 0.01, "allow_empty_cache_state": True,
-        "cache_prewarm_prompts": [], "reset_cache_per_method": True,
+        "admission_margin_s": 0.01, "allow_empty_cache_state": not args.prewarm,
+        "cache_prewarm_prompts": prewarm_prompts, "reset_cache_per_method": True,
         "background_load": [], "max_tokens": 512,
         "online_poisson": {"arrival_rate_rps": args.arrival_rate, "seed": args.seed, "tasks": len(output),
-                           "initial_cache": "empty", "natural_cache_only": True, "global_barrier": False},
+                           "option_scheme": args.option_scheme,
+                           "initial_cache": "prewarmed" if args.prewarm else "empty",
+                           "natural_cache_only": True, "global_barrier": False},
     })
     args.output_menu.parent.mkdir(parents=True, exist_ok=True)
     args.output_menu.write_text("".join(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n" for row in output), encoding="utf-8")
     args.output_config.parent.mkdir(parents=True, exist_ok=True)
     args.output_config.write_text(json.dumps(config, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps({"tasks": len(output), "arrival_rate_rps": args.arrival_rate, "trace_duration_s": arrival,
-                      "replicas": args.replicas, "options": names}, indent=2))
+                      "replicas": args.replicas, "options": option_names}, indent=2))
     return 0
 
 

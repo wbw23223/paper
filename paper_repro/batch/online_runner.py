@@ -16,9 +16,9 @@ def run_online_poisson(
 ) -> tuple[list[dict], dict]:
     """Run a work-conserving online trace with one live request per replica.
 
-    Every policy starts with an empty physical and logical cache.  A completed
-    foreground request exposes only its option's declared common-prefix tokens
-    to later arrivals on that replica.
+    Every policy starts from the cache state declared by the experiment.  A
+    completed foreground request exposes only its option's declared
+    common-prefix tokens to later arrivals on that replica.
     """
     scheduler = BatchScheduler()
     if method.lower().replace("_", "-") == "coflow":
@@ -37,7 +37,25 @@ def run_online_poisson(
             raise RuntimeError(f"replica {replica.replica_id} is unhealthy: {health}")
         backend.flush_cache()
 
-    logical_cache = {replica.replica_id: {} for replica in replicas}
+    prewarm_prompts = config.get("cache_prewarm_prompts", [])
+    for replica, backend in zip(replicas, backends):
+        prompt = prewarm_prompts[replica.replica_id] if replica.replica_id < len(prewarm_prompts) else None
+        if prompt:
+            backend.generate(GenerationRequest(
+                prompt=prompt,
+                model=config["model"],
+                max_tokens=1,
+                temperature=0.0,
+                top_p=1.0,
+                seed=seed,
+                stream=False,
+                kv_hint={"enabled": True, "method": method, "prewarm": True},
+            ))
+
+    logical_cache = {
+        replica.replica_id: dict(replica.cached_prefix_tokens)
+        for replica in replicas
+    }
     replica_by_id = {replica.replica_id: replica for replica in replicas}
     waiting: list[BatchTask] = []
     ordered = sorted(tasks, key=lambda task: (task.arrival_s, task.task_id))
