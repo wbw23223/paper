@@ -27,6 +27,36 @@ def common_prefixes() -> dict[str, str]:
     return {"Direct": direct, "CoT": cot, "FewShot": examples, "Verify": verify}
 
 
+def domain_prefixes() -> dict[str, str]:
+    protocols = {
+        "Algebra": "Introduce variables, derive equations, simplify symbolically, check domains, and substitute the result back.",
+        "Geometry": "Identify geometric objects, state the relevant theorem, track lengths and angles, and verify geometric constraints.",
+        "Counting": "Define the sample space, split into disjoint cases, avoid double counting, and verify the count combinatorially.",
+        "NumberTheory": "Use divisibility, residues, factorization, and integer constraints; verify the final integer result.",
+    }
+    return {
+        name: (
+            f"You are the {name} specialist in a distributed mathematics solver. "
+            f"Follow this reusable {name} protocol: {protocol} " * 6
+            + "Give concise reasoning and finish exactly with FINAL_ANSWER: \\boxed{...}."
+        ).strip()
+        for name, protocol in protocols.items()
+    }
+
+
+def classify_domain(problem: str) -> str:
+    text = problem.lower()
+    keywords = {
+        "Geometry": ("triangle", "circle", "angle", "polygon", "perimeter", "area", "radius", "coordinate", "line "),
+        "Counting": ("probability", "arrange", "choose", "ways", "permutation", "combination", "random", "sequence"),
+        "NumberTheory": ("integer", "prime", "divisible", "remainder", "modulo", "gcd", "lcm", "factor"),
+        "Algebra": ("equation", "polynomial", "function", "solve", "value of", "root", "logarithm", "matrix"),
+    }
+    scores = {name: sum(text.count(word) for word in words) for name, words in keywords.items()}
+    order = ("Algebra", "Geometry", "Counting", "NumberTheory")
+    return max(order, key=lambda name: (scores[name], -order.index(name)))
+
+
 def extract_problem(row: dict) -> str:
     prompt = row["candidates"]["C1_append_only"]["prompt_text"]
     prefix = "Solve this mathematics problem carefully.\n\n"
@@ -52,7 +82,7 @@ def main() -> int:
     parser.add_argument("--replicas", type=int, default=8)
     parser.add_argument("--arrival-rate", type=float, default=1.6, help="Poisson requests per second")
     parser.add_argument("--seed", type=int, default=101)
-    parser.add_argument("--option-scheme", choices=("new", "c1-c4"), default="new")
+    parser.add_argument("--option-scheme", choices=("new", "c1-c4", "domain4"), default="new")
     parser.add_argument("--prewarm", action=argparse.BooleanOptionalAction, default=False)
     parser.add_argument("--aging-rate", type=float, default=0.0,
                         help="COFLOW utility added per second already waited")
@@ -86,6 +116,25 @@ def main() -> int:
                     "cache_prefix_tokens": max(1, len(common.split())),
                 })
                 candidates[name] = item
+        elif args.option_scheme == "domain4":
+            domain_common = domain_prefixes()
+            preferred_domain = classify_domain(problem)
+            domain_order = list(domain_common)
+            preferred_index = domain_order.index(preferred_domain)
+            for option_index, (name, prefix) in enumerate(domain_common.items()):
+                distance = min((option_index - preferred_index) % 4, (preferred_index - option_index) % 4)
+                decode_time = (3.0, 3.9, 4.6)[distance]
+                prompt = prefix + "\n\nTARGET PROBLEM\n" + problem
+                candidates[name] = {
+                    "prompt_text": prompt,
+                    "prompt_tokens": len(prompt.split()),
+                    "predicted_decode_tokens": 192,
+                    "predicted_quality": 1.0,
+                    "post_jct_s": 0.0,
+                    "decode_time_s": decode_time,
+                    "cache_prefix_tokens": len(prefix.split()),
+                    "profiled_domain": preferred_domain,
+                }
         else:
             for name, prefix in prefixes.items():
                 prompt = prefix + "\n\nTARGET PROBLEM\n" + problem
@@ -111,20 +160,27 @@ def main() -> int:
     if len(endpoints) != args.replicas:
         raise ValueError("not enough backend endpoints")
     option_names = list(output[0]["candidates"])
+    service_budget_s = 5.5 if args.option_scheme == "domain4" else 4.8
     prewarm_prompts = []
     replica_states = []
     for replica_id, _ in enumerate(endpoints):
         name = option_names[replica_id % len(option_names)]
         prompt = output[0]["candidates"][name]["prompt_text"]
-        common = c1_c4_prefix(prompt, name) if args.option_scheme == "c1-c4" else prefixes[name]
+        if args.option_scheme == "c1-c4":
+            common = c1_c4_prefix(prompt, name)
+        elif args.option_scheme == "domain4":
+            common = domain_prefixes()[name]
+        else:
+            common = prefixes[name]
         cached = {name: max(1, len(common.split()))} if args.prewarm else {}
         prewarm_prompts.append(common if args.prewarm else None)
-        replica_states.append({"queue_wait_s": 0.0, "service_budget_s": 4.8,
+        replica_states.append({"queue_wait_s": 0.0, "service_budget_s": service_budget_s,
                                "cached_prefix_tokens": cached})
     config.update({
         "endpoints": endpoints, "workers": args.replicas,
         "replicas": replica_states,
-        "service_budget_s": 4.8, "prefill_s_per_token": 0.001,
+        "service_budget_s": service_budget_s,
+        "prefill_s_per_token": 0.001,
         "admission_margin_s": 0.01, "allow_empty_cache_state": not args.prewarm,
         "cache_prewarm_prompts": prewarm_prompts, "reset_cache_per_method": True,
         "background_load": [], "max_tokens": 512,
