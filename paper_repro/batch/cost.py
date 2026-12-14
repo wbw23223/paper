@@ -24,7 +24,7 @@ class CostModel:
             decode = option.decode_tokens / self.default_decode_tokens_per_s
         service = uncached * prefill_rate + decode
         finish = replica.queue_wait_s + service + replica.admission_margin_s
-        value = task.reference_jct_s - finish - option.post_jct_s
+        value = max(0.0, task.reference_jct_s - finish - option.post_jct_s)
         return Pair(
             task_id=task.task_id,
             workflow_id=task.workflow_id,
@@ -38,7 +38,11 @@ class CostModel:
             uncached_tokens=uncached,
             prompt=option.prompt,
             decode_tokens=option.decode_tokens,
-            metadata={"predicted_quality": option.predicted_quality, "post_jct_s": option.post_jct_s},
+            metadata={
+                "predicted_quality": option.predicted_quality,
+                "post_jct_s": option.post_jct_s,
+                **option.metadata,
+            },
         )
 
 

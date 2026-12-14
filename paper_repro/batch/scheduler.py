@@ -48,8 +48,9 @@ class BatchScheduler:
             pairs = evaluate_pairs(tasks, replicas, self.cost_model)
         if not pairs:
             return Schedule(method, [], [task.task_id for task in tasks], 0.0, {}, {"candidate_pairs": 0})
-        if normalized == "coflow":
-            result = self._coflow_batch(tasks, replicas, pairs)
+        if normalized in ("coflow", "coflow-origin", "coflow-pub"):
+            result = self._coflow_batch(
+                tasks, replicas, pairs, work_conserving=True)
         elif normalized == "option-first":
             result = self._option_first(tasks, replicas, pairs)
         elif normalized == "replica-first":
@@ -130,8 +131,9 @@ class BatchScheduler:
                     loads[pair.replica_id] += pair.service_s
         return self._finish("Replica-First", tasks, selected)
 
-    def _coflow_batch(self, tasks: list[BatchTask], replicas: list[ReplicaSnapshot], pairs: list[Pair]) -> Schedule:
-        fractions, lp_utility = self._linear_relaxation(tasks, replicas, pairs)
+    def _coflow_batch(self, tasks: list[BatchTask], replicas: list[ReplicaSnapshot],
+                      pairs: list[Pair], work_conserving: bool = True) -> Schedule:
+        fractions, lp_utility, capacity_prices = self._linear_relaxation(tasks, replicas, pairs)
         edges = self._make_slots(replicas, pairs, fractions)
         matching = self._maximum_weight_matching(tasks, edges)
         head = [edge.pair for edge in matching if edge.slot == 0]
@@ -144,18 +146,22 @@ class BatchScheduler:
         self._assert_capacity_feasible(head, budgets, "head")
         self._assert_capacity_feasible(tail, budgets, "tail")
         selected = head if sum(p.utility_s for p in head) >= sum(p.utility_s for p in tail) else tail
-        selected = self._work_conserving_completion(tasks, pairs, selected, budgets)
-        return self._finish("COFLOW", tasks, selected, {
+        if work_conserving:
+            selected = self._work_conserving_completion(tasks, pairs, selected, budgets)
+        label = "COFLOW"
+        return self._finish(label, tasks, selected, {
             "candidate_pairs": len(pairs),
             "positive_lp_pairs": sum(value > 1e-10 for value in fractions),
             "slots": len({(edge.replica_id, edge.slot) for edge in edges}),
             "matching_edges": len(matching),
             "lp_utility_s": lp_utility,
+            "capacity_prices": capacity_prices,
             "head_utility_s": sum(p.utility_s for p in head),
             "tail_utility_s": sum(p.utility_s for p in tail),
+            "work_conserving_completion": work_conserving,
         })
 
-    def _linear_relaxation(self, tasks: list[BatchTask], replicas: list[ReplicaSnapshot], pairs: list[Pair]) -> tuple[list[float], float]:
+    def _linear_relaxation(self, tasks: list[BatchTask], replicas: list[ReplicaSnapshot], pairs: list[Pair]) -> tuple[list[float], float, dict[int, float]]:
         linprog, _ = _scipy()
         from scipy.sparse import coo_matrix
         task_index = {task.task_id: i for i, task in enumerate(tasks)}
@@ -174,7 +180,18 @@ class BatchScheduler:
         if not solved.success:
             raise RuntimeError(f"COFLOW LP failed: {solved.message}")
         fractions = [float(value) for value in solved.x]
-        return fractions, sum(pair.utility_s * value for pair, value in zip(pairs, fractions))
+        # HiGHS reports marginals for the minimization form.  Negating the
+        # replica-capacity marginals gives the paper's non-negative lambda_w.
+        marginals = list(solved.ineqlin.marginals)
+        capacity_prices = {
+            replica.replica_id: max(0.0, -float(marginals[len(tasks) + index]))
+            for index, replica in enumerate(replicas)
+        }
+        return (
+            fractions,
+            sum(pair.utility_s * value for pair, value in zip(pairs, fractions)),
+            capacity_prices,
+        )
 
     @staticmethod
     def _make_slots(replicas: list[ReplicaSnapshot], pairs: list[Pair], fractions: list[float]) -> list[SlotEdge]:
