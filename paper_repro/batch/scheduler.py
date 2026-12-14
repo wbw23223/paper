@@ -36,7 +36,7 @@ class BatchScheduler:
         if not tasks or not replicas:
             return Schedule(method, [], [task.task_id for task in tasks], 0.0, {})
         normalized = method.lower().replace("_", "-")
-        if normalized == "option-first":
+        if normalized in ("option-first", "static", "dyflow", "kvflow", "dualmap"):
             # Its option is fixed before replica placement.  Pruning a
             # dominated option using replica state can remove that fixed
             # option from every replica and permanently defer the task.
@@ -55,6 +55,8 @@ class BatchScheduler:
             result = self._option_first(tasks, replicas, pairs)
         elif normalized == "replica-first":
             result = self._replica_first(tasks, replicas, pairs)
+        elif normalized in ("static", "dyflow", "kvflow", "dualmap"):
+            result = self._figure3_baseline(method, tasks, replicas, pairs, normalized)
         elif normalized == "offline-oracle":
             result = self._offline_oracle(tasks, replicas, pairs)
         else:
@@ -131,6 +133,42 @@ class BatchScheduler:
                     loads[pair.replica_id] += pair.service_s
         return self._finish("Replica-First", tasks, selected)
 
+    def _figure3_baseline(self, method: str, tasks: list[BatchTask],
+                          replicas: list[ReplicaSnapshot], pairs: list[Pair], mode: str) -> Schedule:
+        budgets = {r.replica_id: r.service_budget_s for r in replicas}
+        waits = {r.replica_id: r.queue_wait_s for r in replicas}
+        loads: dict[int, float] = defaultdict(float)
+        by_task = self._by_task(pairs)
+        selected = []
+        replica_ids = sorted(budgets)
+        for task in sorted(tasks, key=lambda x: (-x.deferral_age, x.arrival_s, x.task_id)):
+            candidates = [p for p in by_task.get(task.task_id, []) if self._fits(p, loads, budgets)]
+            if mode == "static":
+                fixed = replica_ids[sum(task.workflow_id.encode()) % len(replica_ids)]
+                candidates = [p for p in candidates if p.replica_id == fixed and p.option_name == "C2_stable_prefix"]
+            elif mode == "dyflow":
+                chosen_option = min(task.feasible_options, key=lambda o: (
+                    o.post_jct_s + o.prompt_tokens / self.cost_model.default_prefill_tokens_per_s
+                    + (o.decode_time_s if o.decode_time_s is not None else o.decode_tokens / self.cost_model.default_decode_tokens_per_s), o.name)).name
+                candidates = [p for p in candidates if p.option_name == chosen_option]
+            else:
+                candidates = [p for p in candidates if p.option_name == "C2_stable_prefix"]
+            if not candidates:
+                continue
+            if mode == "static":
+                pair = min(candidates, key=lambda p: p.finish_s)
+            elif mode == "dyflow":
+                pair = min(candidates, key=lambda p: (waits[p.replica_id] + loads[p.replica_id], p.finish_s))
+            elif mode == "kvflow":
+                pair = max(candidates, key=lambda p: (p.reused_tokens, -p.finish_s))
+            else:
+                pair = min(candidates, key=lambda p: (
+                    waits[p.replica_id] + loads[p.replica_id] + p.service_s
+                    - 0.5 * p.reused_tokens / self.cost_model.default_prefill_tokens_per_s, p.finish_s))
+            if pair.utility_s >= 0:
+                selected.append(pair)
+                loads[pair.replica_id] += pair.service_s
+        return self._finish(method, tasks, selected, {"baseline_adapter": mode})
     def _coflow_batch(self, tasks: list[BatchTask], replicas: list[ReplicaSnapshot],
                       pairs: list[Pair], work_conserving: bool = True) -> Schedule:
         fractions, lp_utility, capacity_prices = self._linear_relaxation(tasks, replicas, pairs)

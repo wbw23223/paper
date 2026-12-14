@@ -21,8 +21,17 @@ def canonical(row: dict, dataset: str, index: int) -> dict:
         problem = row.get("prompt")
         gold = row.get("test", "") + "\n" + row.get("entry_point", "")
     elif dataset == "pubmedqa":
-        context = row.get("context", row.get("contexts", ""))
-        problem = f"CONTEXT: {context}\nQUESTION: {row.get('question', '')}"
+        if row.get("problem"):
+            problem = row["problem"]
+        else:
+            context = row.get("context", row.get("contexts", ""))
+            if isinstance(context, dict):
+                context = context.get("contexts", context.get("sentences", []))
+            if isinstance(context, list):
+                context = "\n".join(map(str, context))
+            problem = f"CONTEXT: {context}\nQUESTION: {row.get('question', '')}"
+        if not str(problem).strip() or str(problem).strip() == "CONTEXT: \nQUESTION:":
+            raise ValueError(f"row {index} has an empty PubMedQA question/context")
         gold = row.get("final_decision", row.get("label", row.get("gold")))
     else:
         raise ValueError(f"unsupported dataset: {dataset}")
