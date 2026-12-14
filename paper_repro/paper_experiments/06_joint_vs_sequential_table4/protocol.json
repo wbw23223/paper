@@ -1,0 +1,39 @@
+{
+  "experiment": "06_joint_vs_sequential_table4",
+  "paper_target": "Section V-H, Table IV",
+  "constants": {
+    "model": "Qwen3.8-27B-FP8",
+    "source_profile": "measured 8-worker MATH",
+    "option_set": "same frozen quality-feasible set",
+    "metrics": [
+      "mean_jct_gain_pct",
+      "p95_gain_pct",
+      "ttft_gain_pct",
+      "extra_time_ms"
+    ]
+  },
+  "axes": {
+    "workers": [
+      8,
+      16,
+      32,
+      64
+    ],
+    "policy": [
+      "COFLOW-Sequential",
+      "COFLOW"
+    ]
+  },
+  "required_inputs": [
+    {
+      "name": "Frozen MATH histories",
+      "path": "outputs/math250-table4-frozen-histories.json"
+    }
+  ],
+  "remaining_work": [
+    "Export measurement-calibrated service and cache profiles from current model",
+    "Freeze common request trace and option set",
+    "Implement 8-64 worker replay entry in this directory",
+    "Run CPU replay"
+  ]
+}

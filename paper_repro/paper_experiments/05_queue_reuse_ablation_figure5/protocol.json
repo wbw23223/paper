@@ -1,0 +1,471 @@
+{
+  "experiment": "05_queue_reuse_ablation_figure5",
+  "paper_target": "Section V-E, Figure 5",
+  "constants": {
+    "model": "Qwen3.8-27B-FP8",
+    "backend": "SGLang",
+    "workers": 8,
+    "option": "C2_stable_prefix",
+    "prefill_cost_multiplier": 1,
+    "reuse_seeds": 5
+  },
+  "required_inputs": [],
+  "remaining_work": [
+    "Define Mixed held-out manifest",
+    "Expose queue-term and reuse-term ablation flags without changing other logic",
+    "Measure physical KV capacities and enforce cache fractions",
+    "Run real queue panel and five-seed reuse panel"
+  ],
+  "conditions": [
+    {
+      "panel": "queue_coordination",
+      "dataset": "math",
+      "variant": "COFLOW"
+    },
+    {
+      "panel": "queue_coordination",
+      "dataset": "math",
+      "variant": "without_queue"
+    },
+    {
+      "panel": "queue_coordination",
+      "dataset": "humaneval",
+      "variant": "COFLOW"
+    },
+    {
+      "panel": "queue_coordination",
+      "dataset": "humaneval",
+      "variant": "without_queue"
+    },
+    {
+      "panel": "queue_coordination",
+      "dataset": "pubmedqa",
+      "variant": "COFLOW"
+    },
+    {
+      "panel": "queue_coordination",
+      "dataset": "pubmedqa",
+      "variant": "without_queue"
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "math",
+      "cache_fraction": 0.01,
+      "variant": "COFLOW",
+      "seed": 11
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "math",
+      "cache_fraction": 0.01,
+      "variant": "COFLOW",
+      "seed": 22
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "math",
+      "cache_fraction": 0.01,
+      "variant": "COFLOW",
+      "seed": 33
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "math",
+      "cache_fraction": 0.01,
+      "variant": "COFLOW",
+      "seed": 44
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "math",
+      "cache_fraction": 0.01,
+      "variant": "COFLOW",
+      "seed": 55
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "math",
+      "cache_fraction": 0.01,
+      "variant": "without_reuse",
+      "seed": 11
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "math",
+      "cache_fraction": 0.01,
+      "variant": "without_reuse",
+      "seed": 22
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "math",
+      "cache_fraction": 0.01,
+      "variant": "without_reuse",
+      "seed": 33
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "math",
+      "cache_fraction": 0.01,
+      "variant": "without_reuse",
+      "seed": 44
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "math",
+      "cache_fraction": 0.01,
+      "variant": "without_reuse",
+      "seed": 55
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "math",
+      "cache_fraction": 0.025,
+      "variant": "COFLOW",
+      "seed": 11
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "math",
+      "cache_fraction": 0.025,
+      "variant": "COFLOW",
+      "seed": 22
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "math",
+      "cache_fraction": 0.025,
+      "variant": "COFLOW",
+      "seed": 33
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "math",
+      "cache_fraction": 0.025,
+      "variant": "COFLOW",
+      "seed": 44
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "math",
+      "cache_fraction": 0.025,
+      "variant": "COFLOW",
+      "seed": 55
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "math",
+      "cache_fraction": 0.025,
+      "variant": "without_reuse",
+      "seed": 11
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "math",
+      "cache_fraction": 0.025,
+      "variant": "without_reuse",
+      "seed": 22
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "math",
+      "cache_fraction": 0.025,
+      "variant": "without_reuse",
+      "seed": 33
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "math",
+      "cache_fraction": 0.025,
+      "variant": "without_reuse",
+      "seed": 44
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "math",
+      "cache_fraction": 0.025,
+      "variant": "without_reuse",
+      "seed": 55
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "math",
+      "cache_fraction": 0.05,
+      "variant": "COFLOW",
+      "seed": 11
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "math",
+      "cache_fraction": 0.05,
+      "variant": "COFLOW",
+      "seed": 22
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "math",
+      "cache_fraction": 0.05,
+      "variant": "COFLOW",
+      "seed": 33
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "math",
+      "cache_fraction": 0.05,
+      "variant": "COFLOW",
+      "seed": 44
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "math",
+      "cache_fraction": 0.05,
+      "variant": "COFLOW",
+      "seed": 55
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "math",
+      "cache_fraction": 0.05,
+      "variant": "without_reuse",
+      "seed": 11
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "math",
+      "cache_fraction": 0.05,
+      "variant": "without_reuse",
+      "seed": 22
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "math",
+      "cache_fraction": 0.05,
+      "variant": "without_reuse",
+      "seed": 33
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "math",
+      "cache_fraction": 0.05,
+      "variant": "without_reuse",
+      "seed": 44
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "math",
+      "cache_fraction": 0.05,
+      "variant": "without_reuse",
+      "seed": 55
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "mixed",
+      "cache_fraction": 0.01,
+      "variant": "COFLOW",
+      "seed": 11
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "mixed",
+      "cache_fraction": 0.01,
+      "variant": "COFLOW",
+      "seed": 22
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "mixed",
+      "cache_fraction": 0.01,
+      "variant": "COFLOW",
+      "seed": 33
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "mixed",
+      "cache_fraction": 0.01,
+      "variant": "COFLOW",
+      "seed": 44
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "mixed",
+      "cache_fraction": 0.01,
+      "variant": "COFLOW",
+      "seed": 55
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "mixed",
+      "cache_fraction": 0.01,
+      "variant": "without_reuse",
+      "seed": 11
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "mixed",
+      "cache_fraction": 0.01,
+      "variant": "without_reuse",
+      "seed": 22
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "mixed",
+      "cache_fraction": 0.01,
+      "variant": "without_reuse",
+      "seed": 33
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "mixed",
+      "cache_fraction": 0.01,
+      "variant": "without_reuse",
+      "seed": 44
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "mixed",
+      "cache_fraction": 0.01,
+      "variant": "without_reuse",
+      "seed": 55
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "mixed",
+      "cache_fraction": 0.025,
+      "variant": "COFLOW",
+      "seed": 11
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "mixed",
+      "cache_fraction": 0.025,
+      "variant": "COFLOW",
+      "seed": 22
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "mixed",
+      "cache_fraction": 0.025,
+      "variant": "COFLOW",
+      "seed": 33
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "mixed",
+      "cache_fraction": 0.025,
+      "variant": "COFLOW",
+      "seed": 44
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "mixed",
+      "cache_fraction": 0.025,
+      "variant": "COFLOW",
+      "seed": 55
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "mixed",
+      "cache_fraction": 0.025,
+      "variant": "without_reuse",
+      "seed": 11
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "mixed",
+      "cache_fraction": 0.025,
+      "variant": "without_reuse",
+      "seed": 22
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "mixed",
+      "cache_fraction": 0.025,
+      "variant": "without_reuse",
+      "seed": 33
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "mixed",
+      "cache_fraction": 0.025,
+      "variant": "without_reuse",
+      "seed": 44
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "mixed",
+      "cache_fraction": 0.025,
+      "variant": "without_reuse",
+      "seed": 55
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "mixed",
+      "cache_fraction": 0.05,
+      "variant": "COFLOW",
+      "seed": 11
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "mixed",
+      "cache_fraction": 0.05,
+      "variant": "COFLOW",
+      "seed": 22
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "mixed",
+      "cache_fraction": 0.05,
+      "variant": "COFLOW",
+      "seed": 33
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "mixed",
+      "cache_fraction": 0.05,
+      "variant": "COFLOW",
+      "seed": 44
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "mixed",
+      "cache_fraction": 0.05,
+      "variant": "COFLOW",
+      "seed": 55
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "mixed",
+      "cache_fraction": 0.05,
+      "variant": "without_reuse",
+      "seed": 11
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "mixed",
+      "cache_fraction": 0.05,
+      "variant": "without_reuse",
+      "seed": 22
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "mixed",
+      "cache_fraction": 0.05,
+      "variant": "without_reuse",
+      "seed": 33
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "mixed",
+      "cache_fraction": 0.05,
+      "variant": "without_reuse",
+      "seed": 44
+    },
+    {
+      "panel": "reuse_placement",
+      "dataset": "mixed",
+      "cache_fraction": 0.05,
+      "variant": "without_reuse",
+      "seed": 55
+    }
+  ]
+}

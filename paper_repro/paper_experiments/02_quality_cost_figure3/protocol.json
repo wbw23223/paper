@@ -1,0 +1,50 @@
+{
+  "experiment": "02_quality_cost_figure3",
+  "paper_target": "Section V-B, Figure 3",
+  "constants": {
+    "model": "Qwen3.8-27B-FP8",
+    "backend": "SGLang",
+    "workers": 8,
+    "concurrency": 8,
+    "protocol": "native-option",
+    "metrics": [
+      "quality",
+      "mean_jct_s",
+      "wilson_95_ci"
+    ]
+  },
+  "axes": {
+    "dataset": [
+      "math",
+      "humaneval",
+      "pubmedqa"
+    ],
+    "method": [
+      "Direct",
+      "Static",
+      "DyFlow",
+      "KVFlow",
+      "DualMap",
+      "COFLOW"
+    ]
+  },
+  "required_inputs": [
+    {
+      "name": "MATH formal manifest",
+      "path": "data/table3/math_formal.jsonl"
+    },
+    {
+      "name": "HumanEval formal manifest",
+      "path": "data/table3/humaneval_formal.jsonl"
+    },
+    {
+      "name": "PubMedQA formal manifest",
+      "path": "data/table3/pubmedqa_formal.jsonl"
+    }
+  ],
+  "remaining_work": [
+    "Implement real Dynamic/Static/KVFlow/DualMap adapters in the dynamic runner",
+    "Freeze native quality-feasible option sets and evaluators",
+    "Run real GPU conditions"
+  ]
+}

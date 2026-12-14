@@ -1,0 +1,44 @@
+{
+  "experiment": "03_main_fixed_c2_table2",
+  "paper_target": "Section V-C, Table II",
+  "constants": {
+    "model": "Qwen3.8-27B-FP8",
+    "backend": "SGLang",
+    "workers": 8,
+    "concurrency": 24,
+    "requests_per_dataset": 96,
+    "repetitions": 3,
+    "option": "C2_stable_prefix",
+    "metrics": [
+      "mean_jct_s",
+      "p95_jct_s",
+      "ttft_s",
+      "workflow_per_s"
+    ]
+  },
+  "axes": {
+    "dataset": [
+      "math",
+      "humaneval",
+      "pubmedqa"
+    ],
+    "method": [
+      "Static",
+      "DyFlow",
+      "KVFlow",
+      "DualMap",
+      "COFLOW"
+    ],
+    "seed": [
+      11,
+      22,
+      33
+    ]
+  },
+  "required_inputs": [],
+  "remaining_work": [
+    "Implement four missing real method adapters",
+    "Calibrate request arrival trace for concurrency 24",
+    "Run real GPU conditions"
+  ]
+}

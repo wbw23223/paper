@@ -1,3 +1,21 @@
-# Experiment 9 — Figure 7
+# 09_scaleout_figure7
 
-Scale-out trace replay. Entry points will be added after Table III is frozen.
+This directory owns the frozen protocol and interfaces for this paper experiment.
+It does not import the legacy simulator experiment as evidence.
+
+- `protocol.json`: paper target, fixed constants, condition axes, required inputs, and remaining work.
+- `prepare.py`: expands the matrix into a deterministic plan with stable condition IDs.
+- `readiness.py`: reports missing artifacts and implementation blockers.
+- `run.py`: execution gate; it exits nonzero until the protocol is ready.
+- `analyze.py`: aggregates JSONL result rows by condition.
+
+From the repository root:
+
+```bash
+PY=/data2/inspur-02/wbw23223_sglang_env/bin/python
+$PY -m paper_repro.paper_experiments.09_scaleout_figure7.prepare --output outputs/preparation/09_scaleout_figure7/plan.json
+$PY -m paper_repro.paper_experiments.09_scaleout_figure7.readiness --root /home/wbw23223/paper
+$PY -m paper_repro.paper_experiments.09_scaleout_figure7.analyze --results results.jsonl --output summary.json
+```
+
+Result rows use `condition_id`, `condition`, and a numeric `metrics` object.

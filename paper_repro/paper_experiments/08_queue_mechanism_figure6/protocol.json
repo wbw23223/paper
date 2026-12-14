@@ -1,0 +1,30 @@
+{
+  "experiment": "08_queue_mechanism_figure6",
+  "paper_target": "Section V-F, Figure 6",
+  "constants": {
+    "model": "Qwen3.8-27B-FP8",
+    "backend": "SGLang",
+    "workers": 8,
+    "dataset": "math",
+    "option": "C2_stable_prefix",
+    "normalization": "Static"
+  },
+  "axes": {
+    "method": [
+      "Static",
+      "KVFlow",
+      "DualMap",
+      "COFLOW"
+    ],
+    "metric_panel": [
+      "locality_vs_imbalance",
+      "delay_consequence"
+    ]
+  },
+  "required_inputs": [],
+  "remaining_work": [
+    "Instrument predicted reuse increase and worker load CV",
+    "Record peak waiting and reuse-stage TTFT",
+    "Run real GPU conditions"
+  ]
+}

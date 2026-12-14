@@ -1,0 +1,28 @@
+{
+  "experiment": "07_exact_milp_table5",
+  "paper_target": "Section V-H, Table V",
+  "constants": {
+    "comparison": "exact per-round integer optimum",
+    "metrics": [
+      "mean_gap_pct",
+      "max_gap_pct",
+      "solve_time_ms"
+    ]
+  },
+  "axes": {
+    "solver": [
+      "COFLOW",
+      "Sequential",
+      "Exact-MILP"
+    ],
+    "round_set": [
+      "frozen_math_rounds"
+    ]
+  },
+  "required_inputs": [],
+  "remaining_work": [
+    "Export representative frozen scheduling rounds",
+    "Set solver time limit and optimality tolerance",
+    "Run CPU optimization and verify objective parity"
+  ]
+}

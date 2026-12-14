@@ -1,0 +1,50 @@
+{
+  "experiment": "09_scaleout_figure7",
+  "paper_target": "Section V-H, Figure 7",
+  "constants": {
+    "mode": "measurement-calibrated replay",
+    "concurrent_workflows_per_worker": 6,
+    "seeds": [
+      11,
+      22,
+      33,
+      44,
+      55
+    ],
+    "metrics": [
+      "mean_jct_s",
+      "stddev_jct_s"
+    ]
+  },
+  "axes": {
+    "dataset": [
+      "math",
+      "mixed"
+    ],
+    "method": [
+      "KVFlow",
+      "DualMap",
+      "COFLOW"
+    ],
+    "workers": [
+      8,
+      16,
+      32,
+      64
+    ],
+    "seed": [
+      11,
+      22,
+      33,
+      44,
+      55
+    ]
+  },
+  "required_inputs": [],
+  "remaining_work": [
+    "Export measured 8-worker service, queue, and cache profiles",
+    "Freeze MATH and Mixed replay traces",
+    "Implement replay adapter with six workflows per worker",
+    "Run five CPU replay seeds"
+  ]
+}
