@@ -5,7 +5,7 @@ Generated on 2026-12-14 while Experiment 1 was running. No GPU process or SGLang
 | Order | Paper target | Conditions | CPU preparation | Remaining before execution |
 |---:|---|---:|---|---|
 | 2 | Section V-B, Figure 3 | 18 | protocol, plan, readiness, analysis interfaces | real Static/DyFlow/KVFlow/DualMap adapters; frozen quality-feasible sets/evaluators; GPU run |
-| 3 | Section V-C, Table II | 45 | three deterministic 96-request manifests; protocol and interfaces | method adapters; concurrency-24 arrival trace; GPU run |
+| 3 | Section V-C, Table II | 45 | three deterministic 96-request manifests; real five-method runner; fixed-C2 configs; closed-loop concurrency-24 driver; readiness and Table-II aggregation verified | GPU run |
 | 4 | Section V-D, Figure 4 | 90 | fixed-C2 load matrix and interfaces | method adapters; closed-loop concurrency driver; GPU run |
 | 5 | Section V-E, Figure 5 | 66 | panel-specific matrix, including five reuse seeds | Mixed manifest; ablation switches; physical KV fractions; GPU run |
 | 6 | Section V-H, Table IV | 8 | frozen-history input found; scale matrix | measured service/cache profiles; common trace/options; replay adapter; CPU replay |
