@@ -214,17 +214,51 @@ class BatchScheduler:
             column_indices.extend((column, column))
             values.extend((1.0, pair.service_s))
         a = coo_matrix((values, (row_indices, column_indices)), shape=(rows, len(pairs))).tocsr()
-        solved = linprog(c=[-pair.utility_s for pair in pairs], A_ub=a, b_ub=b, bounds=[(0.0, 1.0)] * len(pairs), method="highs")
-        if not solved.success:
-            raise RuntimeError(f"COFLOW LP failed: {solved.message}")
-        fractions = [float(value) for value in solved.x]
-        # HiGHS reports marginals for the minimization form.  Negating the
-        # replica-capacity marginals gives the paper's non-negative lambda_w.
-        marginals = list(solved.ineqlin.marginals)
-        capacity_prices = {
-            replica.replica_id: max(0.0, -float(marginals[len(tasks) + index]))
-            for index, replica in enumerate(replicas)
-        }
+        import numpy as np
+        from scipy.sparse import diags
+        utility_scale = max(1.0, max(abs(pair.utility_s) for pair in pairs))
+        row_scale = np.array([1.0] * len(tasks) +
+                             [1.0 / max(1.0, r.service_budget_s) for r in replicas])
+        scaled_a = diags(row_scale) @ a
+        scaled_b = np.asarray(b) * row_scale
+        objective = [-pair.utility_s for pair in pairs]
+        bounds = [(0.0, 1.0)] * len(pairs)
+        attempts = (
+            ("highs", a, b, objective, None, 1.0, np.ones(rows)),
+            ("highs-ds", scaled_a, scaled_b,
+             [value / utility_scale for value in objective], None,
+             utility_scale, row_scale),
+            ("highs-ipm", scaled_a, scaled_b,
+             [value / utility_scale for value in objective], None,
+             utility_scale, row_scale),
+            ("highs-ipm", scaled_a, scaled_b,
+             [value / utility_scale for value in objective], {"presolve": False},
+             utility_scale, row_scale),
+        )
+        failures = []
+        for method, matrix, rhs, cost, options, dual_scale, constraint_scale in attempts:
+            solved = linprog(c=cost, A_ub=matrix, b_ub=rhs,
+                             bounds=bounds, method=method, options=options)
+            if not solved.success:
+                failures.append(f"{method}: {solved.message}")
+                continue
+            candidate = np.asarray(solved.x, dtype=float)
+            residual = a @ candidate - np.asarray(b)
+            if (not np.all(np.isfinite(candidate)) or
+                np.min(candidate) < -1e-7 or np.max(candidate) > 1.0 + 1e-7 or
+                np.max(residual / np.maximum(1.0, np.abs(b))) > 1e-7):
+                failures.append(f"{method}: invalid primal solution")
+                continue
+            fractions = candidate.tolist()
+            marginals = np.asarray(solved.ineqlin.marginals) * dual_scale * constraint_scale
+            capacity_prices = {
+                replica.replica_id: max(0.0, -float(marginals[len(tasks) + index]))
+                for index, replica in enumerate(replicas)
+            }
+            break
+        else:
+            raise RuntimeError("COFLOW LP failed after numerical solver retries: " +
+                               "; ".join(failures))
         return (
             fractions,
             sum(pair.utility_s * value for pair, value in zip(pairs, fractions)),
