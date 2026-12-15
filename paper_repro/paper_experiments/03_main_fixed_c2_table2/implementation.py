@@ -62,9 +62,11 @@ def main() -> int:
         for line in result_path.read_text(encoding="utf-8").splitlines():
             row = json.loads(line)
             finished[row["condition_id"]] = row
-    for dataset in args.datasets:
-        for method in args.methods:
-            for seed in args.seeds:
+    # Complete one full paper round across all three datasets before starting
+    # the next seed, so each round can be reported as soon as it is complete.
+    for seed in args.seeds:
+        for dataset in args.datasets:
+            for method in args.methods:
                 key = f"{dataset}.{method}.seed{seed}"
                 if key in finished:
                     print(f"SKIP {key}", flush=True)
