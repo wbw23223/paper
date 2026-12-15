@@ -211,6 +211,10 @@ def run_dynamic(workflow_rows: list[dict], replicas: list[ReplicaSnapshot], meth
     rows: list[dict] = []
     next_arrival = 0
     completed_workflows = 0
+    # Table II uses a closed-loop concurrency protocol: admit the first N
+    # workflows, then admit one replacement whenever a workflow completes.
+    # Other experiments retain their timestamp-driven open-loop arrivals.
+    closed_loop_concurrency = int(config.get("closed_loop_concurrency", 0))
     scheduler_total_s = 0.0
     scheduler_calls = 0
     started = time.perf_counter()
@@ -234,8 +238,15 @@ def run_dynamic(workflow_rows: list[dict], replicas: list[ReplicaSnapshot], meth
     with ThreadPoolExecutor(max_workers=int(config.get("client_max_workers", 200))) as pool:
         while completed_workflows < len(workflows):
             now = time.perf_counter() - started
-            while next_arrival < len(ordered) and ordered[next_arrival].arrival_s <= now:
+            while next_arrival < len(ordered) and (
+                (closed_loop_concurrency > 0
+                 and next_arrival - completed_workflows < closed_loop_concurrency)
+                or (closed_loop_concurrency <= 0
+                    and ordered[next_arrival].arrival_s <= now)
+            ):
                 workflow = ordered[next_arrival]
+                if closed_loop_concurrency > 0:
+                    workflow.arrival_s = now
                 waiting.append((workflow, materialize_ready(workflow), now))
                 next_arrival += 1
 
@@ -347,7 +358,7 @@ def run_dynamic(workflow_rows: list[dict], replicas: list[ReplicaSnapshot], meth
                         future = pool.submit(execute, workflow, task, pair, dispatch_s, priority)
                         active[future] = (workflow, task, pair, dispatch_s, priority, prompt_ids, active_marker)
 
-            if next_arrival < len(ordered):
+            if next_arrival < len(ordered) and closed_loop_concurrency <= 0:
                 time.sleep(min(0.01, max(0.001, ordered[next_arrival].arrival_s - (time.perf_counter() - started))))
             elif active:
                 time.sleep(0.005)

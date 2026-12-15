@@ -1,0 +1,67 @@
+{
+  "kind": "sglang_openai",
+  "model": "/data2/inspur-02/models/Qwen3.8-27B-FP8",
+  "api_key": "EMPTY",
+  "endpoints": [
+    "http://127.0.0.1:30000",
+    "http://127.0.0.1:30001",
+    "http://127.0.0.1:30002",
+    "http://127.0.0.1:30003",
+    "http://127.0.0.1:30004",
+    "http://127.0.0.1:30005",
+    "http://127.0.0.1:30006",
+    "http://127.0.0.1:30007"
+  ],
+  "workers": 8,
+  "stream": true,
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "timeout_s": 600,
+  "retries": 1,
+  "max_running_per_replica": 3,
+  "client_max_workers": 24,
+  "closed_loop_concurrency": 24,
+  "force_option": "C2_stable_prefix",
+  "reset_cache_per_method": true,
+  "allow_empty_cache_state": true,
+  "service_budget_s": 90.0,
+  "prefill_s_per_token": 0.001,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "replicas": [
+    {
+      "cached_prefix_tokens": {},
+      "service_budget_s": 90.0
+    },
+    {
+      "cached_prefix_tokens": {},
+      "service_budget_s": 90.0
+    },
+    {
+      "cached_prefix_tokens": {},
+      "service_budget_s": 90.0
+    },
+    {
+      "cached_prefix_tokens": {},
+      "service_budget_s": 90.0
+    },
+    {
+      "cached_prefix_tokens": {},
+      "service_budget_s": 90.0
+    },
+    {
+      "cached_prefix_tokens": {},
+      "service_budget_s": 90.0
+    },
+    {
+      "cached_prefix_tokens": {},
+      "service_budget_s": 90.0
+    },
+    {
+      "cached_prefix_tokens": {},
+      "service_budget_s": 90.0
+    }
+  ],
+  "workflow_label": "MATH"
+}

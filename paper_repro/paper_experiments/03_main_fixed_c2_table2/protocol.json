@@ -35,10 +35,13 @@
       33
     ]
   },
-  "required_inputs": [],
-  "remaining_work": [
-    "Implement four missing real method adapters",
-    "Calibrate request arrival trace for concurrency 24",
-    "Run real GPU conditions"
-  ]
+  "required_inputs": [
+    {"name": "MATH 96-request manifest", "path": "data/system96/math.jsonl"},
+    {"name": "HumanEval 96-request manifest", "path": "data/system96/humaneval.jsonl"},
+    {"name": "PubMedQA 96-request manifest", "path": "data/system96/pubmedqa.jsonl"},
+    {"name": "MATH server config", "path": "paper_repro/paper_experiments/03_main_fixed_c2_table2/configs/math.server.json"},
+    {"name": "HumanEval server config", "path": "paper_repro/paper_experiments/03_main_fixed_c2_table2/configs/humaneval.server.json"},
+    {"name": "PubMedQA server config", "path": "paper_repro/paper_experiments/03_main_fixed_c2_table2/configs/pubmedqa.server.json"}
+  ],
+  "remaining_work": []
 }
