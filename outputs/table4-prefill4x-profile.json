@@ -1,0 +1,180 @@
+{
+  "kind": "sglang_openai",
+  "model": "/data2/inspur-02/models/Qwen3.8-27B-FP8",
+  "api_key": "EMPTY",
+  "endpoints": [],
+  "workers": 8,
+  "stream": true,
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "timeout_s": 600,
+  "retries": 1,
+  "max_running_per_replica": 3,
+  "client_max_workers": 24,
+  "closed_loop_concurrency": 24,
+  "force_option": "C2_stable_prefix",
+  "reset_cache_per_method": true,
+  "allow_empty_cache_state": true,
+  "service_budget_s": 90.0,
+  "prefill_s_per_token": 0.004,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "replicas": [
+    {
+      "service_budget_s": 90.0,
+      "prefill_s_per_token": 0.004,
+      "cached_prefix_tokens": {}
+    },
+    {
+      "service_budget_s": 90.0,
+      "prefill_s_per_token": 0.004,
+      "cached_prefix_tokens": {}
+    },
+    {
+      "service_budget_s": 90.0,
+      "prefill_s_per_token": 0.004,
+      "cached_prefix_tokens": {}
+    },
+    {
+      "service_budget_s": 90.0,
+      "prefill_s_per_token": 0.004,
+      "cached_prefix_tokens": {}
+    },
+    {
+      "service_budget_s": 90.0,
+      "prefill_s_per_token": 0.004,
+      "cached_prefix_tokens": {}
+    },
+    {
+      "service_budget_s": 90.0,
+      "prefill_s_per_token": 0.004,
+      "cached_prefix_tokens": {}
+    },
+    {
+      "service_budget_s": 90.0,
+      "prefill_s_per_token": 0.004,
+      "cached_prefix_tokens": {}
+    },
+    {
+      "service_budget_s": 90.0,
+      "prefill_s_per_token": 0.004,
+      "cached_prefix_tokens": {}
+    }
+  ],
+  "workflow_label": "MATH",
+  "dataset_profiles": {
+    "math": {
+      "stage_specs": [
+        [
+          "analyze",
+          192,
+          "Identify the givens, constraints, and exact target. Give a concise plan; do not discuss these instructions."
+        ],
+        [
+          "solve",
+          1024,
+          "Derive the solution carefully and preserve exact symbolic values. Do not discuss the request or these instructions."
+        ],
+        [
+          "verify",
+          512,
+          "Check the derivation for algebra, domain, and edge-case errors and state a corrected result. Do not discuss these instructions."
+        ],
+        [
+          "finalize",
+          384,
+          "Use the materialized work silently. Your entire response must be one line in the exact form FINAL_ANSWER: \\boxed{...}. Do not explain or discuss the request."
+        ]
+      ],
+      "profiled_decode_tokens": [
+        190,
+        760,
+        510,
+        20
+      ],
+      "profiled_service_s": [
+        15.441946886385267,
+        59.49898642673361,
+        40.685483633460535,
+        1.6510049060113186
+      ],
+      "workflow_label": "MATH"
+    },
+    "humaneval": {
+      "stage_specs": [
+        [
+          "analyze",
+          192,
+          "Understand the function contract and edge cases. Give a concise implementation plan."
+        ],
+        [
+          "implement",
+          1024,
+          "Implement the requested Python function completely and correctly."
+        ],
+        [
+          "verify",
+          512,
+          "Check the implementation against the contract, examples, edge cases, and Python syntax; correct defects."
+        ],
+        [
+          "finalize",
+          1024,
+          "Return only the complete executable Python implementation, including the requested function. Do not use Markdown fences or commentary."
+        ]
+      ],
+      "profiled_decode_tokens": [
+        190,
+        760,
+        510,
+        20
+      ],
+      "profiled_service_s": [
+        15.680620756157927,
+        22.163275813897297,
+        40.425667979434365,
+        21.124249965158622
+      ],
+      "workflow_label": "HUMANEVAL"
+    },
+    "pubmedqa": {
+      "stage_specs": [
+        [
+          "analyze",
+          192,
+          "Identify the biomedical question, study evidence, and decision target."
+        ],
+        [
+          "reason",
+          512,
+          "Reason from the supplied context only and determine whether the answer is yes, no, or maybe."
+        ],
+        [
+          "verify",
+          256,
+          "Check the decision against the evidence and correct unsupported claims."
+        ],
+        [
+          "finalize",
+          32,
+          "Return exactly one line: FINAL_ANSWER: yes, FINAL_ANSWER: no, or FINAL_ANSWER: maybe."
+        ]
+      ],
+      "profiled_decode_tokens": [
+        190,
+        760,
+        510,
+        20
+      ],
+      "profiled_service_s": [
+        15.551212090496847,
+        26.938826867934647,
+        20.94504914052959,
+        0.8015739256079542
+      ],
+      "workflow_label": "PUBMEDQA"
+    }
+  },
+  "sensitivity_note": "4x measured prefill cost; option set, algorithm, trace, cache policy unchanged"
+}

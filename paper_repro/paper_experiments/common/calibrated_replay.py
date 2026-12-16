@@ -108,7 +108,13 @@ def replay(tasks, replicas, method, concurrency_per_worker=6, token_capacity=537
             scheduler_times_ms.append(1000 * (time.perf_counter() - start))
             admitted = 0
             ready_index = {task.task_id: task for task in ready}
-            for pair in sorted(schedule.selected, key=lambda item: (-item.utility_s, item.finish_s)):
+            # Realize the selected schedule on finite execution slots without
+            # repeatedly bypassing an older ready task.  Utility remains the
+            # tie-breaker within an age class; this is the execution-side
+            # starvation guard required by work-conserving completion.
+            for pair in sorted(schedule.selected, key=lambda item: (
+                    -ready_index[item.task_id].deferral_age,
+                    -item.utility_s, item.finish_s)):
                 rid = pair.replica_id
                 if free[rid] <= 0:
                     continue
