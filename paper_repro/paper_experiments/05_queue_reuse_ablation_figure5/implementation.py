@@ -14,7 +14,16 @@ def verify_capacity(expected):
     if found.count(expected) < 8:
         raise RuntimeError(f"Expected eight SGLang workers with --max-total-tokens {expected}; found {found}")
 
-def run_one(root, output, panel, dataset, variant, seed, fraction, base_capacity):
+def capacity_for_fraction(base_total_capacity, active_reserve_tokens, fraction):
+    cacheable = base_total_capacity - active_reserve_tokens
+    if cacheable <= 0:
+        raise ValueError("base total capacity must exceed the active-request reserve")
+    cache_quota = max(1, round(cacheable * fraction))
+    return active_reserve_tokens + cache_quota, cache_quota
+
+
+def run_one(root, output, panel, dataset, variant, seed, fraction,
+            base_total_capacity, active_reserve_tokens):
     if panel == "queue_coordination" and dataset == "mixed":
         raise ValueError("Mixed is only used in the reuse panel")
     manifest = root / "data/system96" / f"{dataset}.jsonl"
@@ -37,11 +46,15 @@ def run_one(root, output, panel, dataset, variant, seed, fraction, base_capacity
     config["ablate_reuse"] = variant == "without_reuse"
     config["enable_kv_priority"] = not config["ablate_reuse"]
     if fraction is not None:
-        if base_capacity is None:
-            raise ValueError("--base-kv-capacity-tokens is required for reuse panel")
-        expected=max(1,round(base_capacity*fraction))
-        verify_capacity(expected)
-        config["kv_token_capacity"] = expected
+        if base_total_capacity is None:
+            raise ValueError("--base-total-capacity-tokens is required for reuse panel")
+        expected_total, cache_quota = capacity_for_fraction(
+            base_total_capacity, active_reserve_tokens, fraction
+        )
+        verify_capacity(expected_total)
+        # The mirror models only evictable cached prefixes. SGLang's physical
+        # pool additionally contains the active-request reserve.
+        config["kv_token_capacity"] = cache_quota
     rows = read_workflows(manifest)
     raw, metrics = run_dynamic(rows, load_replicas(config), "COFLOW", config, seed)
     if metrics["workflows"] != len(rows) or metrics["model_calls"] != 4 * len(rows) or metrics["failures"]:
@@ -59,7 +72,8 @@ def main():
     p.add_argument("--datasets", nargs="+", choices=DATASETS)
     p.add_argument("--seeds", nargs="+", type=int, default=[11])
     p.add_argument("--cache-fractions", nargs="+", type=float, default=[.01,.025,.05])
-    p.add_argument("--base-kv-capacity-tokens", type=int)
+    p.add_argument("--base-total-capacity-tokens", type=int)
+    p.add_argument("--active-reserve-tokens", type=int, default=3 * 4096)
     a=p.parse_args()
     a.output.mkdir(parents=True,exist_ok=True)
     result=a.output/"results.jsonl"
@@ -74,7 +88,10 @@ def main():
          key=f"{a.panel}.{dataset}.{variant}.cache{fraction}.seed{seed}"
          if key in done: continue
          print("START",key,flush=True)
-         row=run_one(a.root,a.output,a.panel,dataset,variant,seed,fraction,a.base_kv_capacity_tokens)
+         row=run_one(
+             a.root, a.output, a.panel, dataset, variant, seed, fraction,
+             a.base_total_capacity_tokens, a.active_reserve_tokens,
+         )
          with result.open("a") as f: f.write(json.dumps(row)+"\n")
          print("DONE",key,flush=True)
     return 0
