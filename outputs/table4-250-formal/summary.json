@@ -1,0 +1,32 @@
+{
+  "table4": [
+    {
+      "workers": 8,
+      "mean_jct_gain_pct": 1.1381274989950951,
+      "p95_gain_pct": -28.898842883844864,
+      "ttft_gain_pct": 8.401141197920191,
+      "extra_time_ms": 4.520846326490624
+    },
+    {
+      "workers": 16,
+      "mean_jct_gain_pct": -2.3354399941771375,
+      "p95_gain_pct": -25.89686202286236,
+      "ttft_gain_pct": 8.04097286086054,
+      "extra_time_ms": 8.627846202866523
+    },
+    {
+      "workers": 32,
+      "mean_jct_gain_pct": 3.6238662829761874,
+      "p95_gain_pct": -9.527541741984868,
+      "ttft_gain_pct": 16.826851988762375,
+      "extra_time_ms": 19.923909168919234
+    },
+    {
+      "workers": 64,
+      "mean_jct_gain_pct": 1.164452497133218,
+      "p95_gain_pct": -8.179435898658319,
+      "ttft_gain_pct": 24.770868676174324,
+      "extra_time_ms": 33.26861981489267
+    }
+  ]
+}
