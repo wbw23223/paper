@@ -31,6 +31,7 @@ class SlotEdge:
 class BatchScheduler:
     def __init__(self, cost_model: CostModel | None = None):
         self.cost_model = cost_model or CostModel()
+        self._dyflow_rr_cursor = 0
 
     def schedule(self, method: str, tasks: list[BatchTask], replicas: list[ReplicaSnapshot]) -> Schedule:
         if not tasks or not replicas:
@@ -147,10 +148,15 @@ class BatchScheduler:
                 fixed = replica_ids[sum(task.workflow_id.encode()) % len(replica_ids)]
                 candidates = [p for p in candidates if p.replica_id == fixed and p.option_name == "C2_stable_prefix"]
             elif mode == "dyflow":
-                chosen_option = min(task.feasible_options, key=lambda o: (
-                    o.post_jct_s + o.prompt_tokens / self.cost_model.default_prefill_tokens_per_s
-                    + (o.decode_time_s if o.decode_time_s is not None else o.decode_tokens / self.cost_model.default_decode_tokens_per_s), o.name)).name
-                candidates = [p for p in candidates if p.option_name == chosen_option]
+                # Table II freezes the workflow to C2. DyFlow therefore forms
+                # the same request as every other method and uses a serving
+                # oblivious round-robin dispatcher. In particular, it must not
+                # inspect live replica queues, KV reuse, or pair finish times.
+                target = replica_ids[self._dyflow_rr_cursor % len(replica_ids)]
+                candidates = [
+                    p for p in candidates
+                    if p.replica_id == target and p.option_name == "C2_stable_prefix"
+                ]
             else:
                 candidates = [p for p in candidates if p.option_name == "C2_stable_prefix"]
             if not candidates:
@@ -158,9 +164,15 @@ class BatchScheduler:
             if mode == "static":
                 pair = min(candidates, key=lambda p: p.finish_s)
             elif mode == "dyflow":
-                pair = min(candidates, key=lambda p: (waits[p.replica_id] + loads[p.replica_id], p.finish_s))
+                pair = candidates[0]
+                self._dyflow_rr_cursor += 1
             elif mode == "kvflow":
                 pair = max(candidates, key=lambda p: (p.reused_tokens, -p.finish_s))
+            elif mode == "dualmap":
+                from .dualmap_official_adapter import choose
+                pair = choose(task, candidates, replicas, loads)
+                if pair is None:
+                    continue
             else:
                 pair = min(candidates, key=lambda p: (
                     waits[p.replica_id] + loads[p.replica_id] + p.service_s
@@ -183,9 +195,20 @@ class BatchScheduler:
         # broken slot construction.
         self._assert_capacity_feasible(head, budgets, "head")
         self._assert_capacity_feasible(tail, budgets, "tail")
-        selected = head if sum(p.utility_s for p in head) >= sum(p.utility_s for p in tail) else tail
         if work_conserving:
-            selected = self._work_conserving_completion(tasks, pairs, selected, budgets)
+            # Complete both feasible rounding partitions before comparing them.
+            # Comparing the bare partitions first can discard the partition that
+            # admits the higher-utility work-conserving completion.
+            completed_head = self._joint_local_repair(
+                tasks, pairs,
+                self._work_conserving_completion(tasks, pairs, head, budgets), budgets)
+            completed_tail = self._joint_local_repair(
+                tasks, pairs,
+                self._work_conserving_completion(tasks, pairs, tail, budgets), budgets)
+            selected = max((completed_head, completed_tail),
+                           key=lambda chosen: sum(p.utility_s for p in chosen))
+        else:
+            selected = head if sum(p.utility_s for p in head) >= sum(p.utility_s for p in tail) else tail
         label = "COFLOW"
         return self._finish(label, tasks, selected, {
             "candidate_pairs": len(pairs),
@@ -333,11 +356,55 @@ class BatchScheduler:
                 continue
             feasible = [p for p in by_task.get(task.task_id, []) if p.utility_s >= 0 and self._fits(p, loads, budgets)]
             if feasible:
-                pair = min(feasible, key=lambda x: (x.finish_s, x.service_s, -x.utility_s, x.replica_id))
+                pair = max(feasible, key=lambda x: (x.utility_s, -x.finish_s, -x.service_s, -x.replica_id))
                 result.append(pair)
                 used_tasks.add(pair.task_id)
                 loads[pair.replica_id] += pair.service_s
         return result
+
+    def _joint_local_repair(self, tasks: list[BatchTask], pairs: list[Pair],
+                            selected: list[Pair], budgets: dict[int, float]) -> list[Pair]:
+        """Improve a rounded assignment with feasible P1-utility moves."""
+        chosen = {pair.task_id: pair for pair in selected}
+        loads: dict[int, float] = defaultdict(float)
+        for pair in chosen.values():
+            loads[pair.replica_id] += pair.service_s
+        by_task = self._by_task(pairs)
+        for _ in range(max(1, 4 * len(tasks))):
+            best = None
+            best_delta = 1e-10
+            for task in tasks:
+                current = chosen.get(task.task_id)
+                for pair in by_task.get(task.task_id, []):
+                    trial_load = loads.get(pair.replica_id, 0.0) + pair.service_s
+                    if current is not None and current.replica_id == pair.replica_id:
+                        trial_load -= current.service_s
+                    if trial_load <= budgets[pair.replica_id] + 1e-12:
+                        delta = pair.utility_s - (current.utility_s if current else 0.0)
+                        if delta > best_delta:
+                            best_delta = delta
+                            best = (current.task_id if current else None, pair)
+            deferred = [task for task in tasks if task.task_id not in chosen]
+            for task in deferred:
+                for pair in by_task.get(task.task_id, []):
+                    for removed in list(chosen.values()):
+                        trial_load = loads.get(pair.replica_id, 0.0) + pair.service_s
+                        if removed.replica_id == pair.replica_id:
+                            trial_load -= removed.service_s
+                        if trial_load <= budgets[pair.replica_id] + 1e-12:
+                            delta = pair.utility_s - removed.utility_s
+                            if delta > best_delta:
+                                best_delta = delta
+                                best = (removed.task_id, pair)
+            if best is None:
+                break
+            removed_id, added = best
+            if removed_id is not None and removed_id in chosen:
+                old = chosen.pop(removed_id)
+                loads[old.replica_id] -= old.service_s
+            chosen[added.task_id] = added
+            loads[added.replica_id] += added.service_s
+        return list(chosen.values())
 
     def _offline_oracle(self, tasks: list[BatchTask], replicas: list[ReplicaSnapshot], pairs: list[Pair]) -> Schedule:
         try:

@@ -3,7 +3,7 @@ import argparse,json,random
 from pathlib import Path
 from paper_repro.batch.io import load_tasks
 def main():
- p=argparse.ArgumentParser();p.add_argument('--tasks',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--rounds',type=int,default=60);p.add_argument('--round-size',type=int,default=12);p.add_argument('--workers',type=int,default=8);p.add_argument('--seed',type=int,default=11)
+ p=argparse.ArgumentParser();p.add_argument('--tasks',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--rounds',type=int,default=40);p.add_argument('--round-size',type=int,default=24);p.add_argument('--workers',type=int,default=8);p.add_argument('--seed',type=int,default=11)
  a=p.parse_args();tasks=load_tasks(a.tasks);rng=random.Random(a.seed);by_stage={s:[] for s in range(4)}
  for task in tasks:by_stage[int(task.metadata['stage'])].append(task)
  rows=[]
@@ -14,7 +14,7 @@ def main():
   rng.shuffle(chosen);replicas=[]
   for worker in range(a.workers):
    cached={}
-   for task in rng.sample(chosen,k=min(2,len(chosen))):
+   for task in rng.sample(chosen,k=min(4,len(chosen))):
     option=rng.choice(task.feasible_options);cached[f'{task.task_id}::{option.name}']=int(option.prompt_tokens*rng.uniform(.35,.95))
    replicas.append({'replica_id':worker,'queue_wait_s':round(rng.uniform(0,12),6),'service_budget_s':round(rng.uniform(72,96),6),'prefill_s_per_token':0.001,'cached_prefix_tokens':cached})
   rows.append({'round':ridx,'task_ids':[t.task_id for t in chosen],'replicas':replicas})
