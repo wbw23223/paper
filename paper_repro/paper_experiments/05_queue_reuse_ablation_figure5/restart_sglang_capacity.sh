@@ -7,6 +7,10 @@ if [[ $# -ne 1 ]]; then
 fi
 
 total_tokens="$1"
+max_prefill_tokens=4096
+if ((total_tokens >= 53780)); then
+  max_prefill_tokens=16384
+fi
 model="/data2/inspur-02/models/Qwen3.8-27B-FP8"
 python="/data2/inspur-02/wbw23223_sglang_env/bin/python"
 log_dir="/home/wbw23223/paper/outputs/figure5-formal/sglang-${total_tokens}"
@@ -34,7 +38,7 @@ for gpu in $(seq 0 7); do
     --host 127.0.0.1 \
     --port "$port" \
     --context-length 4096 \
-    --max-prefill-tokens 4096 \
+    --max-prefill-tokens "$max_prefill_tokens" \
     --max-total-tokens "$total_tokens" \
     --mem-fraction-static 0.90 \
     --max-running-requests 3 \
