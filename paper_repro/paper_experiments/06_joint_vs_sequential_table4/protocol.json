@@ -5,6 +5,10 @@
     "model": "Qwen3.8-27B-FP8",
     "source_profile": "measured 8-worker MATH",
     "option_set": "same frozen quality-feasible set",
+    "workflows": 250,
+    "stages_per_workflow": 4,
+    "quality_target": 0.95,
+    "concurrency_per_worker": 6,
     "metrics": [
       "mean_jct_gain_pct",
       "p95_gain_pct",
@@ -27,13 +31,16 @@
   "required_inputs": [
     {
       "name": "Frozen MATH histories",
-      "path": "outputs/math250-table4-frozen-histories.json"
+      "path": "data/replay_frozen/math250.histories.json"
+    },
+    {
+      "name": "Frozen MATH stage tasks",
+      "path": "data/replay_frozen/math250.tasks.jsonl"
+    },
+    {
+      "name": "Measured service profile",
+      "path": "data/replay_frozen/measured_profile.json"
     }
   ],
-  "remaining_work": [
-    "Export measurement-calibrated service and cache profiles from current model",
-    "Freeze common request trace and option set",
-    "Implement 8-64 worker replay entry in this directory",
-    "Run CPU replay"
-  ]
+  "remaining_work": []
 }
