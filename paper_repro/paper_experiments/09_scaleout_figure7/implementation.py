@@ -1,5 +1,6 @@
 from __future__ import annotations
 import argparse, json
+from dataclasses import replace
 from pathlib import Path
 from paper_repro.batch.io import load_tasks, load_replicas
 from paper_repro.paper_experiments.common.calibrated_replay import replay
@@ -28,7 +29,12 @@ def main():
    for seed in a.seeds:
     # One fixed permutation per seed is shared by every policy.
     import random
-    order=list(tasks);random.Random(seed).shuffle(order)
+    # Shuffle workflows, not individual stage tasks. replay() groups stages and
+    # sorts workflows by arrival, so a task-list shuffle alone is ineffective.
+    workflow_ids=sorted({task.workflow_id for task in tasks})
+    random.Random(seed).shuffle(workflow_ids)
+    rank={workflow_id:index for index,workflow_id in enumerate(workflow_ids)}
+    order=[replace(task, arrival_s=float(rank[task.workflow_id])) for task in tasks]
     for method in METHODS:
      key=f"{dataset}.{method}.w{workers}.seed{seed}"
      if key in done:continue
