@@ -41,6 +41,7 @@ class Workflow:
     gold: str
     arrival_s: float
     quality_target: float = 0.0
+    dataset: str = "math"
     stage: int = 0
     history: list[str] = field(default_factory=list)
 
@@ -164,7 +165,7 @@ def run_dynamic(workflow_rows: list[dict], replicas: list[ReplicaSnapshot], meth
         if not backend.health().get("ok"):
             raise RuntimeError("unhealthy SGLang worker")
         backend.flush_cache()
-    workflows = {row["workflow_id"]: Workflow(row["workflow_id"], row["problem"], row["gold"], float(row["arrival_s"]), float(row.get("quality_target", 0.0))) for row in workflow_rows}
+    workflows = {row["workflow_id"]: Workflow(row["workflow_id"], row["problem"], row["gold"], float(row["arrival_s"]), float(row.get("quality_target", 0.0)), str(row.get("dataset", "math")).lower()) for row in workflow_rows}
     ordered = sorted(workflows.values(), key=lambda item: (item.arrival_s, item.task_id))
     configured_specs = config.get("stage_specs")
     stage_specs = tuple(tuple(item) for item in configured_specs) if configured_specs else STAGE_SPECS
@@ -191,14 +192,19 @@ def run_dynamic(workflow_rows: list[dict], replicas: list[ReplicaSnapshot], meth
 
     def materialize_ready(workflow: Workflow) -> BatchTask:
         history = frozen_histories.get(workflow.task_id)
+        dataset_profile = (config.get("dataset_profiles") or {}).get(workflow.dataset, {})
+        chosen_specs = tuple(tuple(item) for item in dataset_profile.get("stage_specs", stage_specs))
+        chosen_decode = tuple(dataset_profile.get("profiled_decode_tokens", profiled_decode_tokens))
+        chosen_service = tuple(dataset_profile.get("profiled_service_s", profiled_service_s))
+        chosen_label = dataset_profile.get("workflow_label", workflow_label)
         if history is None:
-            task = materialize(workflow, tokenizer, stage_specs, profiled_decode_tokens, profiled_service_s, reference_slo_slack_s, workflow_label, option_service_profiles)
+            task = materialize(workflow, tokenizer, chosen_specs, chosen_decode, chosen_service, reference_slo_slack_s, chosen_label, option_service_profiles)
             return force_configured_option(task)
         # Freeze generator inputs for Table-IV-style policy isolation.  The
         # option constructor itself is unchanged; both policies receive the
         # identical materialized option set at every control point.
         view = replace(workflow, history=list(history[: workflow.stage]))
-        task = materialize(view, tokenizer, stage_specs, profiled_decode_tokens, profiled_service_s, reference_slo_slack_s, workflow_label, option_service_profiles)
+        task = materialize(view, tokenizer, chosen_specs, chosen_decode, chosen_service, reference_slo_slack_s, chosen_label, option_service_profiles)
         return force_configured_option(task)
     token_capacity = int(config.get("kv_token_capacity", 53779))
     mirrors = {r.replica_id: RadixCacheMirror(token_capacity) for r in replicas}
@@ -251,7 +257,7 @@ def run_dynamic(workflow_rows: list[dict], replicas: list[ReplicaSnapshot], meth
                 next_arrival += 1
 
             for future in [item for item in active if item.done()]:
-                workflow, task, pair, dispatch_s, priority, prompt_ids, active_marker = active.pop(future)
+                workflow, task, pair, dispatch_s, priority, prompt_ids, active_marker, ready_at = active.pop(future)
                 result, request_latency = future.result()
                 active_by_replica[pair.replica_id].remove(active_marker)
                 service_ewma[pair.replica_id] = 0.8 * service_ewma[pair.replica_id] + 0.2 * request_latency
@@ -270,6 +276,8 @@ def run_dynamic(workflow_rows: list[dict], replicas: list[ReplicaSnapshot], meth
                     "request_latency_s": request_latency, "ttft_s": result.ttft_s,
                     "prompt_tokens": result.prompt_tokens, "completion_tokens": result.completion_tokens,
                     "cached_tokens": result.cached_tokens, "retention_priority": priority,
+                    "queue_wait_s": max(0.0, dispatch_s - ready_at),
+                    "predicted_reuse_tokens": pair.reused_tokens,
                     "output_text": result.text, "is_final": is_final, "error": None,
                 })
                 if is_final:
@@ -319,6 +327,10 @@ def run_dynamic(workflow_rows: list[dict], replicas: list[ReplicaSnapshot], meth
                     ))
                 if snapshots:
                     scheduler_started = time.perf_counter()
+                    if config.get("ablate_queue", False):
+                        snapshots = [replace(r, queue_wait_s=0.0, service_budget_s=base_budget[r.replica_id]) for r in snapshots]
+                    if config.get("ablate_reuse", False):
+                        snapshots = [replace(r, cached_prefix_tokens={}) for r in snapshots]
                     schedule = scheduler.schedule(method, scheduling_tasks, snapshots)
                     scheduler_total_s += time.perf_counter() - scheduler_started
                     scheduler_calls += 1
@@ -350,13 +362,50 @@ def run_dynamic(workflow_rows: list[dict], replicas: list[ReplicaSnapshot], meth
                         workflow = task_to_workflow[pair.task_id]
                         option = next(item for item in task.options if item.name == pair.option_name)
                         prompt_ids = tuple(option.metadata["prompt_ids"])
-                        visible = sum(1 for candidate in scheduling_tasks if any(tuple(opt.metadata["prompt_ids"])[: pair.reused_tokens] == prompt_ids[: pair.reused_tokens] for opt in candidate.options)) if pair.reused_tokens else 1
-                        value = float(prices.get(pair.replica_id, 0.0)) * visible * replicas[pair.replica_id].prefill_s_per_token * max(1, pair.reused_tokens)
-                        priority = max(0, min(2_000_000_000, round(value * 1_000_000))) if method in {"COFLOW", "COFLOW_Pub"} and use_kv_priority else 0
+                        if method in {"COFLOW", "COFLOW_Pub"} and use_kv_priority:
+                            # Eq. (16) values the KV span retained by this
+                            # admission, including a newly inserted path. The
+                            # previous code assigned zero retention value to a
+                            # cold or migrated request.
+                            remaining_stages = max(
+                                0, len(stage_specs) - workflow.stage - 1
+                            )
+                            near_term_uses = 1 + remaining_stages
+                            # When the LP capacity price is zero, Eq. (16)
+                            # leaves all visible nodes tied. Preserve the
+                            # workflow-aware order as the retention tie-break:
+                            # paths with more remaining control points survive
+                            # longer, while the final stage receives no floor.
+                            retention_floor = remaining_stages * 1_000_000
+                            span_tokens = max(
+                                1, len(prompt_ids) - pair.reused_tokens
+                            )
+                            value = (
+                                float(prices.get(pair.replica_id, 0.0))
+                                * near_term_uses
+                                * replicas[pair.replica_id].prefill_s_per_token
+                                * span_tokens
+                            )
+                            priority = max(
+                                0,
+                                min(
+                                    2_000_000_000,
+                                    retention_floor
+                                    + round(value * 1_000_000),
+                                ),
+                            )
+                        elif method == "KVFlow":
+                            # Workflow-aware near-future retention: only prefixes
+                            # with a later invocation in this fixed four-stage
+                            # workflow receive backend radix eviction priority.
+                            stage_index = int(option.metadata["stage"])
+                            priority = 1000 if stage_index < len(stage_specs) - 1 else 0
+                        else:
+                            priority = 0
                         active_marker = (dispatch_s, pair.service_s)
                         active_by_replica[pair.replica_id].append(active_marker)
                         future = pool.submit(execute, workflow, task, pair, dispatch_s, priority)
-                        active[future] = (workflow, task, pair, dispatch_s, priority, prompt_ids, active_marker)
+                        active[future] = (workflow, task, pair, dispatch_s, priority, prompt_ids, active_marker, ready_since[task.task_id])
 
             if next_arrival < len(ordered) and closed_loop_concurrency <= 0:
                 time.sleep(min(0.01, max(0.001, ordered[next_arrival].arrival_s - (time.perf_counter() - started))))
