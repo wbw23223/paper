@@ -1,0 +1,1576 @@
+{
+  "rounds": [
+    {
+      "round": 0,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2122.428903,
+          "time_ms": 5.350413965061307,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.2158721974810529
+        },
+        "Sequential": {
+          "utility_s": 2123.732162,
+          "time_ms": 1.5281550586223602,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.15460062205539404
+        },
+        "Exact-MILP": {
+          "utility_s": 2127.020549,
+          "time_ms": 117.71529586985707,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 1,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2123.139909,
+          "time_ms": 5.318080075085163,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.07955773877735164
+        },
+        "Sequential": {
+          "utility_s": 2119.758249,
+          "time_ms": 1.463279826566577,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.23870738376529638
+        },
+        "Exact-MILP": {
+          "utility_s": 2124.830376,
+          "time_ms": 265.6495289411396,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 2,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2133.8670859999997,
+          "time_ms": 5.360682960599661,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.050387906427694154
+        },
+        "Sequential": {
+          "utility_s": 2131.542238,
+          "time_ms": 1.5011338982731104,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.15928299989486625
+        },
+        "Exact-MILP": {
+          "utility_s": 2134.942839,
+          "time_ms": 89.44266894832253,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 3,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2138.449205,
+          "time_ms": 5.4058299865573645,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.028157012608768798
+        },
+        "Sequential": {
+          "utility_s": 2136.032205,
+          "time_ms": 1.4989429619163275,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.14115101963757556
+        },
+        "Exact-MILP": {
+          "utility_s": 2139.051498,
+          "time_ms": 90.56142601184547,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 4,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2116.4398469999996,
+          "time_ms": 5.216290941461921,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.2596084084984775
+        },
+        "Sequential": {
+          "utility_s": 2118.8427819999997,
+          "time_ms": 1.5070741064846516,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.1463665045489476
+        },
+        "Exact-MILP": {
+          "utility_s": 2121.9486039999997,
+          "time_ms": 125.92771206982434,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 5,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2119.7545489999998,
+          "time_ms": 5.17581682652235,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.21981061363883264
+        },
+        "Sequential": {
+          "utility_s": 2118.4975769999996,
+          "time_ms": 1.5055628027766943,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.27897826787150504
+        },
+        "Exact-MILP": {
+          "utility_s": 2124.424259,
+          "time_ms": 133.9153409935534,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 6,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2118.5421039999997,
+          "time_ms": 5.180110922083259,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.30047216899155527
+        },
+        "Sequential": {
+          "utility_s": 2122.5051829999998,
+          "time_ms": 1.5442459844052792,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.1139679195310518
+        },
+        "Exact-MILP": {
+          "utility_s": 2124.9269179999997,
+          "time_ms": 45.709352008998394,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 7,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2095.795138,
+          "time_ms": 5.296317161992192,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.5805012592283344
+        },
+        "Sequential": {
+          "utility_s": 2102.7707379999997,
+          "time_ms": 1.5034920070320368,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.24959551236324992
+        },
+        "Exact-MILP": {
+          "utility_s": 2108.032292,
+          "time_ms": 31.966489041224122,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 8,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2120.968129,
+          "time_ms": 5.138895008713007,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.020999440988794832
+        },
+        "Sequential": {
+          "utility_s": 2112.774746,
+          "time_ms": 1.4935729559510946,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.40722223818065884
+        },
+        "Exact-MILP": {
+          "utility_s": 2121.413614,
+          "time_ms": 88.34184403531253,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 9,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2103.693041,
+          "time_ms": 5.652746884152293,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.38489817313400554
+        },
+        "Sequential": {
+          "utility_s": 2104.3337279999996,
+          "time_ms": 1.5141989570111036,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.3545600489399107
+        },
+        "Exact-MILP": {
+          "utility_s": 2111.821403,
+          "time_ms": 35.32335418276489,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 10,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2089.14223,
+          "time_ms": 5.301001947373152,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.26037036087309673
+        },
+        "Sequential": {
+          "utility_s": 2089.183611,
+          "time_ms": 1.4978779945522547,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.2583947531069865
+        },
+        "Exact-MILP": {
+          "utility_s": 2094.595937,
+          "time_ms": 166.9822728727013,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 11,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2136.936766,
+          "time_ms": 5.219436017796397,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.12237997213245871
+        },
+        "Sequential": {
+          "utility_s": 2133.830196,
+          "time_ms": 1.5078478027135134,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.26757697701658195
+        },
+        "Exact-MILP": {
+          "utility_s": 2139.555153,
+          "time_ms": 31.262673903256655,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 12,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2121.729266,
+          "time_ms": 5.3978110663592815,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.2572559625341331
+        },
+        "Sequential": {
+          "utility_s": 2121.29187,
+          "time_ms": 1.5058501157909632,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.27781800028800746
+        },
+        "Exact-MILP": {
+          "utility_s": 2127.201619,
+          "time_ms": 67.49546201899648,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 13,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2111.850915,
+          "time_ms": 5.4063028655946255,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.2737418371358825
+        },
+        "Sequential": {
+          "utility_s": 2109.0168489999996,
+          "time_ms": 1.4988870825618505,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.4075726845499531
+        },
+        "Exact-MILP": {
+          "utility_s": 2117.647803,
+          "time_ms": 67.0782788656652,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 14,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2093.7850569999996,
+          "time_ms": 5.241318140178919,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.2734358724376399
+        },
+        "Sequential": {
+          "utility_s": 2096.5722809999997,
+          "time_ms": 1.4910029713064432,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.140680949937543
+        },
+        "Exact-MILP": {
+          "utility_s": 2099.525914,
+          "time_ms": 19.79665900580585,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 15,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2122.9393889999997,
+          "time_ms": 5.250884918496013,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.29844804547928716
+        },
+        "Sequential": {
+          "utility_s": 2122.814199,
+          "time_ms": 1.5260570216923952,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.304327458407341
+        },
+        "Exact-MILP": {
+          "utility_s": 2129.294226,
+          "time_ms": 129.81885112822056,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 16,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2109.837756,
+          "time_ms": 5.259609082713723,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.27638978332852115
+        },
+        "Sequential": {
+          "utility_s": 2110.342128,
+          "time_ms": 1.4933098573237658,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.25255013187231196
+        },
+        "Exact-MILP": {
+          "utility_s": 2115.685294,
+          "time_ms": 103.70265110395849,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 17,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2113.9585749999997,
+          "time_ms": 5.2425379399210215,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.4417963961382994
+        },
+        "Sequential": {
+          "utility_s": 2121.06427,
+          "time_ms": 1.4641289599239826,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.10714923799473845
+        },
+        "Exact-MILP": {
+          "utility_s": 2123.339412,
+          "time_ms": 21.231737919151783,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 18,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2113.24351,
+          "time_ms": 5.406220909208059,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.011261040083564728
+        },
+        "Sequential": {
+          "utility_s": 2104.719216,
+          "time_ms": 1.5203258953988552,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.4145905208321249
+        },
+        "Exact-MILP": {
+          "utility_s": 2113.4815099999996,
+          "time_ms": 50.85161095485091,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 19,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2125.606351,
+          "time_ms": 5.3145671263337135,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.11757929270982402
+        },
+        "Sequential": {
+          "utility_s": 2124.313351,
+          "time_ms": 1.5034619718790054,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.1783374711532503
+        },
+        "Exact-MILP": {
+          "utility_s": 2128.108566,
+          "time_ms": 83.46979296766222,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 20,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2127.018917,
+          "time_ms": 5.257174139842391,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.6485478532747074
+        },
+        "Sequential": {
+          "utility_s": 2130.709738,
+          "time_ms": 1.5198448672890663,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.47615238324248543
+        },
+        "Exact-MILP": {
+          "utility_s": 2140.9037019999996,
+          "time_ms": 19.730701809749007,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 21,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2130.8308309999998,
+          "time_ms": 5.208586109802127,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.30395437824493887
+        },
+        "Sequential": {
+          "utility_s": 2130.7694739999997,
+          "time_ms": 1.5023769810795784,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.30682511306922694
+        },
+        "Exact-MILP": {
+          "utility_s": 2137.327331,
+          "time_ms": 61.523751122877,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 22,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2114.024215,
+          "time_ms": 5.201414227485657,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.03892063457685413
+        },
+        "Sequential": {
+          "utility_s": 2112.5426319999997,
+          "time_ms": 1.4360740315169096,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.10897689731908791
+        },
+        "Exact-MILP": {
+          "utility_s": 2114.847327,
+          "time_ms": 92.35988603904843,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 23,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2110.0659109999997,
+          "time_ms": 5.422546993941069,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.5705395700323415
+        },
+        "Sequential": {
+          "utility_s": 2121.5977519999997,
+          "time_ms": 1.4982528518885374,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.02714198116234273
+        },
+        "Exact-MILP": {
+          "utility_s": 2122.1737519999997,
+          "time_ms": 21.892315009608865,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 24,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2086.167752,
+          "time_ms": 5.30919898301363,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.2341891080890381
+        },
+        "Sequential": {
+          "utility_s": 2087.1043489999997,
+          "time_ms": 1.4915429055690765,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.18939867400513494
+        },
+        "Exact-MILP": {
+          "utility_s": 2091.064798,
+          "time_ms": 59.23469108529389,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 25,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2115.6009459999996,
+          "time_ms": 5.359913920983672,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.5872266570460343
+        },
+        "Sequential": {
+          "utility_s": 2125.327035,
+          "time_ms": 1.497733872383833,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.13019458627741934
+        },
+        "Exact-MILP": {
+          "utility_s": 2128.097703,
+          "time_ms": 230.00290500931442,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 26,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2098.9697659999997,
+          "time_ms": 5.260698031634092,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.3367145298219678
+        },
+        "Sequential": {
+          "utility_s": 2098.676766,
+          "time_ms": 1.4493840280920267,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.35062675624644735
+        },
+        "Exact-MILP": {
+          "utility_s": 2106.0611799999997,
+          "time_ms": 354.9693238455802,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 27,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2103.199373,
+          "time_ms": 5.258412100374699,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.5928923929957232
+        },
+        "Sequential": {
+          "utility_s": 2109.7745999999997,
+          "time_ms": 1.5080650337040424,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.2821161982514594
+        },
+        "Exact-MILP": {
+          "utility_s": 2115.743455,
+          "time_ms": 18.341774120926857,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 28,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2084.1684569999998,
+          "time_ms": 5.2106480579823256,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.5389498492949553
+        },
+        "Sequential": {
+          "utility_s": 2086.2215499999998,
+          "time_ms": 1.4982891734689474,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.44097178751630484
+        },
+        "Exact-MILP": {
+          "utility_s": 2095.461946,
+          "time_ms": 22.456938168033957,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 29,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2071.8533509999997,
+          "time_ms": 5.196701968088746,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.1706965337766547
+        },
+        "Sequential": {
+          "utility_s": 2072.34237,
+          "time_ms": 1.4964269939810038,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.14713384960878334
+        },
+        "Exact-MILP": {
+          "utility_s": 2075.39598,
+          "time_ms": 82.72950584068894,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 30,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2105.1088369999998,
+          "time_ms": 5.237980047240853,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.7214786183506676
+        },
+        "Sequential": {
+          "utility_s": 2115.4693679999996,
+          "time_ms": 1.4525409787893295,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.2328681577748841
+        },
+        "Exact-MILP": {
+          "utility_s": 2120.4071209999997,
+          "time_ms": 82.25514995865524,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 31,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2109.212087,
+          "time_ms": 5.145029164850712,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.21804082869680855
+        },
+        "Sequential": {
+          "utility_s": 2108.9248239999997,
+          "time_ms": 1.5047790948301554,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.23163057868644182
+        },
+        "Exact-MILP": {
+          "utility_s": 2113.8210799999997,
+          "time_ms": 72.54378614015877,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 32,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2107.155528,
+          "time_ms": 5.409646779298782,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.29041252658035327
+        },
+        "Sequential": {
+          "utility_s": 2112.625123,
+          "time_ms": 1.4991429634392262,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.031593918342963864
+        },
+        "Exact-MILP": {
+          "utility_s": 2113.292795,
+          "time_ms": 87.70599402487278,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 33,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2102.839102,
+          "time_ms": 5.2673721220344305,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.3553865106528749
+        },
+        "Sequential": {
+          "utility_s": 2106.3292619999997,
+          "time_ms": 1.4911829493939877,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.19000265228482602
+        },
+        "Exact-MILP": {
+          "utility_s": 2110.338962,
+          "time_ms": 55.19018601626158,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 34,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2105.2678899999996,
+          "time_ms": 5.194609984755516,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.22508399446929603
+        },
+        "Sequential": {
+          "utility_s": 2101.6203699999996,
+          "time_ms": 1.4964179135859013,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.3979508316813964
+        },
+        "Exact-MILP": {
+          "utility_s": 2110.0172009999997,
+          "time_ms": 74.56010114401579,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 35,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2072.0909979999997,
+          "time_ms": 5.287782987579703,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.17034301153278655
+        },
+        "Sequential": {
+          "utility_s": 2074.4576829999996,
+          "time_ms": 1.4905119314789772,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.05632033975930169
+        },
+        "Exact-MILP": {
+          "utility_s": 2075.626683,
+          "time_ms": 43.496754951775074,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 36,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2135.5683,
+          "time_ms": 5.216352874413133,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.2613277469756221
+        },
+        "Sequential": {
+          "utility_s": 2135.2401419999997,
+          "time_ms": 1.4908849261701107,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.27665389843106075
+        },
+        "Exact-MILP": {
+          "utility_s": 2141.163755,
+          "time_ms": 31.893552979454398,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 37,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2110.5147749999996,
+          "time_ms": 5.2028801292181015,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.1850323385154378
+        },
+        "Sequential": {
+          "utility_s": 2108.922196,
+          "time_ms": 1.495844917371869,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.26035198245554025
+        },
+        "Exact-MILP": {
+          "utility_s": 2114.4271489999996,
+          "time_ms": 62.08980083465576,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 38,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2106.484402,
+          "time_ms": 5.2563350182026625,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.27644143222098005
+        },
+        "Sequential": {
+          "utility_s": 2110.64974,
+          "time_ms": 1.5058019198477268,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.07924921584226376
+        },
+        "Exact-MILP": {
+          "utility_s": 2112.32374,
+          "time_ms": 67.82226217910647,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 39,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2123.39731,
+          "time_ms": 5.417629843577743,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.4128139845341945
+        },
+        "Sequential": {
+          "utility_s": 2127.088409,
+          "time_ms": 1.500620972365141,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.23970169839566113
+        },
+        "Exact-MILP": {
+          "utility_s": 2132.199327,
+          "time_ms": 57.95064801350236,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 40,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2104.0442759999996,
+          "time_ms": 5.354552064090967,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.1268677745211185
+        },
+        "Sequential": {
+          "utility_s": 2104.023085,
+          "time_ms": 1.5048410277813673,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.12787365237697587
+        },
+        "Exact-MILP": {
+          "utility_s": 2106.717021,
+          "time_ms": 91.08050190843642,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 41,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2132.607291,
+          "time_ms": 5.184808978810906,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.229403004117216
+        },
+        "Sequential": {
+          "utility_s": 2132.1187339999997,
+          "time_ms": 1.490127993747592,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.25225935641528674
+        },
+        "Exact-MILP": {
+          "utility_s": 2137.510805,
+          "time_ms": 100.38131684996188,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 42,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2127.862329,
+          "time_ms": 5.2500220481306314,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.22256576223257374
+        },
+        "Sequential": {
+          "utility_s": 2125.681028,
+          "time_ms": 1.454465789720416,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.3248489852184175
+        },
+        "Exact-MILP": {
+          "utility_s": 2132.608786,
+          "time_ms": 49.292358104139566,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 43,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2104.8546349999997,
+          "time_ms": 5.282616009935737,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.1817794936478168
+        },
+        "Sequential": {
+          "utility_s": 2104.411635,
+          "time_ms": 1.4927070587873459,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.20278781932931436
+        },
+        "Exact-MILP": {
+          "utility_s": 2108.6877969999996,
+          "time_ms": 46.37120896950364,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 44,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2103.5908139999997,
+          "time_ms": 5.202385829761624,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.22459387370308695
+        },
+        "Sequential": {
+          "utility_s": 2106.1460089999996,
+          "time_ms": 1.4485588762909174,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.10339843152862112
+        },
+        "Exact-MILP": {
+          "utility_s": 2108.325985,
+          "time_ms": 118.9022979233414,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 45,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2105.883853,
+          "time_ms": 5.326844984665513,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.5557933003425106
+        },
+        "Sequential": {
+          "utility_s": 2113.6651349999997,
+          "time_ms": 1.5008088666945696,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.18834501277718668
+        },
+        "Exact-MILP": {
+          "utility_s": 2117.65363,
+          "time_ms": 129.17644204571843,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 46,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2123.1468269999996,
+          "time_ms": 5.24802110157907,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.4617228062006106
+        },
+        "Sequential": {
+          "utility_s": 2128.6444789999996,
+          "time_ms": 1.5006009489297867,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.20397953487713033
+        },
+        "Exact-MILP": {
+          "utility_s": 2132.995353,
+          "time_ms": 265.8780680503696,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 47,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2120.668906,
+          "time_ms": 5.279425997287035,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.14394254317525915
+        },
+        "Sequential": {
+          "utility_s": 2119.287172,
+          "time_ms": 1.4997809194028378,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.20900433066301013
+        },
+        "Exact-MILP": {
+          "utility_s": 2123.7258509999997,
+          "time_ms": 27.384720975533128,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 48,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2106.2736649999997,
+          "time_ms": 5.1869729068130255,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.004035400115489657
+        },
+        "Sequential": {
+          "utility_s": 2104.0471939999998,
+          "time_ms": 1.4493840280920267,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.1097377687099639
+        },
+        "Exact-MILP": {
+          "utility_s": 2106.3586649999997,
+          "time_ms": 138.86582502163947,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 49,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2091.566203,
+          "time_ms": 5.221755942329764,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.019462962923001086
+        },
+        "Sequential": {
+          "utility_s": 2091.1883629999998,
+          "time_ms": 1.4992738142609596,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.03752437836369595
+        },
+        "Exact-MILP": {
+          "utility_s": 2091.9733629999996,
+          "time_ms": 59.18856989592314,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 50,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2104.325245,
+          "time_ms": 5.2753889467567205,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.17332872092807472
+        },
+        "Sequential": {
+          "utility_s": 2103.744245,
+          "time_ms": 1.506272004917264,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.20089066561840413
+        },
+        "Exact-MILP": {
+          "utility_s": 2107.978978,
+          "time_ms": 86.80241508409381,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 51,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2133.685423,
+          "time_ms": 5.289370892569423,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.3899098052972103
+        },
+        "Sequential": {
+          "utility_s": 2138.7969129999997,
+          "time_ms": 1.4690989628434181,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.15128232326969726
+        },
+        "Exact-MILP": {
+          "utility_s": 2142.037437,
+          "time_ms": 159.58568011410534,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 52,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2141.623135,
+          "time_ms": 5.292764864861965,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.01108993707062001
+        },
+        "Sequential": {
+          "utility_s": 2139.4948729999996,
+          "time_ms": 1.5040631406009197,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.11045503741464853
+        },
+        "Exact-MILP": {
+          "utility_s": 2141.8606659999996,
+          "time_ms": 52.3256310261786,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 53,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2129.317259,
+          "time_ms": 5.497912876307964,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.26110679269773485
+        },
+        "Sequential": {
+          "utility_s": 2133.4456059999998,
+          "time_ms": 1.492129871621728,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.06773177598038263
+        },
+        "Exact-MILP": {
+          "utility_s": 2134.8916059999997,
+          "time_ms": 139.0077460091561,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 54,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2132.2709069999996,
+          "time_ms": 5.230420036241412,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.1685990104895678
+        },
+        "Sequential": {
+          "utility_s": 2132.9790279999997,
+          "time_ms": 1.4870681334286928,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.1354452910123527
+        },
+        "Exact-MILP": {
+          "utility_s": 2135.8719659999997,
+          "time_ms": 84.26158991642296,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 55,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2139.6700349999996,
+          "time_ms": 5.2081209141761065,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.10377708771909097
+        },
+        "Sequential": {
+          "utility_s": 2140.453156,
+          "time_ms": 1.4891589526087046,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.0672149876271824
+        },
+        "Exact-MILP": {
+          "utility_s": 2141.892829,
+          "time_ms": 64.48341417126358,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 56,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2129.2878889999997,
+          "time_ms": 5.306763807311654,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.2463007005329444
+        },
+        "Sequential": {
+          "utility_s": 2130.056092,
+          "time_ms": 1.4921349938958883,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.21031163045048312
+        },
+        "Exact-MILP": {
+          "utility_s": 2134.5452889999997,
+          "time_ms": 53.412310080602765,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 57,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2110.992342,
+          "time_ms": 5.3138709627091885,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.01387780202756058
+        },
+        "Sequential": {
+          "utility_s": 2104.7401179999997,
+          "time_ms": 1.497949007898569,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.31001134094928806
+        },
+        "Exact-MILP": {
+          "utility_s": 2111.2853419999997,
+          "time_ms": 48.68718795478344,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 58,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2109.4610319999997,
+          "time_ms": 5.3482449147850275,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.5055399121334352
+        },
+        "Sequential": {
+          "utility_s": 2115.947449,
+          "time_ms": 1.4875319320708513,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.1996027331432681
+        },
+        "Exact-MILP": {
+          "utility_s": 2120.179385,
+          "time_ms": 59.122635051608086,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    },
+    {
+      "round": 59,
+      "task_count": 12,
+      "runs": {
+        "COFLOW": {
+          "utility_s": 2127.184731,
+          "time_ms": 5.293779075145721,
+          "selected": 12,
+          "candidate_pairs": 96,
+          "gap_pct": 0.052711484505558015
+        },
+        "Sequential": {
+          "utility_s": 2124.8199969999996,
+          "time_ms": 1.4881871175020933,
+          "selected": 12,
+          "candidate_pairs": null,
+          "gap_pct": 0.16382019449019256
+        },
+        "Exact-MILP": {
+          "utility_s": 2128.306593,
+          "time_ms": 230.37085984833539,
+          "selected": 12,
+          "candidate_pairs": 96
+        }
+      }
+    }
+  ],
+  "summary": {
+    "COFLOW": {
+      "mean_gap_pct": 0.26180540261150487,
+      "max_gap_pct": 0.7214786183506676,
+      "mean_time_ms": 5.284163856413215
+    },
+    "Sequential": {
+      "mean_gap_pct": 0.21143029087526383,
+      "max_gap_pct": 0.47615238324248543,
+      "mean_time_ms": 1.4941378496587276
+    }
+  }
+}
