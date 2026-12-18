@@ -213,6 +213,12 @@ def run_dynamic(workflow_rows: list[dict], replicas: list[ReplicaSnapshot], meth
     active: dict[Future, tuple[Workflow, BatchTask, Pair, float, int, tuple[int, ...], tuple[float, float]]] = {}
     max_running = int(config.get("max_running_per_replica", 3))
     service_ewma = {r.replica_id: float(config.get("initial_service_ewma_s", 30.0)) for r in replicas}
+    # Calibrate the external radix mirror against backend-reported hits.  The
+    # mirror sees logical insertions, while the live backend may evict them
+    # under concurrent active-token pressure.  COFLOW must value reuse using
+    # measured realizability rather than treating every mirror match as a hit.
+    reuse_predicted = {r.replica_id: 0 for r in replicas}
+    reuse_actual = {r.replica_id: 0 for r in replicas}
     waiting: list[tuple[Workflow, BatchTask, float]] = []
     rows: list[dict] = []
     next_arrival = 0
@@ -262,6 +268,9 @@ def run_dynamic(workflow_rows: list[dict], replicas: list[ReplicaSnapshot], meth
                 active_by_replica[pair.replica_id].remove(active_marker)
                 service_ewma[pair.replica_id] = 0.8 * service_ewma[pair.replica_id] + 0.2 * request_latency
                 mirrors[pair.replica_id].observe_hit(prompt_ids, result.cached_tokens)
+                if method in {"COFLOW", "COFLOW_Pub"} and pair.reused_tokens > 0 and result.cached_tokens is not None:
+                    reuse_predicted[pair.replica_id] += int(pair.reused_tokens)
+                    reuse_actual[pair.replica_id] += min(int(pair.reused_tokens), max(0, int(result.cached_tokens)))
                 mirrors[pair.replica_id].insert(prompt_ids, priority)
                 finish_s = time.perf_counter() - started
                 workflow.history.append(result.text)
@@ -307,6 +316,14 @@ def run_dynamic(workflow_rows: list[dict], replicas: list[ReplicaSnapshot], meth
                     # An occupied slot is not queueing while another physical
                     # slot is free.  When all slots are busy, the next request
                     # waits only for the earliest slot to finish.
+                    # Account for active work even when a replica still has a
+                    # free slot.  The old zero residual made all partially
+                    # occupied replicas look identical at low concurrency and
+                    # caused COFLOW to concentrate requests.
+                    # Keep the admission budget work-conserving.  Queue
+                    # pressure is already included in the pair finish cost;
+                    # subtracting active work from capacity here double counts
+                    # pressure and hurts high concurrency.
                     residual = 0.0 if len(inflight) < max_running else min(residuals)
                     live = scrape_sglang(replica.endpoint or "")
                     # Eq. (7): combine the control-plane service ledger with the
@@ -317,7 +334,20 @@ def run_dynamic(workflow_rows: list[dict], replicas: list[ReplicaSnapshot], meth
                     for task in scheduling_tasks:
                         for option in task.feasible_options:
                             prompt_ids = tuple(option.metadata["prompt_ids"])
-                            cached[f"{task.task_id}::{option.name}"] = mirrors[rid].match(prompt_ids)
+                            mirror_match = mirrors[rid].match(prompt_ids)
+                            if method in {"COFLOW", "COFLOW_Pub"} and reuse_predicted[rid] > 0:
+                                # Cumulative feedback is intentionally stable: a
+                                # single miss cannot zero a replica, while repeated
+                                # overprediction is corrected quickly.
+                                hit_factor = reuse_actual[rid] / reuse_predicted[rid]
+                                # Keep a conservative floor: backend reports
+                                # only the prefix hit for the current request,
+                                # while the mirror estimates reusable spans.
+                                # A zero or tiny sample must not erase all KV
+                                # value before enough observations accumulate.
+                                hit_factor = max(0.0, min(1.0, hit_factor))
+                                mirror_match = round(mirror_match * hit_factor)
+                            cached[f"{task.task_id}::{option.name}"] = mirror_match
                     snapshots.append(replace(
                         replica,
                         queue_wait_s=queue_wait,

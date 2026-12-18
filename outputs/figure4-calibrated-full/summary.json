@@ -1,0 +1,485 @@
+{
+  "figure4": [
+    {
+      "concurrency": 4,
+      "dataset": "math",
+      "failures": 0,
+      "mean_jct_s": 114.93445600607326,
+      "method": "Static",
+      "normalized_mean_jct": 1.0
+    },
+    {
+      "concurrency": 4,
+      "dataset": "math",
+      "failures": 0,
+      "mean_jct_s": 115.40642092894025,
+      "method": "DyFlow",
+      "normalized_mean_jct": 1.004106383231518
+    },
+    {
+      "concurrency": 4,
+      "dataset": "math",
+      "failures": 0,
+      "mean_jct_s": 118.16139763683411,
+      "method": "KVFlow",
+      "normalized_mean_jct": 1.0280763640677981
+    },
+    {
+      "concurrency": 4,
+      "dataset": "math",
+      "failures": 0,
+      "mean_jct_s": 116.73385300862476,
+      "method": "DualMap",
+      "normalized_mean_jct": 1.015655853475797
+    },
+    {
+      "concurrency": 4,
+      "dataset": "math",
+      "failures": 0,
+      "mean_jct_s": 118.03834970893998,
+      "method": "COFLOW",
+      "normalized_mean_jct": 1.0270057719044905
+    },
+    {
+      "concurrency": 16,
+      "dataset": "math",
+      "failures": 0,
+      "mean_jct_s": 129.94457025781836,
+      "method": "Static",
+      "normalized_mean_jct": 1.0
+    },
+    {
+      "concurrency": 16,
+      "dataset": "math",
+      "failures": 0,
+      "mean_jct_s": 119.08997564009526,
+      "method": "DyFlow",
+      "normalized_mean_jct": 0.916467501518633
+    },
+    {
+      "concurrency": 16,
+      "dataset": "math",
+      "failures": 0,
+      "mean_jct_s": 123.23326269375441,
+      "method": "KVFlow",
+      "normalized_mean_jct": 0.9483525356177
+    },
+    {
+      "concurrency": 16,
+      "dataset": "math",
+      "failures": 0,
+      "mean_jct_s": 118.2667866176683,
+      "method": "DualMap",
+      "normalized_mean_jct": 0.9101325771674754
+    },
+    {
+      "concurrency": 16,
+      "dataset": "math",
+      "failures": 0,
+      "mean_jct_s": 121.10128841167898,
+      "method": "COFLOW",
+      "normalized_mean_jct": 0.9319457378742818
+    },
+    {
+      "concurrency": 32,
+      "dataset": "math",
+      "failures": 0,
+      "mean_jct_s": 193.89893585555788,
+      "method": "Static",
+      "normalized_mean_jct": 1.0
+    },
+    {
+      "concurrency": 32,
+      "dataset": "math",
+      "failures": 0,
+      "mean_jct_s": 162.4132442249999,
+      "method": "DyFlow",
+      "normalized_mean_jct": 0.8376180277027782
+    },
+    {
+      "concurrency": 32,
+      "dataset": "math",
+      "failures": 0,
+      "mean_jct_s": 155.72545291294713,
+      "method": "KVFlow",
+      "normalized_mean_jct": 0.8031269084888247
+    },
+    {
+      "concurrency": 32,
+      "dataset": "math",
+      "failures": 0,
+      "mean_jct_s": 155.53150539341004,
+      "method": "DualMap",
+      "normalized_mean_jct": 0.8021266579269466
+    },
+    {
+      "concurrency": 32,
+      "dataset": "math",
+      "failures": 0,
+      "mean_jct_s": 155.40856147768258,
+      "method": "COFLOW",
+      "normalized_mean_jct": 0.801492596088572
+    },
+    {
+      "concurrency": 48,
+      "dataset": "math",
+      "failures": 0,
+      "mean_jct_s": 257.8167701147977,
+      "method": "Static",
+      "normalized_mean_jct": 1.0
+    },
+    {
+      "concurrency": 48,
+      "dataset": "math",
+      "failures": 0,
+      "mean_jct_s": 224.66510587023367,
+      "method": "DyFlow",
+      "normalized_mean_jct": 0.8714138563220591
+    },
+    {
+      "concurrency": 48,
+      "dataset": "math",
+      "failures": 0,
+      "mean_jct_s": 231.0209593496717,
+      "method": "KVFlow",
+      "normalized_mean_jct": 0.8960664554396727
+    },
+    {
+      "concurrency": 48,
+      "dataset": "math",
+      "failures": 0,
+      "mean_jct_s": 228.28203095989497,
+      "method": "DualMap",
+      "normalized_mean_jct": 0.8854429091569496
+    },
+    {
+      "concurrency": 48,
+      "dataset": "math",
+      "failures": 0,
+      "mean_jct_s": 225.92205569237072,
+      "method": "COFLOW",
+      "normalized_mean_jct": 0.876289217306441
+    },
+    {
+      "concurrency": 4,
+      "dataset": "humaneval",
+      "failures": 0,
+      "mean_jct_s": 97.74562761240425,
+      "method": "Static",
+      "normalized_mean_jct": 1.0
+    },
+    {
+      "concurrency": 4,
+      "dataset": "humaneval",
+      "failures": 0,
+      "mean_jct_s": 95.90536024641187,
+      "method": "DyFlow",
+      "normalized_mean_jct": 0.9811728932439855
+    },
+    {
+      "concurrency": 4,
+      "dataset": "humaneval",
+      "failures": 0,
+      "mean_jct_s": 101.39878602846632,
+      "method": "KVFlow",
+      "normalized_mean_jct": 1.0373741363710725
+    },
+    {
+      "concurrency": 4,
+      "dataset": "humaneval",
+      "failures": 0,
+      "mean_jct_s": 96.98466891612286,
+      "method": "DualMap",
+      "normalized_mean_jct": 0.9922149080744679
+    },
+    {
+      "concurrency": 4,
+      "dataset": "humaneval",
+      "failures": 0,
+      "mean_jct_s": 103.54337441794148,
+      "method": "COFLOW",
+      "normalized_mean_jct": 1.0593146409425835
+    },
+    {
+      "concurrency": 16,
+      "dataset": "humaneval",
+      "failures": 0,
+      "mean_jct_s": 108.61400135618412,
+      "method": "Static",
+      "normalized_mean_jct": 1.0
+    },
+    {
+      "concurrency": 16,
+      "dataset": "humaneval",
+      "failures": 0,
+      "mean_jct_s": 99.04780192598021,
+      "method": "DyFlow",
+      "normalized_mean_jct": 0.9119248042539845
+    },
+    {
+      "concurrency": 16,
+      "dataset": "humaneval",
+      "failures": 0,
+      "mean_jct_s": 106.72210790180786,
+      "method": "KVFlow",
+      "normalized_mean_jct": 0.9825814956566045
+    },
+    {
+      "concurrency": 16,
+      "dataset": "humaneval",
+      "failures": 0,
+      "mean_jct_s": 99.53531837459984,
+      "method": "DualMap",
+      "normalized_mean_jct": 0.9164133273037973
+    },
+    {
+      "concurrency": 16,
+      "dataset": "humaneval",
+      "failures": 0,
+      "mean_jct_s": 107.9616102461999,
+      "method": "COFLOW",
+      "normalized_mean_jct": 0.9939934897726049
+    },
+    {
+      "concurrency": 32,
+      "dataset": "humaneval",
+      "failures": 0,
+      "mean_jct_s": 146.2032461589964,
+      "method": "Static",
+      "normalized_mean_jct": 1.0
+    },
+    {
+      "concurrency": 32,
+      "dataset": "humaneval",
+      "failures": 0,
+      "mean_jct_s": 132.22288220681608,
+      "method": "DyFlow",
+      "normalized_mean_jct": 0.9043771987321223
+    },
+    {
+      "concurrency": 32,
+      "dataset": "humaneval",
+      "failures": 0,
+      "mean_jct_s": 128.97117192532218,
+      "method": "KVFlow",
+      "normalized_mean_jct": 0.8821361721686105
+    },
+    {
+      "concurrency": 32,
+      "dataset": "humaneval",
+      "failures": 0,
+      "mean_jct_s": 132.61885684566127,
+      "method": "DualMap",
+      "normalized_mean_jct": 0.9070855834585091
+    },
+    {
+      "concurrency": 32,
+      "dataset": "humaneval",
+      "failures": 0,
+      "mean_jct_s": 134.01980787621142,
+      "method": "COFLOW",
+      "normalized_mean_jct": 0.916667799088842
+    },
+    {
+      "concurrency": 48,
+      "dataset": "humaneval",
+      "failures": 0,
+      "mean_jct_s": 197.02547479891413,
+      "method": "Static",
+      "normalized_mean_jct": 1.0
+    },
+    {
+      "concurrency": 48,
+      "dataset": "humaneval",
+      "failures": 0,
+      "mean_jct_s": 192.49757247890616,
+      "method": "DyFlow",
+      "normalized_mean_jct": 0.9770186960613637
+    },
+    {
+      "concurrency": 48,
+      "dataset": "humaneval",
+      "failures": 0,
+      "mean_jct_s": 188.0621822323301,
+      "method": "KVFlow",
+      "normalized_mean_jct": 0.9545069358379568
+    },
+    {
+      "concurrency": 48,
+      "dataset": "humaneval",
+      "failures": 0,
+      "mean_jct_s": 189.20181295163152,
+      "method": "DualMap",
+      "normalized_mean_jct": 0.9602911153734435
+    },
+    {
+      "concurrency": 48,
+      "dataset": "humaneval",
+      "failures": 0,
+      "mean_jct_s": 184.7425415282972,
+      "method": "COFLOW",
+      "normalized_mean_jct": 0.9376581465764618
+    },
+    {
+      "concurrency": 4,
+      "dataset": "pubmedqa",
+      "failures": 0,
+      "mean_jct_s": 59.49167122190071,
+      "method": "Static",
+      "normalized_mean_jct": 1.0
+    },
+    {
+      "concurrency": 4,
+      "dataset": "pubmedqa",
+      "failures": 0,
+      "mean_jct_s": 55.58085366840775,
+      "method": "DyFlow",
+      "normalized_mean_jct": 0.934262772028948
+    },
+    {
+      "concurrency": 4,
+      "dataset": "pubmedqa",
+      "failures": 0,
+      "mean_jct_s": 66.53391409138082,
+      "method": "KVFlow",
+      "normalized_mean_jct": 1.1183735928885394
+    },
+    {
+      "concurrency": 4,
+      "dataset": "pubmedqa",
+      "failures": 0,
+      "mean_jct_s": 59.77604304711955,
+      "method": "DualMap",
+      "normalized_mean_jct": 1.0047800275127279
+    },
+    {
+      "concurrency": 4,
+      "dataset": "pubmedqa",
+      "failures": 0,
+      "mean_jct_s": 63.20774812149708,
+      "method": "COFLOW",
+      "normalized_mean_jct": 1.0624638175944934
+    },
+    {
+      "concurrency": 16,
+      "dataset": "pubmedqa",
+      "failures": 0,
+      "mean_jct_s": 74.11853514167888,
+      "method": "Static",
+      "normalized_mean_jct": 1.0
+    },
+    {
+      "concurrency": 16,
+      "dataset": "pubmedqa",
+      "failures": 0,
+      "mean_jct_s": 64.92247511255603,
+      "method": "DyFlow",
+      "normalized_mean_jct": 0.8759276608537335
+    },
+    {
+      "concurrency": 16,
+      "dataset": "pubmedqa",
+      "failures": 0,
+      "mean_jct_s": 68.13988640253713,
+      "method": "KVFlow",
+      "normalized_mean_jct": 0.9193366581285848
+    },
+    {
+      "concurrency": 16,
+      "dataset": "pubmedqa",
+      "failures": 0,
+      "mean_jct_s": 64.23654687011974,
+      "method": "DualMap",
+      "normalized_mean_jct": 0.8666731843435715
+    },
+    {
+      "concurrency": 16,
+      "dataset": "pubmedqa",
+      "failures": 0,
+      "mean_jct_s": 65.63403696580401,
+      "method": "COFLOW",
+      "normalized_mean_jct": 0.8855279835245449
+    },
+    {
+      "concurrency": 32,
+      "dataset": "pubmedqa",
+      "failures": 0,
+      "mean_jct_s": 106.33043342993187,
+      "method": "Static",
+      "normalized_mean_jct": 1.0
+    },
+    {
+      "concurrency": 32,
+      "dataset": "pubmedqa",
+      "failures": 0,
+      "mean_jct_s": 87.81748385306128,
+      "method": "DyFlow",
+      "normalized_mean_jct": 0.8258922776885885
+    },
+    {
+      "concurrency": 32,
+      "dataset": "pubmedqa",
+      "failures": 0,
+      "mean_jct_s": 86.08774413146845,
+      "method": "KVFlow",
+      "normalized_mean_jct": 0.8096246893246921
+    },
+    {
+      "concurrency": 32,
+      "dataset": "pubmedqa",
+      "failures": 0,
+      "mean_jct_s": 86.2106485210267,
+      "method": "DualMap",
+      "normalized_mean_jct": 0.8107805615015815
+    },
+    {
+      "concurrency": 32,
+      "dataset": "pubmedqa",
+      "failures": 0,
+      "mean_jct_s": 86.63119204460963,
+      "method": "COFLOW",
+      "normalized_mean_jct": 0.8147356241305707
+    },
+    {
+      "concurrency": 48,
+      "dataset": "pubmedqa",
+      "failures": 0,
+      "mean_jct_s": 140.42656205165258,
+      "method": "Static",
+      "normalized_mean_jct": 1.0
+    },
+    {
+      "concurrency": 48,
+      "dataset": "pubmedqa",
+      "failures": 0,
+      "mean_jct_s": 130.10266198263466,
+      "method": "DyFlow",
+      "normalized_mean_jct": 0.9264818570063652
+    },
+    {
+      "concurrency": 48,
+      "dataset": "pubmedqa",
+      "failures": 0,
+      "mean_jct_s": 128.5875028482454,
+      "method": "KVFlow",
+      "normalized_mean_jct": 0.9156921665642398
+    },
+    {
+      "concurrency": 48,
+      "dataset": "pubmedqa",
+      "failures": 0,
+      "mean_jct_s": 128.27712397452706,
+      "method": "DualMap",
+      "normalized_mean_jct": 0.9134819089806056
+    },
+    {
+      "concurrency": 48,
+      "dataset": "pubmedqa",
+      "failures": 0,
+      "mean_jct_s": 127.03783768913127,
+      "method": "COFLOW",
+      "normalized_mean_jct": 0.9046567532031683
+    }
+  ],
+  "result_rows": 60
+}

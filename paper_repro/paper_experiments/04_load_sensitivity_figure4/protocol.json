@@ -5,35 +5,20 @@
     "model": "Qwen3.8-27B-FP8",
     "backend": "SGLang",
     "workers": 8,
+    "requests_per_condition": 96,
     "option": "C2_stable_prefix",
-    "normalization": "Static at same dataset and concurrency"
+    "seed": 11,
+    "normalization": "Static at the same dataset and concurrency"
   },
   "axes": {
-    "dataset": [
-      "math",
-      "humaneval",
-      "pubmedqa"
-    ],
-    "method": [
-      "Static",
-      "DyFlow",
-      "KVFlow",
-      "DualMap",
-      "COFLOW"
-    ],
-    "concurrency": [
-      4,
-      8,
-      16,
-      24,
-      32,
-      48
-    ]
+    "dataset": ["math", "humaneval", "pubmedqa"],
+    "method": ["Static", "DyFlow", "KVFlow", "DualMap", "COFLOW"],
+    "concurrency": [4, 8, 16, 24, 32, 48]
   },
-  "required_inputs": [],
-  "remaining_work": [
-    "Implement four missing real method adapters",
-    "Add exact closed-loop concurrency driver",
-    "Run real GPU conditions"
-  ]
+  "required_inputs": [
+    {"name": "MATH system manifest", "path": "data/system96/math.jsonl", "required": true},
+    {"name": "HumanEval system manifest", "path": "data/system96/humaneval.jsonl", "required": true},
+    {"name": "PubMedQA system manifest", "path": "data/system96/pubmedqa.jsonl", "required": true}
+  ],
+  "remaining_work": []
 }

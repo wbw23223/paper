@@ -1,21 +1,14 @@
-# 04_load_sensitivity_figure4
+# Experiment 4: load sensitivity (Section V-D, Figure 4)
 
-This directory owns the frozen protocol and interfaces for this paper experiment.
-It does not import the legacy simulator experiment as evidence.
+This experiment varies closed-loop concurrent workflows over 4, 8, 16, 24,
+32, and 48. It runs Static, DyFlow, KVFlow, DualMap, and COFLOW on the frozen
+four-stage C2 workflow for MATH, HumanEval, and PubMedQA. Each condition uses
+the same 96-workflow manifest and eight SGLang endpoints.
 
-- `protocol.json`: paper target, fixed constants, condition axes, required inputs, and remaining work.
-- `prepare.py`: expands the matrix into a deterministic plan with stable condition IDs.
-- `readiness.py`: reports missing artifacts and implementation blockers.
-- `run.py`: execution gate; it exits nonzero until the protocol is ready.
-- `analyze.py`: aggregates JSONL result rows by condition.
+Figure 4 reports mean workflow JCT normalized to Static at the same dataset and
+concurrency. Static is therefore 1.0 at every x coordinate. The paper does not
+state repeated rounds for this figure, so the prepared formal matrix uses seed
+11 once: 3 datasets x 6 concurrency levels x 5 methods = 90 conditions.
 
-From the repository root:
-
-```bash
-PY=/data2/inspur-02/wbw23223_sglang_env/bin/python
-$PY -m paper_repro.paper_experiments.04_load_sensitivity_figure4.prepare --output outputs/preparation/04_load_sensitivity_figure4/plan.json
-$PY -m paper_repro.paper_experiments.04_load_sensitivity_figure4.readiness --root /home/wbw23223/paper
-$PY -m paper_repro.paper_experiments.04_load_sensitivity_figure4.analyze --results results.jsonl --output summary.json
-```
-
-Result rows use `condition_id`, `condition`, and a numeric `metrics` object.
+The runner is append-only and resumable. A completed condition is skipped on
+restart. Commands are documented in the preparation handoff.
