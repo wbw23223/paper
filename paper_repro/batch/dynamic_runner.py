@@ -345,7 +345,7 @@ def run_dynamic(workflow_rows: list[dict], replicas: list[ReplicaSnapshot], meth
                                 # while the mirror estimates reusable spans.
                                 # A zero or tiny sample must not erase all KV
                                 # value before enough observations accumulate.
-                                hit_factor = max(0.0, min(1.0, hit_factor))
+                                hit_factor = max(0.35, min(1.0, hit_factor))
                                 mirror_match = round(mirror_match * hit_factor)
                             cached[f"{task.task_id}::{option.name}"] = mirror_match
                     snapshots.append(replace(
